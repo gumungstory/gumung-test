@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>구멍가게이야기 - 메뉴판 &amp; 1~6번 시트</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f7;
+      color: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      height: 675px;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 상단 헤더 */
+    .app-header {
+      height: 60px;
+      background: #ffffff;
+      padding: 0 22px;
+      border-bottom: 1px solid #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .app-header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .badge {
+      font-size: 13.5px;
+      background: #ff5722;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(255, 87, 34, 0.28);
+    }
+
+    .screen-content {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      background: #ffffff;
+    }
+
+    /* 메뉴판 화면: 1~6번 카드 */
+    .menu-list {
+      min-height: 100%;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .menu-card {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1.5px solid #eaeaea;
+      border-radius: 15px;
+      padding: 10px 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .menu-card.sheet-1 { border-color: #e6a98a; }
+    .menu-card.sheet-2 { border-color: #9ec0df; }
+    .menu-card.sheet-3 { border-color: #a9cca9; }
+    .menu-card.sheet-4 { border-color: #c59fd1; }
+    .menu-card.sheet-5 { border-color: #9db7a7; }
+    .menu-card.sheet-6 { border-color: #d99fb5; }
+
+    .menu-card:active { background: #f8f9fa; transform: scale(0.99); }
+
+    .thumb-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background-color: #f1f3f5;
+      border: 1px solid #e9ecef;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #495057;
+      flex-shrink: 0;
+      margin-right: 14px;
+    }
+
+    .sheet-1 .thumb-box { border-color: #f6d5c5; color: #e65100; background-color: #fff2ec; }
+    .sheet-2 .thumb-box { border-color: #d4e6f7; color: #1976d2; background-color: #eef6fd; }
+    .sheet-3 .thumb-box { border-color: #d7ebd7; color: #2e7d32; background-color: #eef7ee; }
+    .sheet-4 .thumb-box { border-color: #e8d5ee; color: #7b1fa2; background-color: #f7effa; }
+    .sheet-5 .thumb-box { border-color: #c9ddd1; color: #3a634b; background-color: #eff6f2; }
+    .sheet-6 .thumb-box { border-color: #f2d5e0; color: #c2185b; background-color: #fdf0f5; }
+
+    .info-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .info-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.25;
+    }
+
+    .info-desc {
+      font-size: 12.5px;
+      color: #666;
+      line-height: 1.3;
+    }
+
+    /* 상세 시트 공통 화면 */
+    .sheet-detail {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      padding: 14px;
+      overflow-y: auto;
+      z-index: 10;
+    }
+
+    .sheet-detail.active { display: block; }
+
+    .sheet-frame {
+      min-height: 100%;
+      border-radius: 20px;
+      padding: 14px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .title-box {
+      text-align: center;
+      padding: 4px 0 10px 0;
+    }
+
+    .title-box h2 {
+      font-size: 19px;
+      margin-bottom: 3px;
+      line-height: 1.35;
+    }
+
+    .title-box p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* 시트별 테마 컬러 */
+    .sheet-1-theme .sheet-frame { border: 1.5px solid #e6a98a; }
+    .sheet-1-theme .title-box { border-bottom: 1px solid #ffe0d6; }
+    .sheet-1-theme .title-box h2 { color: #e65100; }
+    .sheet-1-theme .fog-bundle {
+      background: linear-gradient(160deg, #fffaf7 0%, #fff0ea 55%, #f7f9fc 100%);
+      border: 1px solid #f6d5c5;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+    }
+    .sheet-1-theme .scene-tag { color: #e65100; border-color: #f6d5c5; box-shadow: 0 2px 6px rgba(230, 81, 0, 0.08); }
+    .sheet-1-theme .sample-progress-bar, .sheet-1-theme .pause-badge { background: #e65100; }
+
+    .sheet-2-theme .sheet-frame { border: 1.5px solid #9ec0df; }
+    .sheet-2-theme .title-box { border-bottom: 1px solid #bbdefb; }
+    .sheet-2-theme .title-box h2 { color: #1976d2; }
+    .sheet-2-theme .fog-bundle { background: linear-gradient(160deg, #f7fbff 0%, #e8f3ff 55%, #f5f7fa 100%); border: 1px solid #d4e6f7; }
+    .sheet-2-theme .scene-tag { color: #1976d2; border-color: #d4e6f7; }
+    .sheet-2-theme .sample-progress-bar, .sheet-2-theme .pause-badge { background: #1976d2; }
+
+    .sheet-3-theme .sheet-frame { border: 1.5px solid #a9cca9; }
+    .sheet-3-theme .title-box { border-bottom: 1px solid #c8e6c9; }
+    .sheet-3-theme .title-box h2 { color: #2e7d32; }
+    .sheet-3-theme .fog-bundle { background: linear-gradient(160deg, #f6fbf7 0%, #e8f5e9 55%, #f5f8f6 100%); border: 1px solid #d7ebd7; }
+    .sheet-3-theme .scene-tag { color: #2e7d32; border-color: #d7ebd7; }
+    .sheet-3-theme .sample-progress-bar, .sheet-3-theme .pause-badge { background: #2e7d32; }
+
+    .sheet-4-theme .sheet-frame { border: 1.5px solid #c59fd1; }
+    .sheet-4-theme .title-box { border-bottom: 1px solid #e1bee7; }
+    .sheet-4-theme .title-box h2 { color: #7b1fa2; }
+    .sheet-4-theme .fog-bundle { background: linear-gradient(160deg, #fbf7fd 0%, #f3e5f5 55%, #f7f6f9 100%); border: 1px solid #e8d5ee; }
+    .sheet-4-theme .scene-tag { color: #7b1fa2; border-color: #e8d5ee; }
+    .sheet-4-theme .sample-progress-bar, .sheet-4-theme .pause-badge { background: #7b1fa2; }
+
+    .sheet-5-theme .sheet-frame { border: 1.5px solid #9db7a7; }
+    .sheet-5-theme .title-box { border-bottom: 1px solid #c9ddd1; }
+    .sheet-5-theme .title-box h2 { color: #3a634b; }
+    .sheet-5-theme .fog-bundle { background: linear-gradient(160deg, #f5faf7 0%, #e7f2ec 55%, #f4f7f5 100%); border: 1px solid #c9ddd1; }
+    .sheet-5-theme .scene-tag { color: #3a634b; border-color: #c9ddd1; }
+    .sheet-5-theme .sample-progress-bar, .sheet-5-theme .pause-badge { background: #3a634b; }
+
+    .sheet-6-theme .sheet-frame { border: 1.5px solid #d99fb5; }
+    .sheet-6-theme .title-box { border-bottom: 1px solid #f8bbd0; }
+    .sheet-6-theme .title-box h2 { color: #c2185b; }
+    .sheet-6-theme .fog-bundle { background: linear-gradient(160deg, #fff8fb 0%, #fce4ec 55%, #f9f6f8 100%); border: 1px solid #f2d5e0; }
+    .sheet-6-theme .scene-tag { color: #c2185b; border-color: #f2d5e0; }
+    .sheet-6-theme .sample-progress-bar, .sheet-6-theme .pause-badge { background: #c2185b; }
+
+    .fog-bundle {
+      flex: 1;
+      min-height: 360px;
+      border-radius: 18px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 12px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fog-bundle.show { opacity: 1; transform: translateY(0); }
+
+    .fog-layer {
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 45%),
+        radial-gradient(circle at 75% 65%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 50%);
+      filter: blur(18px);
+      animation: fogDrift 14s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .fog-bundle.paused .fog-layer { animation-play-state: paused; }
+
+    @keyframes fogDrift {
+      0% { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.75; }
+      100% { transform: translate3d(4%, 3%, 0) scale(1.06); opacity: 1; }
+    }
+
+    .fog-stage-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: auto 0;
+    }
+
+    .scene-tag {
+      font-size: 13px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid #ddd;
+      padding: 4px 13px;
+      border-radius: 999px;
+    }
+
+    .fog-headline {
+      font-size: 19.5px;
+      font-weight: 800;
+      color: #1f2328;
+      line-height: 1.4;
+      word-break: keep-all;
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(8px);
+      transition: all 1.5s ease;
+    }
+
+    .fog-content {
+      font-size: 15px;
+      color: #2f363d;
+      line-height: 1.68;
+      word-break: keep-all;
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(8px);
+      transition: all 1.6s ease 0.3s;
+    }
+
+    .fog-bundle.playing .fog-headline,
+    .fog-bundle.playing .fog-content {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .keep-going-line {
+      margin-top: 10px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    /* 하단 진행 바 */
+    .sample-progress-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sample-progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .sample-progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s linear;
+    }
+
+    .sample-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #555;
+    }
+
+    .pause-badge {
+      display: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      padding: 5px 13px;
+      border-radius: 20px;
+    }
+
+    .pause-badge.show { display: inline-block; }
+
+    /* 공통 기준 하단 내비게이션 바 */
+    .bottom-nav-bar {
+      height: 68px;
+      background: #ffffff;
+      border-top: 1px solid #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      position: relative;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      flex: 1;
+      height: 46px;
+      background: #ffffff;
+      border: 1.5px solid #2e7d32;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #222222;
+      cursor: pointer;
+      padding: 0 12px;
+      border-radius: 12px;
+      user-select: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      background: #f1f3f5;
+      transform: scale(0.97);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      border-color: #d8dce0;
+      color: #888888;
+      cursor: default;
+    }
+
+    .nav-btn.home-btn {
+      flex: 0 0 auto;
+      color: #222222;
+      font-size: 14px;
+      background: #f1f3f5;
+      border: 1.5px solid #e2e6ea;
+      padding: 0 18px;
+    }
+
+    /* 공통 회원가입 팝업 스타일 */
+    .common-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 9999;
+    }
+    .common-modal-card {
+      width: 100%;
+      max-width: 390px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    }
+    .common-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .common-modal-header h3 { margin: 0 0 2px; font-size: 16px; font-weight: 700; color: #111; }
+    .common-modal-header p { margin: 0; font-size: 12px; color: #666; line-height: 1.35; }
+    .common-close-btn {
+      border: none;
+      background: #f1f3f5;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 14px;
+      cursor: pointer;
+      color: #333;
+      flex-shrink: 0;
+    }
+    .signup-form { display: flex; flex-direction: column; gap: 11px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 12.5px; font-weight: 700; color: #222; display: flex; align-items: center; gap: 5px; }
+    .badge-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
+    .badge-tag.req { background: #fff2ec; color: #e65100; border: 1px solid #f6d5c5; }
+    .badge-tag.opt { background: #f1f3f5; color: #495057; border: 1px solid #dee2e6; }
+    .signup-form input[type="text"],
+    .signup-form input[type="tel"],
+    .signup-form input[type="date"],
+    .signup-form select,
+    .signup-form textarea {
+      width: 100%;
+      border: 1px solid #d5dbe0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #111;
+      background: #fff;
+    }
+    .form-hint { font-size: 11px; color: #777; }
+    .form-divider { border: none; border-top: 1px dashed #e2e6ea; margin: 2px 0; }
+    .inline-row { display: flex; gap: 6px; align-items: center; }
+    .radio-group { display: flex; gap: 4px; flex-shrink: 0; }
+    .radio-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border: 1px solid #d5dbe0;
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+      background: #f8f9fa;
+      cursor: pointer;
+    }
+    .agree-box {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .check-label { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; color: #444; line-height: 1.35; }
+    .signup-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: #ff5722;
+      cursor: pointer;
+    }
+    .signup-message { margin: 2px 0 0; font-size: 12px; color: #2e7d32; font-weight: 700; text-align: center; min-height: 16px; }
+
+    @media (max-width: 480px) {
+      body { padding: 8px; }
+      .app-container {
+        height: auto;
+        min-height: calc(100dvh - 16px);
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <div class="app-header">
+      <h1>구멍가게이야기</h1>
+      <span class="badge" onclick="openSignup()">회원제</span>
+    </div>
+
+    <div class="screen-content">
+
+      <!-- [메뉴판 화면: 1~6번] -->
+      <div id="menuScreen" class="menu-list">
+        <div class="menu-card sheet-1" onclick="openSheet(1)">
+          <div class="thumb-box">1번<br/>영상</div>
+          <div class="info-box">
+            <div class="info-title">1. 구멍가게이야기란?</div>
+            <div class="info-desc">(정체성 · 시작 배경)</div>
+          </div>
+        </div>
+
+        <div class="menu-card sheet-2" onclick="openSheet(2)">
+          <div class="thumb-box">2번<br/>영상</div>
+          <div class="info-box">
+            <div class="info-title">2. 이름 만든 이야기</div>
+            <div class="info-desc">(브랜드 철학 · 스토리)</div>
+          </div>
+        </div>
+
+        <div class="menu-card sheet-3" onclick="openSheet(3)">
+          <div class="thumb-box">3번<br/>영상</div>
+          <div class="info-box">
+            <div class="info-title">3. 하는 일 / 하고자 하는 일</div>
+            <div class="info-desc">(다섯 가족의 선순환 · 동행)</div>
+          </div>
+        </div>
+
+        <div class="menu-card sheet-4" onclick="openSheet(4)">
+          <div class="thumb-box">4번<br/>영상</div>
+          <div class="info-box">
+            <div class="info-title">4. 참여 방법 · 가족 안내</div>
+            <div class="info-desc">(회원제 원칙 · 다섯 가족 안내)</div>
+          </div>
+        </div>
+
+        <div class="menu-card sheet-5" onclick="openSheet(5)">
+          <div class="thumb-box">5번<br/>영상</div>
+          <div class="info-box">
+            <div class="info-title">5. 약속 · 이용 안내</div>
+            <div class="info-desc">(운영 원칙 · 방어선 · 예외· 다음 점검시 내용확인)</div>
+          </div>
+        </div>
+
+        <div class="menu-card sheet-6" onclick="openSheet(6)">
+          <div class="thumb-box">6번<br/>영상</div>
+          <div class="info-box">
+            <div class="info-title">6. 비전 · 미래 로드맵 / 맺음말</div>
+            <div class="info-desc">(부산편 시작 · 전국과 세계로)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- [1번 상세 시트] -->
+      <div id="sheet1Detail" class="sheet-detail sheet-1-theme">
+        <div class="sheet-frame">
+          <div class="title-box">
+            <h2>1. 구멍가게이야기란?</h2>
+            <p>(정체성 · 시작 배경)</p>
+          </div>
+          <div id="fogBundle1" class="fog-bundle" onclick="togglePause(1)">
+            <div class="fog-layer"></div>
+            <div class="fog-stage-inner">
+              <span id="sceneTag1" class="scene-tag"></span>
+              <div id="fogHeadline1" class="fog-headline"></div>
+              <div id="fogContent1" class="fog-content"></div>
+              <div id="pauseBadge1" class="pause-badge">⏸️ 일시 정지됨 (다시 클릭하면 재생)</div>
+            </div>
+            <div class="sample-progress-wrap">
+              <div class="sample-progress-track"><div id="sampleBar1" class="sample-progress-bar"></div></div>
+              <div class="sample-status-row"><span id="sampleLabel1">안개 영상 샘플 재생 중</span><span>클릭: 정지/재개</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- [2번 상세 시트] -->
+      <div id="sheet2Detail" class="sheet-detail sheet-2-theme">
+        <div class="sheet-frame">
+          <div class="title-box">
+            <h2>2. 이름 만든 이야기</h2>
+            <p>(브랜드 철학 · 스토리)</p>
+          </div>
+          <div id="fogBundle2" class="fog-bundle" onclick="togglePause(2)">
+            <div class="fog-layer"></div>
+            <div class="fog-stage-inner">
+              <span id="sceneTag2" class="scene-tag"></span>
+              <div id="fogHeadline2" class="fog-headline"></div>
+              <div id="fogContent2" class="fog-content"></div>
+              <div id="pauseBadge2" class="pause-badge">⏸️ 일시 정지됨 (다시 클릭하면 재생)</div>
+            </div>
+            <div class="sample-progress-wrap">
+              <div class="sample-progress-track"><div id="sampleBar2" class="sample-progress-bar"></div></div>
+              <div class="sample-status-row"><span id="sampleLabel2">안개 영상 샘플 재생 중</span><span>클릭: 정지/재개</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- [3번 상세 시트] -->
+      <div id="sheet3Detail" class="sheet-detail sheet-3-theme">
+        <div class="sheet-frame">
+          <div class="title-box">
+            <h2>3. 하는 일 / 하고자 하는 일</h2>
+            <p>(다섯 가족의 선순환 · 동행)</p>
+          </div>
+          <div id="fogBundle3" class="fog-bundle" onclick="togglePause(3)">
+            <div class="fog-layer"></div>
+            <div class="fog-stage-inner">
+              <span id="sceneTag3" class="scene-tag"></span>
+              <div id="fogHeadline3" class="fog-headline"></div>
+              <div id="fogContent3" class="fog-content"></div>
+              <div id="pauseBadge3" class="pause-badge">⏸️ 일시 정지됨 (다시 클릭하면 재생)</div>
+            </div>
+            <div class="sample-progress-wrap">
+              <div class="sample-progress-track"><div id="sampleBar3" class="sample-progress-bar"></div></div>
+              <div class="sample-status-row"><span id="sampleLabel3">안개 영상 샘플 재생 중</span><span>클릭: 정지/재개</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- [4번 상세 시트] -->
+      <div id="sheet4Detail" class="sheet-detail sheet-4-theme">
+        <div class="sheet-frame">
+          <div class="title-box">
+            <h2>4. 참여 방법 · 가족 안내</h2>
+            <p>(회원제 원칙 · 다섯 가족 안내)</p>
+          </div>
+          <div id="fogBundle4" class="fog-bundle" onclick="togglePause(4)">
+            <div class="fog-layer"></div>
+            <div class="fog-stage-inner">
+              <span id="sceneTag4" class="scene-tag"></span>
+              <div id="fogHeadline4" class="fog-headline"></div>
+              <div id="fogContent4" class="fog-content"></div>
+              <div id="pauseBadge4" class="pause-badge">⏸️ 일시 정지됨 (다시 클릭하면 재생)</div>
+            </div>
+            <div class="sample-progress-wrap">
+              <div class="sample-progress-track"><div id="sampleBar4" class="sample-progress-bar"></div></div>
+              <div class="sample-status-row"><span id="sampleLabel4">안개 영상 샘플 재생 중</span><span>클릭: 정지/재개</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- [5번 상세 시트: 신규 약속·이용 안내] -->
+      <div id="sheet5Detail" class="sheet-detail sheet-5-theme">
+        <div class="sheet-frame">
+          <div class="title-box">
+            <h2>5. 약속 · 이용 안내</h2>
+            <p>(운영 원칙 · 방어선 · 예외)</p>
+          </div>
+          <div id="fogBundle5" class="fog-bundle" onclick="togglePause(5)">
+            <div class="fog-layer"></div>
+            <div class="fog-stage-inner">
+              <span id="sceneTag5" class="scene-tag"></span>
+              <div id="fogHeadline5" class="fog-headline"></div>
+              <div id="fogContent5" class="fog-content"></div>
+              <div id="pauseBadge5" class="pause-badge">⏸️ 일시 정지됨 (다시 클릭하면 재생)</div>
+            </div>
+            <div class="sample-progress-wrap">
+              <div class="sample-progress-track"><div id="sampleBar5" class="sample-progress-bar"></div></div>
+              <div class="sample-status-row"><span id="sampleLabel5">안개 영상 샘플 재생 중</span><span>클릭: 정지/재개</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- [6번 상세 시트: 기존 5번 이동] -->
+      <div id="sheet6Detail" class="sheet-detail sheet-6-theme">
+        <div class="sheet-frame">
+          <div class="title-box">
+            <h2>6. 비전 · 미래 로드맵 / 맺음말</h2>
+            <p>(부산편 시작 · 전국과 세계로)</p>
+          </div>
+          <div id="fogBundle6" class="fog-bundle" onclick="togglePause(6)">
+            <div class="fog-layer"></div>
+            <div class="fog-stage-inner">
+              <span id="sceneTag6" class="scene-tag"></span>
+              <div id="fogHeadline6" class="fog-headline"></div>
+              <div id="fogContent6" class="fog-content"></div>
+              <div id="pauseBadge6" class="pause-badge">⏸️ 일시 정지됨 (다시 클릭하면 재생)</div>
+            </div>
+            <div class="sample-progress-wrap">
+              <div class="sample-progress-track"><div id="sampleBar6" class="sample-progress-bar"></div></div>
+              <div class="sample-status-row"><span id="sampleLabel6">안개 영상 샘플 재생 중</span><span>클릭: 정지/재개</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 공통 기준 하단 내비게이션: 이전 · 홈 · 다음 -->
+    <div class="bottom-nav-bar">
+      <button type="button" class="nav-btn" onclick="clickPrev()">◀ 이전</button>
+      <button type="button" class="nav-btn home-btn" onclick="clickHome()">🏠 홈</button>
+      <button type="button" id="nextNavBtn" class="nav-btn" onclick="clickNext()" disabled>다음 ▶</button>
+    </div>
+  </div>
+
+  <!-- [공통] 회원가입 팝업 시트 -->
+  <div id="commonSignupModal" class="common-modal-backdrop" style="display:none;" onclick="if(event.target===this) closeSignup()">
+    <div class="common-modal-card">
+      <div class="common-modal-header">
+        <div>
+          <h3>구멍가게이야기 가족 가입</h3>
+          <p>추가 항목은 모두 <strong>선택 입력</strong>입니다. 비워두셔도 가입하실 수 있어요.</p>
+        </div>
+        <button type="button" class="common-close-btn" onclick="closeSignup()" aria-label="닫기">✕</button>
+      </div>
+
+      <form id="memberSignupForm" class="signup-form">
+        <div class="form-group">
+          <label for="memberName">이름 / 닉네임 <span class="badge-tag req">필수</span></label>
+          <input type="text" id="memberName" name="memberName" placeholder="예: 봉달이" required />
+        </div>
+
+        <div class="form-group">
+          <label for="memberPhone">연락처 <span class="badge-tag req">필수</span></label>
+          <input type="tel" id="memberPhone" name="memberPhone" placeholder="010-0000-0000" required />
+        </div>
+
+        <hr class="form-divider" />
+
+        <div class="form-group">
+          <label for="memberRegion">실제 거주(활동) 지역 <span class="badge-tag opt">선택</span></label>
+          <select id="memberRegion" name="memberRegion">
+            <option value="">선택 안 함</option>
+            <optgroup label="부산편 (현장 모임 우선 안내)">
+              <option value="부산 사하구">부산 사하구</option>
+              <option value="부산 서구/중구/동구/영도구">부산 서구·중구·동구·영도구</option>
+              <option value="부산 부산진구/동래구/연제구">부산 부산진구·동래구·연제구</option>
+              <option value="부산 해운대구/수영구/남구">부산 해운대구·수영구·남구</option>
+              <option value="부산 북구/사상구/강서구/금정구/기장군">부산 북구·사상구·강서구·금정구·기장군</option>
+            </optgroup>
+            <optgroup label="타 지역 (가입예비 대기)">
+              <option value="경남/울산">경남 · 울산</option>
+              <option value="서울/경기/인천">서울 · 경기 · 인천</option>
+              <option value="충청/전라/강원/제주/기타">충청 · 전라 · 강원 · 제주 · 기타</option>
+            </optgroup>
+          </select>
+          <small class="form-hint">입력하시면 부산편 모임과 지역 소식을 먼저 챙겨드립니다.</small>
+        </div>
+
+        <div class="form-group">
+          <label>실제 생일 <span class="badge-tag opt">선택</span></label>
+          <div class="inline-row">
+            <div class="radio-group" role="radiogroup" aria-label="양력 음력 선택">
+              <label class="radio-chip">
+                <input type="radio" name="birthType" value="solar" checked />
+                <span>양력</span>
+              </label>
+              <label class="radio-chip">
+                <input type="radio" name="birthType" value="lunar" />
+                <span>음력</span>
+              </label>
+            </div>
+            <input type="date" id="memberBirthday" name="memberBirthday" aria-label="실제 생일 날짜" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="memberAnniversary">결혼기념일 <span class="badge-tag opt">선택</span></label>
+          <input type="date" id="memberAnniversary" name="memberAnniversary" />
+        </div>
+
+        <div class="form-group">
+          <label for="memberMemo">기록란 (한 줄 메모) <span class="badge-tag opt">선택</span></label>
+          <textarea id="memberMemo" name="memberMemo" rows="2" placeholder="하고 싶은 말, 관심 분야, 도움이 필요한 일 등을 자유롭게 남겨주세요."></textarea>
+        </div>
+
+        <div class="agree-box">
+          <label class="check-label">
+            <input type="checkbox" id="agreePrivacy" required />
+            <span>[필수] 기본 연락을 위한 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="agreeOptional" />
+            <span>[선택] 지역·생일(양/음력)·결혼기념일·기록란의 기념일/맞춤 안내 활용에 동의합니다.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="signup-submit-btn">가입 신청하기</button>
+        <p id="signupMessage" class="signup-message" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_SHEETS = 6;
+    let activeSheetNum = null;
+    let isPaused = false;
+    let sampleTimer = null;
+    let progressValue = 0;
+
+    const sheetScenes = {
+      1: [
+        {
+          tag: '장면 1/3 · 한 줄 정의 (정체성)',
+          headline: '구멍가게이야기란?',
+          content: '여러 분야, 다양한 일을 하는 사람들이 함께 모여 신뢰와 상생으로 서로 돕고 함께 성장하여 수익의 일부를 어려운 이웃과 함께 나누는 사랑방(모임)입니다.'
+        },
+        {
+          tag: '장면 2/3 · 시작 배경 (현장에서 느낀 점과 경제적 현실)',
+          headline: '현장에서 느낀 점과 경제적 현실',
+          content: '구멍가게이야기는 2014년, 의료·복지 현장에서 직접 보고 느낀 마음에서 출발했습니다. 도움이 절실하지만 혼자 감당하기엔 너무 버거운 사람들, 또 마음을 내고 싶어도 어디서부터 어떻게 손길을 건네야 할지 몰라 망설이는 사람들을 현장에서 수없이 마주했습니다.<br/><br/>동시에 뜻을 품고 시작하려 할 때 가장 먼저 마주하게 되는 벽이 바로 경제적인 문제라는 점도 분명히 깨달았습니다. 좋은 마음만으로는 오래 버틸 수 없기에, 구멍가게이야기도 수익이 우선이라는 현실적인 기준을 놓지 않았습니다.<br/><br/>그래서 각자 일하는 사람들이 서로 기대고 돕고 함께 성장하는 토대 위에서 수익을 만들어 내는 힘을 먼저 키우고, 그 위에 사랑·나눔·행복·복지·편의라는 결을 더해 함께하는 분들의 삶과 나눔이 이어질 수 있도록 길을 열었습니다.'
+        },
+        {
+          tag: '장면 3/3 · 구멍가게이야기를 움직이는 건강한 수익과 환원',
+          headline: '건강한 수익과 환원',
+          content: '구멍가게이야기는 중개 수수료 없이, 스스로 자립하고 나누는 건강한 수익 구조로 운영됩니다.<br/><br/>구멍가게이야기의 수익원은 다섯 가지 길로 투명하게 열려 있습니다.<br/>· 전문가가족 회비<br/>· 소비자의 따뜻한 후원<br/>· 광고 · 후원 · 협찬<br/>· 자체수익사업 (공동구매, 특가, 위탁사업 등)<br/>· 구멍가게이야기만의 자체운영 사업 (사랑의 도시락, 카페 운영 등)<br/><br/>구멍가게이야기는 모든 거래에 대해 현금영수증 발행을 원칙으로 하며, 정직하게 모인 구멍가게이야기 수익은 플랫폼이 흔들림 없이 걸어가는 든든한 밑거름이 됩니다. 그리고 그 수익의 일부는 다시 어려운 이웃과 지역사회를 살리는 재능기부·봉사 활동과 물품 기부/후원으로 따뜻하게 환원됩니다.<div class="keep-going-line" style="color:#e65100;">구멍가게이야기는 계속됩니다</div>'
+        }
+      ],
+      2: [
+        {
+          tag: '장면 1/6',
+          headline: "'구멍가게'라는 이름은 어린 시절 제 기억 속 한 할머니에게서 시작되었습니다.",
+          content: '경북의 한 작은 시골마을에는 홀로 사시던 할머니가 계셨습니다. 할머니는 자신의 삶보다 마을 사람들을 먼저 생각하셨습니다. 농사일이나 힘든 일이든 경사나 초상이 생기면 말없이 댓가없이 도와드렸고, 장날이면 동네에 아픈 사람들이 필요한 물품을 새벽부터 리어카를 끌고 시장에 다녀와 마을 사람들에게 필요한 생필품을 대신 사다 나누어 주셨습니다.'
+        },
+        {
+          tag: '장면 2/6',
+          headline: '사람들은 고마운 마음으로 품삵과 쌀, 반찬, 먹거리를 나누며 할머니의 삶을 함께 지켜드렸습니다.',
+          content: '낮에는 마을의 궂은일을 돕고, 저녁이 되면 작은 구멍가게의 문을 여셨습니다.'
+        },
+        {
+          tag: '장면 3/6',
+          headline: '그 가게는 단순히 물건을 파는 곳이 아니었습니다.',
+          content: '마을 사람들이 모여 이야기를 나누고, 늦은 저녁까지 웃으며 시간을 보내던 사랑방이었습니다. 끼니를 함께 해결하기도 하고, 어려운 일이 있으면 서로 도우며 마음을 나누던 공간이었습니다.'
+        },
+        {
+          tag: '장면 4/6',
+          headline: '시간이 흐른 뒤 다시 그 마을을 찾았습니다.',
+          content: '많은 것이 변해 있었고, 집들도 많이 사라져 있었습니다. 기억 속 할머니의 집을 찾아가 보니, 그 자리에는 작은 경로당이 세워져 있었습니다.'
+        },
+        {
+          tag: '장면 5/6',
+          headline: '마을 어르신들의 이야기를 들을 수 있었습니다.',
+          content: '할머니께서는 오랫동안 병을 앓으셨고, 이번에는 마을 사람들이 돌아가며 식사를 챙기고 병간호를 해드렸다고 합니다.<br/><br/>그리고 마지막까지도 할머니는 자신보다 마을을 먼저 생각하셨습니다. 평생 모은 돈과 집터를 마을을 위해 사용해 달라는 유언을 남기셨고, 그 뜻을 이어 지금의 경로당이 세워졌다고 합니다.'
+        },
+        {
+          tag: '장면 6/6',
+          headline: '작은 구멍가게는 사라졌지만, 그곳에서 나누었던 마음과 사람을 향한 따뜻함은 여전히 사람들의 기억 속에 남아 있습니다.',
+          content: "'구멍가게'는 바로 그 마음을 기억하기 위해 지은 이름입니다.<br/><br/>오늘날 편의점은 많아졌지만, 사람 냄새 나는 구멍가게는 점점 사라지고 있습니다. 우리는 물건을 파는 공간보다 사람을 이어주는 공간을 기억하고 싶습니다. 서로를 돕고, 안부를 묻고, 작은 일상을 함께 나누던 그 시절처럼.<br/><br/>'구멍가게'는 사람과 사람을 잇는 마음을 이어가는 이야기 브랜드입니다.<div class=\"keep-going-line\" style=\"color:#1976d2;\">구멍가게이야기는 계속됩니다</div>"
+        }
+      ],
+      3: [
+        {
+          tag: '장면 1/5 · 함께하는 다섯 가족의 선순환',
+          headline: '함께하는 다섯 가족의 선순환',
+          content: '구멍가게이야기는 소비자가족, 전문가가족, 광고가족, 협찬/후원가족, 재능기부/자원봉사 가족이 함께 모이는 따뜻한 둥지입니다. 서로 모르는 사람들이 모여 가족이라는 울타리를 만들어 희노애락을 함께 하고자 합니다. 이 가족들은 서로 다른 남이 아니라, 각자의 자리에서 돕고 나누며 돌고 도는 하나의 선순환 구조입니다. 구멍가게이야기가 추진하는 여러 나눔과 사업 역시 바깥이 아닌 우리 가족들에게 먼저 도움을 청하며 함께 일구어 갑니다. 구멍가게이야기 안에 이미 모든 것이 모여 있으니까요.'
+        },
+        {
+          tag: '장면 2/5 · 모이는 곳 · 사람과 사람을 잇는 곳',
+          headline: '모이는 곳 · 사람과 사람을 잇는 곳',
+          content: '다양한 분야의 전문가와 기업, 개인을 연결합니다. (모이는 곳)<br/>소비자가 직접 경험하고 인정하는 신뢰할 수 있는 분야(정보)와 인연을 이어드립니다. (사람과 사람을 잇는 곳)'
+        },
+        {
+          tag: '장면 3/5 · 신뢰와 상생 · 나누는 곳',
+          headline: '신뢰와 상생 · 나누는 곳',
+          content: '소비자가 인정하는 정직한 가치로 서로 돕고 함께 성장하는 네트워크를 만들어 갑니다. (신뢰와 상생)<br/>가족들의 참여가 곧 어려운 이웃 돕기에 동참하시는 것이며 이용을 통한 수익발생으로 환원이 이루어 집니다. (나누는 곳)'
+        },
+        {
+          tag: '장면 4/5 · 오래가는 신뢰와 주인의식',
+          headline: '오래가는 신뢰와 주인의식',
+          content: '"소비자가 인정하고, 다섯 가족이 함께 일구는 오래가는 신뢰를 만드는 것을 목표로 하고 있습니다."<br/>구멍가게이야기는 여러분이 주인이자 가족입니다.'
+        },
+        {
+          tag: '장면 5/5 · 동행의 초대',
+          headline: '동행의 초대',
+          content: '기부문화를 실천하고 사람을 잇는 선순환의 길, 동행에 함께 하실까요?<div class="keep-going-line" style="color:#2e7d32;">구멍가게이야기는 계속됩니다.</div>'
+        }
+      ],
+      4: [
+        {
+          tag: '장면 1/6 · 회원제 운영과 가족의 원칙',
+          headline: '회원제 운영과 가족의 원칙',
+          content: '구멍가게이야기는 따뜻한 신뢰로 함께하는 회원제 공간입니다. 원하시는 분야에 회원가입을 하시면 구멍가게이야기의 모든 이야기를 편하게 보시고 이용하실 수 있습니다.<br/><br/>구멍가게이야기는 잠시 들렀다 스쳐 가는 곳이 아니라, 오래도록 마음을 나누며 함께 걷는 가족의 울타리입니다. <span style="color:#d32f2f; font-weight:700;">가입 후 탈퇴는 언제든 자유롭게 하실 수 있지만, 진중한 인연과 가족 간의 신뢰를 지키기 위해 특별한 사유가 없는 한 재가입은 어렵다는 점을 미리 양해 부탁드립니다.</span><br/><br/>우리는 한 식구, 가족(회원)으로 함께 합니다. 마음이 머무는 원하는 분야에 가족으로 함께해 주세요. 앞으로 구멍가게이야기가 펼치는 물품기부, 타운 조성, 사랑의 도시락 같은 따뜻한 사업들도 모두 우리 가족들에게 먼저 손을 내밀어 함께 만들어 갑니다. 구멍가게이야기 안에 이미 모든 것이 모여 있으니까요.'
+        },
+        {
+          tag: '장면 2/6 · 소비자가족',
+          headline: '소비자가족',
+          content: '소비자가족 — 구멍가게이야기의 중심입니다. 상담, 추천, 수리, 이사 등등 우리가 살아가면서 필요한 도움이나 기타를 원하는 소비자입니다.'
+        },
+        {
+          tag: '장면 3/6 · 전문가가족',
+          headline: '전문가가족',
+          content: '전문가가족 — 아주 중요한 가족입니다. 기업, 사업자, 개인 등 누구든 다른 분들에게 도움이 되는 모든 분야 여러 일을 하시는 분들입니다. (음식점, 수리, 설비, 의료, 자동차, 법률 등등 소비자에게 필요하다고 생각되는 진짜 모든 분야 여러 일입니다) 소비자가족이 필요한 모든 것을 상담하고 해결까지 신뢰와 친절로 응대하는 구멍가게이야기를 대신하는 얼굴입니다. (회비가 있음 / 수수료는 없음)'
+        },
+        {
+          tag: '장면 4/6 · 광고가족',
+          headline: '광고가족',
+          content: '광고가족 — 전문가가족만이 누리는 혜택입니다. 구멍가게이야기의 전체 SNS에 광고를 통한 홍보를 진행합니다. (홍보비 별도 있음)'
+        },
+        {
+          tag: '장면 5/6 · 협찬/후원가족',
+          headline: '협찬/후원가족',
+          content: '협찬/후원가족 — 구멍가게이야기의 든든한 버팀목입니다. 앞으로 많은 촬영, 홍보, 운영 활동 그리고 재능기부 환원, 봉사활동 등에 필요한 것을 도와주시는 가족이며, 광고, 홍보도 같이 게시됩니다.'
+        },
+        {
+          tag: '장면 6/6 · 재능기부/자원봉사 가족',
+          headline: '재능기부/자원봉사 가족',
+          content: '재능기부/자원봉사 가족 — 구멍가게이야기의 따뜻한 실천입니다. 앞으로 수익활동과 더불어 직접 어려운 곳이나 필요로 하는 곳을 방문하여 형식적이 아니라 실질적으로 직접 하는 재능기부와 자원봉사를 함께할 분들입니다. 어려운 곳에 장판 갈아드리기, 도배, 청소 등 구멍가게이야기의 자체적인 수익으로 진행하며, 모든 비용은 회원가족들의 후원과 구멍가게이야기 수익의 일부로 마련됩니다.<div class="keep-going-line" style="color:#7b1fa2;">구멍가게이야기는 계속됩니다</div>'
+        }
+      ],
+      5: [
+        {
+          tag: '장면 1/3 · 3분리 및 투명 운영 원칙',
+          headline: '3분리 및 후원 원칙',
+          content: '회원가입, 통합 회원명부, 후원·결제 안내를 분리하여 운영합니다. 모든 거래와 후원은 현금영수증 발행을 원칙으로 하며 회원과 비회원을 명확히 구분합니다.'
+        },
+        {
+          tag: '장면 2/3 · 지역 · 승인 기준 및 방어선',
+          headline: '선입금 · 사전 합의 방어선',
+          content: '부산편을 중심으로 현장 활동을 진행하고 타 지역은 가입예비 대기로 분리합니다.<br/><br/>광고·협업은 선입금 및 사전 합의가 기본이며, 단기 특가·위탁(7~10일)은 소비자→업체 직입금 후 사전 확정 수고비만 정산합니다. 약정 위반·파기 시 강퇴, SNS 공지, 법적 조치로 대응합니다.'
+        },
+        {
+          tag: '장면 3/3 · 보호되는 예외 4가지',
+          headline: '예외 4가지 안내',
+          content: '· 운영 측 귀책<br/>· 공익 · 응급 · 재난 연계<br/>· 사전 합의 특례<br/>· 불가항력 · 승인 해지<br/><br/>위 네 가지는 별도 심사로 투명하게 보호합니다.<div class="keep-going-line" style="color:#3a634b;">구멍가게이야기는 계속됩니다</div>'
+        }
+      ],
+      6: [
+        {
+          tag: '장면 1/4 · 2014년의 시작과 오늘의 부산편 모임',
+          headline: '2014년의 시작과 오늘의 부산편 모임',
+          content: '구멍가게이야기는 2014년 11월 14일자로 만들어져 조용히 활동을 이어왔습니다. 지금은 인터넷 플랫폼으로 만나고 있지만, 현재는 부산편으로 시작하여 부산의 전문가가족들이 직접 만나 서로 도움을 주고받는 조촐하지만 따뜻한 오프라인 모임도 이미 시작되었습니다. 앞으로 이 오프라인 모임도 전국과 세계로 이어가려고 합니다.'
+        },
+        {
+          tag: '장면 2/4 · 부산에서 전국으로, 세계로',
+          headline: '부산에서 전국으로, 세계로',
+          content: '지금의 출발은 비록 작지만, 부산에서 시작해 전국으로, 나아가 세계로 뻗어가는 구멍가게이야기의 큰 꿈을 품고 한 걸음씩 나아갑니다.'
+        },
+        {
+          tag: '장면 3/4 · 우리만의 복지와 편의 공간, 그리고 가족의 힘',
+          headline: '우리만의 복지와 편의 공간, 그리고 가족의 힘',
+          content: '단순한 정보와 사람의 연결을 넘어, 가족들이 함께 쉬고 누리며 서로를 돌볼 수 있는 우리만의 복지 및 편의 공간을 만들어 가는 미래를 그립니다.<br/><br/>구멍가게이야기가 추진하는 물품기부, 타운 조성, 사랑의 도시락 등 모든 사업 역시 구멍가게이야기 안의 가족들에게 먼저 손을 내밀고 도움을 청하며 함께 만들어 갑니다. 구멍가게이야기 안에는 서로를 채워줄 모든 따뜻한 힘이 이미 모여 있으니까요.'
+        },
+        {
+          tag: '장면 4/4 · 따뜻한 환원과 다음 세대 전승',
+          headline: '따뜻한 환원과 다음 세대 전승',
+          content: '수익의 일부를 어려운 이웃과 지역사회에 따뜻하게 환원하고, 다음 세대에게도 말과 마음으로, 그리고 살아 있는 구멍가게이야기로 오래도록 이어주는 전승의 이야기를 써 내려가겠습니다.<div class="keep-going-line" style="color:#c2185b;">구멍가게이야기는 계속됩니다</div>'
+        }
+      ]
+    };
+
+    function syncNavButtons() {
+      const nextBtn = document.getElementById('nextNavBtn');
+      if (!nextBtn) return;
+      if (activeSheetNum === null || activeSheetNum >= TOTAL_SHEETS) {
+        nextBtn.disabled = true;
+      } else {
+        nextBtn.disabled = false;
+      }
+    }
+
+    function applyScene(sheetNum, idx) {
+      const list = sheetScenes[sheetNum] || [];
+      if (!list.length) return;
+      const scene = list[idx % list.length];
+      document.getElementById(`sceneTag${sheetNum}`).textContent = scene.tag;
+      document.getElementById(`fogHeadline${sheetNum}`).innerHTML = scene.headline;
+      document.getElementById(`fogContent${sheetNum}`).innerHTML = scene.content;
+    }
+
+    function startSampleLoop(sheetNum) {
+      stopSampleLoop();
+      progressValue = 0;
+
+      const list = sheetScenes[sheetNum] || [];
+      const count = list.length || 1;
+      const stepSize = 100 / count;
+
+      applyScene(sheetNum, 0);
+
+      const bar = document.getElementById(`sampleBar${sheetNum}`);
+      const label = document.getElementById(`sampleLabel${sheetNum}`);
+      bar.style.width = '0%';
+      label.textContent = '안개 영상 샘플 재생 중';
+
+      sampleTimer = setInterval(() => {
+        if (isPaused || activeSheetNum !== sheetNum) return;
+
+        progressValue += 0.18;
+        if (progressValue > 100) progressValue = 0;
+
+        bar.style.width = progressValue + '%';
+
+        const currentIdx = Math.min(
+          count - 1,
+          Math.floor(progressValue / stepSize)
+        );
+        applyScene(sheetNum, currentIdx);
+      }, 100);
+    }
+
+    function stopSampleLoop() {
+      if (sampleTimer) {
+        clearInterval(sampleTimer);
+        sampleTimer = null;
+      }
+    }
+
+    function openSheet(sheetNum) {
+      closeAllSheets(false);
+      activeSheetNum = sheetNum;
+      syncNavButtons();
+
+      const detail = document.getElementById(`sheet${sheetNum}Detail`);
+      const fogBundle = document.getElementById(`fogBundle${sheetNum}`);
+      const pauseBadge = document.getElementById(`pauseBadge${sheetNum}`);
+
+      detail.classList.add('active');
+      isPaused = false;
+      pauseBadge.classList.remove('show');
+      fogBundle.classList.remove('paused');
+
+      setTimeout(() => {
+        fogBundle.classList.add('show', 'playing');
+        startSampleLoop(sheetNum);
+      }, 120);
+    }
+
+    function togglePause(sheetNum) {
+      const fogBundle = document.getElementById(`fogBundle${sheetNum}`);
+      const pauseBadge = document.getElementById(`pauseBadge${sheetNum}`);
+      const label = document.getElementById(`sampleLabel${sheetNum}`);
+
+      isPaused = !isPaused;
+
+      if (isPaused) {
+        fogBundle.classList.add('paused');
+        pauseBadge.classList.add('show');
+        label.textContent = '일시 정지됨';
+      } else {
+        fogBundle.classList.remove('paused');
+        pauseBadge.classList.remove('show');
+        label.textContent = '안개 영상 샘플 재생 중';
+      }
+    }
+
+    function clickPrev() {
+      if (activeSheetNum !== null) {
+        if (activeSheetNum > 1) {
+          openSheet(activeSheetNum - 1);
+        } else {
+          closeAllSheets(true);
+        }
+      } else {
+        window.location.href = '../index.html';
+      }
+    }
+
+    function clickNext() {
+      if (activeSheetNum !== null && activeSheetNum < TOTAL_SHEETS) {
+        openSheet(activeSheetNum + 1);
+      }
+    }
+
+    function clickHome() {
+      window.location.href = '../index.html';
+    }
+
+    function closeAllSheets(resetActive = true) {
+      stopSampleLoop();
+      for (let num = 1; num <= TOTAL_SHEETS; num += 1) {
+        const detail = document.getElementById(`sheet${num}Detail`);
+        const fogBundle = document.getElementById(`fogBundle${num}`);
+        const pauseBadge = document.getElementById(`pauseBadge${num}`);
+        if (detail) detail.classList.remove('active');
+        if (fogBundle) fogBundle.classList.remove('show', 'playing', 'paused');
+        if (pauseBadge) pauseBadge.classList.remove('show');
+      }
+      isPaused = false;
+      if (resetActive) {
+        activeSheetNum = null;
+        syncNavButtons();
+      }
+    }
+
+    function openSignup() {
+      const modal = document.getElementById('commonSignupModal');
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeSignup() {
+      const modal = document.getElementById('commonSignupModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    syncNavButtons();
+
+    const memberSignupForm = document.getElementById('memberSignupForm');
+    if (memberSignupForm) {
+      memberSignupForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = {
+          name: document.getElementById('memberName').value.trim(),
+          phone: document.getElementById('memberPhone').value.trim(),
+          region: document.getElementById('memberRegion').value,
+          birthType: document.querySelector('input[name="birthType"]:checked').value,
+          birthday: document.getElementById('memberBirthday').value,
+          anniversary: document.getElementById('memberAnniversary').value,
+          memo: document.getElementById('memberMemo').value.trim(),
+          agreeOptional: document.getElementById('agreeOptional').checked,
+          createdAt: new Date().toISOString()
+        };
+        const saved = JSON.parse(localStorage.getItem('gumeong_members') || '[]');
+        saved.push(formData);
+        localStorage.setItem('gumeong_members', JSON.stringify(saved));
+
+        const msg = document.getElementById('signupMessage');
+        if (msg) msg.textContent = '가입 신청이 접수되었습니다. 감사합니다!';
+        this.reset();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>실시간 현황 | 구멍가게이야기</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", sans-serif;
+      background: #f4f6f5;
+      color: #222;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 460px;
+      margin: 12px auto;
+      padding: 0 10px 28px;
+    }
+
+    .board-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e4ece8;
+    }
+
+    .board-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .board-header h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      color: #087443;
+    }
+
+    .board-header p {
+      margin: 0;
+      font-size: 12px;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    /* 가로 2열 × 3행 짝꿍 시트 탭 */
+    .paired-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .tab-pair-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #d7e2dc;
+      background: #f8faf9;
+      color: #333;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tab-btn.active {
+      background: #087443;
+      border-color: #087443;
+      color: #ffffff;
+    }
+
+    .tab-count {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      background: rgba(8, 116, 67, 0.12);
+      color: inherit;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    /* 현재 시트 구분 명판 */
+    .sheet-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: #eef8f2;
+      border-left: 4px solid #087443;
+      font-size: 13px;
+      font-weight: bold;
+      color: #087443;
+    }
+
+    .sheet-banner.is-member,
+    .sheet-banner.is-consult {
+      background: #eef8f2;
+      border-left-color: #087443;
+      color: #087443;
+    }
+
+    .sheet-banner.is-match,
+    .sheet-banner.is-done {
+      background: #edf4ff;
+      border-left-color: #1a73e8;
+      color: #1a73e8;
+    }
+
+    .sheet-banner.is-talent,
+    .sheet-banner.is-return {
+      background: #fff5ea;
+      border-left-color: #d96b00;
+      color: #b85600;
+    }
+
+    .sheet-sub {
+      font-size: 11px;
+      font-weight: normal;
+      color: #555;
+    }
+
+    .status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f9fbfa;
+      border: 1px solid #e3ebe7;
+      font-size: 12px;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .b-member  { background: #e6f4ed; color: #087443; }
+    .b-consult { background: #e6f4ed; color: #087443; }
+    .b-match   { background: #e8f0fe; color: #1a73e8; }
+    .b-done    { background: #e8f0fe; color: #1a73e8; }
+    .b-talent  { background: #feefe3; color: #d96b00; }
+    .b-return  { background: #feefe3; color: #d96b00; }
+
+    .region {
+      font-weight: bold;
+      color: #222;
+    }
+
+    .user {
+      color: #555;
+    }
+
+    .desc {
+      color: #666;
+      flex: 1 1 100%;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    /* 하단 클릭바: 이전 / 홈 / 다음 + 도움 요청 */
+    .bottom-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-clickbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid #087443;
+      background: #ffffff;
+      color: #087443;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .step-btn:hover {
+      background: #eef7f2;
+    }
+
+    .home-center-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #eef5f1;
+      border: 1px solid #cfe0d6;
+      color: #087443;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .home-center-btn:hover {
+      background: #e1efe7;
+    }
+
+    .primary-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #087443;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="board-card">
+      <header class="board-header">
+        <h1>📊 실시간 현황판</h1>
+        <p>광고판 묶음 흐름대로 단계별 시트를 확인합니다.</p>
+      </header>
+
+      <!-- 가로 2열 × 3행 탭 (1행: 회원/상담, 2행: 매칭/완료, 3행: 재능기부/사회환원) -->
+      <div class="paired-tabs" role="tablist">
+        <div class="tab-pair-row">
+          <button type="button" class="tab-btn active" data-stage="member" onclick="selectStage('member')">
+            <span>👥 현재 회원 수</span>
+            <span class="tab-count" id="tabCountMember">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-stage="consult" onclick="selectStage('consult')">
+            <span>📞 누적 상담</span>
+            <span class="tab-count" id="tabCountConsult">0</span>
+          </button>
+        </div>
+
+        <div class="tab-pair-row">
+          <button type="button" class="tab-btn" data-stage="match" onclick="selectStage('match')">
+            <span>🤝 전문가 매칭</span>
+            <span class="tab-count" id="tabCountMatch">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-stage="done" onclick="selectStage('done')">
+            <span>✅ 완료건</span>
+            <span class="tab-count" id="tabCountDone">0</span>
+          </button>
+        </div>
+
+        <div class="tab-pair-row">
+          <button type="button" class="tab-btn" data-stage="talent" onclick="selectStage('talent')">
+            <span>🌱 재능기부건</span>
+            <span class="tab-count" id="tabCountTalent">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-stage="return" onclick="selectStage('return')">
+            <span>💛 사회환원건</span>
+            <span class="tab-count" id="tabCountReturn">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 현재 보고 있는 시트 명판 -->
+      <div class="sheet-banner is-member" id="sheetBanner">
+        <span id="sheetBannerTitle">👥 현재 회원 수 시트 · 9개 구멍이</span>
+        <span class="sheet-sub" id="sheetBannerSub">함께 참여 중인 회원 흐름(최대 9개 시트)</span>
+      </div>
+
+      <!-- 현황 목록 (각 시트별 최대 9개 표시) -->
+      <section class="status-list" id="statusList">
+        <!-- 현재 회원 수 -->
+        <div class="status-row" data-stage="member"><span class="badge b-member">회원</span><span class="region">🇰🇷 한국 · 부산 해운대구</span><span class="user">봉*이</span><span class="desc">구멍가게 가족 가입 완료</span></div>
+        <div class="status-row" data-stage="member"><span class="badge b-member">회원</span><span class="region">🇰🇷 한국 · 서울 강남구</span><span class="user">김*수</span><span class="desc">이웃 회원 등록</span></div>
+        <div class="status-row" data-stage="member"><span class="badge b-member">회원</span><span class="region">🇺🇸 미국 · 뉴욕 맨해튼</span><span class="user">S*mith</span><span class="desc">해외 가족 회원 참여</span></div>
+        <div class="status-row" data-stage="member"><span class="badge b-member">회원</span><span class="region">🇯🇵 일본 · 도쿄 신주쿠구</span><span class="user">T*naka</span><span class="desc">해외 이웃 회원 합류</span></div>
+        <div class="status-row" data-stage="member"><span class="badge b-member">회원</span><span class="region">🇰🇷 한국 · 부산 동래구</span><span class="user">박*진</span><span class="desc">지역 회원 등록 완료</span></div>
+        <div class="status-row" data-stage="member"><span class="badge b-member">회원</span><span class="region">🇰🇷 한국 · 대구 수성구</span><span class="user">정*민</span><span class="desc">가족 회원 가입</span></div>
+        <div class="status-row" data-stage="member"><span class="badge b-member">회원</span><span class="region">🇰🇷 한국 · 인천 연수구</span><span class="user">강*숙</span><span class="desc">생활 공동체 참여</span></div>
+        <div class="status-row" data-stage="member"><span class="badge b-member">회원</span><span class="region">🇨🇦 캐나다 · 밴쿠버</span><span class="user">L*ee</span><span class="desc">해외 가족 회원 등록</span></div>
+        <div class="status-row" data-stage="member"><span class="badge b-member">회원</span><span class="region">🇰🇷 한국 · 대전 유성구</span><span class="user">조*희</span><span class="desc">신규 회원 합류</span></div>
+
+        <!-- 누적 상담 -->
+        <div class="status-row" data-stage="consult"><span class="badge b-consult">상담</span><span class="region">🇰🇷 한국 · 부산 해운대구</span><span class="user">봉*이</span><span class="desc">도움 요청 상담 접수</span></div>
+        <div class="status-row" data-stage="consult"><span class="badge b-consult">상담</span><span class="region">🇯🇵 일본 · 도쿄 신주쿠구</span><span class="user">T*naka</span><span class="desc">수리/설치 상담 확인 중</span></div>
+        <div class="status-row" data-stage="consult"><span class="badge b-consult">상담</span><span class="region">🇨🇦 캐나다 · 밴쿠버</span><span class="user">L*ee</span><span class="desc">생활 도움 접수 완료</span></div>
+        <div class="status-row" data-stage="consult"><span class="badge b-consult">상담</span><span class="region">🇰🇷 한국 · 인천 연수구</span><span class="user">강*숙</span><span class="desc">상담 연결 대기</span></div>
+        <div class="status-row" data-stage="consult"><span class="badge b-consult">상담</span><span class="region">🇰🇷 한국 · 대전 유성구</span><span class="user">조*희</span><span class="desc">상담 내용 확인 중</span></div>
+        <div class="status-row" data-stage="consult"><span class="badge b-consult">상담</span><span class="region">🇰🇷 한국 · 경기 성남시</span><span class="user">임*아</span><span class="desc">도움 요청 상담 접수</span></div>
+        <div class="status-row" data-stage="consult"><span class="badge b-consult">상담</span><span class="region">🇰🇷 한국 · 부산 사하구</span><span class="user">박*영</span><span class="desc">가전 수리 상담 접수</span></div>
+        <div class="status-row" data-stage="consult"><span class="badge b-consult">상담</span><span class="region">🇺🇸 미국 · LA 한인타운</span><span class="user">K*im</span><span class="desc">해외 가족 도움 문의</span></div>
+        <div class="status-row" data-stage="consult"><span class="badge b-consult">상담</span><span class="region">🇰🇷 한국 · 서울 노원구</span><span class="user">송*호</span><span class="desc">주거 환경 개선 상담</span></div>
+
+        <!-- 전문가 매칭 -->
+        <div class="status-row" data-stage="match"><span class="badge b-match">매칭</span><span class="region">🇺🇸 미국 · 뉴욕 맨해튼</span><span class="user">S*mith</span><span class="desc">전문가족 연결 진행 중</span></div>
+        <div class="status-row" data-stage="match"><span class="badge b-match">매칭</span><span class="region">🇰🇷 한국 · 부산 동래구</span><span class="user">박*진</span><span class="desc">담당 전문가족 배정 완료</span></div>
+        <div class="status-row" data-stage="match"><span class="badge b-match">매칭</span><span class="region">🇰🇷 한국 · 부산 사하구</span><span class="user">최*호</span><span class="desc">방문 일정 협의 진행 중</span></div>
+        <div class="status-row" data-stage="match"><span class="badge b-match">매칭</span><span class="region">🇬🇧 영국 · 런던 캠든</span><span class="user">W*lson</span><span class="desc">전문가족 매칭 조율 중</span></div>
+        <div class="status-row" data-stage="match"><span class="badge b-match">매칭</span><span class="region">🇦🇺 호주 · 시드니</span><span class="user">B*rown</span><span class="desc">담당 가족 연결 완료</span></div>
+        <div class="status-row" data-stage="match"><span class="badge b-match">매칭</span><span class="region">🇰🇷 한국 · 서울 송파구</span><span class="user">정*수</span><span class="desc">매칭 승인 대기 중</span></div>
+        <div class="status-row" data-stage="match"><span class="badge b-match">매칭</span><span class="region">🇰🇷 한국 · 인천 부평구</span><span class="user">한*우</span><span class="desc">전문가족 지정 완료</span></div>
+        <div class="status-row" data-stage="match"><span class="badge b-match">매칭</span><span class="region">🇰🇷 한국 · 대구 동구</span><span class="user">권*민</span><span class="desc">일정 맞춤 조율 중</span></div>
+        <div class="status-row" data-stage="match"><span class="badge b-match">매칭</span><span class="region">🇰🇷 한국 · 대전 서구</span><span class="user">손*정</span><span class="desc">전문가 연결 확정</span></div>
+
+        <!-- 완료건 -->
+        <div class="status-row" data-stage="done"><span class="badge b-done">완료</span><span class="region">🇰🇷 한국 · 서울 강남구</span><span class="user">김*수</span><span class="desc">매칭 후 서비스 완료</span></div>
+        <div class="status-row" data-stage="done"><span class="badge b-done">완료</span><span class="region">🇰🇷 한국 · 서울 마포구</span><span class="user">이*영</span><span class="desc">일정 진행 및 완료 확인</span></div>
+        <div class="status-row" data-stage="done"><span class="badge b-done">완료</span><span class="region">🇰🇷 한국 · 대구 수성구</span><span class="user">정*민</span><span class="desc">도움 완료 및 감사 인사</span></div>
+        <div class="status-row" data-stage="done"><span class="badge b-done">완료</span><span class="region">🇰🇷 한국 · 광주 서구</span><span class="user">윤*우</span><span class="desc">현장 점검 및 완료 처리</span></div>
+        <div class="status-row" data-stage="done"><span class="badge b-done">완료</span><span class="region">🇰🇷 한국 · 부산 기장군</span><span class="user">장*준</span><span class="desc">완료 확인 기록</span></div>
+        <div class="status-row" data-stage="done"><span class="badge b-done">완료</span><span class="region">🇰🇷 한국 · 부산 남구</span><span class="user">고*경</span><span class="desc">수리 서비스 완료</span></div>
+        <div class="status-row" data-stage="done"><span class="badge b-done">완료</span><span class="region">🇰🇷 한국 · 인천 남동구</span><span class="user">곽*태</span><span class="desc">도움 완료 후기 작성</span></div>
+        <div class="status-row" data-stage="done"><span class="badge b-done">완료</span><span class="region">🇰🇷 한국 · 대전 중구</span><span class="user">성*훈</span><span class="desc">연결 서비스 완료</span></div>
+        <div class="status-row" data-stage="done"><span class="badge b-done">완료</span><span class="region">🇩🇪 독일 · 베를린</span><span class="user">M*üller</span><span class="desc">글로벌 서비스 완료</span></div>
+
+        <!-- 재능기부건 -->
+        <div class="status-row" data-stage="talent"><span class="badge b-talent">재능기부</span><span class="region">🇰🇷 한국 · 부산 해운대구</span><span class="user">봉*이</span><span class="desc">생활 기술 재능기부 참여</span></div>
+        <div class="status-row" data-stage="talent"><span class="badge b-talent">재능기부</span><span class="region">🇰🇷 한국 · 서울 종로구</span><span class="user">한*진</span><span class="desc">전문가 재능 나눔 진행</span></div>
+        <div class="status-row" data-stage="talent"><span class="badge b-talent">재능기부</span><span class="region">🇰🇷 한국 · 부산 수영구</span><span class="user">오*석</span><span class="desc">이웃 맞춤 재능기부</span></div>
+        <div class="status-row" data-stage="talent"><span class="badge b-talent">재능기부</span><span class="region">🇯🇵 일본 · 오사카</span><span class="user">S*ato</span><span class="desc">해외 재능기부 연결</span></div>
+        <div class="status-row" data-stage="talent"><span class="badge b-talent">재능기부</span><span class="region">🇰🇷 한국 · 경기 수원시</span><span class="user">문*아</span><span class="desc">디지털/생활 안내 기부</span></div>
+        <div class="status-row" data-stage="talent"><span class="badge b-talent">재능기부</span><span class="region">🇰🇷 한국 · 부산 사하구</span><span class="user">박*영</span><span class="desc">현장 기술 재능기부</span></div>
+        <div class="status-row" data-stage="talent"><span class="badge b-talent">재능기부</span><span class="region">🇰🇷 한국 · 대구 달서구</span><span class="user">배*호</span><span class="desc">이웃 돕기 재능 나눔</span></div>
+        <div class="status-row" data-stage="talent"><span class="badge b-talent">재능기부</span><span class="region">🇺🇸 미국 · 시애틀</span><span class="user">J*ones</span><span class="desc">재능기부 활동 기록</span></div>
+        <div class="status-row" data-stage="talent"><span class="badge b-talent">재능기부</span><span class="region">🇰🇷 한국 · 광주 북구</span><span class="user">노*우</span><span class="desc">전문 재능기부 완료</span></div>
+
+        <!-- 사회환원건 -->
+        <div class="status-row" data-stage="return"><span class="badge b-return">사회환원</span><span class="region">🇰🇷 한국 · 서울 강남구</span><span class="user">김*수</span><span class="desc">서비스 완료 후 사회환원 등록</span></div>
+        <div class="status-row" data-stage="return"><span class="badge b-return">사회환원</span><span class="region">🇰🇷 한국 · 부산 기장군</span><span class="user">장*준</span><span class="desc">나눔 환원 기록 완료</span></div>
+        <div class="status-row" data-stage="return"><span class="badge b-return">사회환원</span><span class="region">🇰🇷 한국 · 대전 중구</span><span class="user">성*훈</span><span class="desc">지역 사회환원 연결</span></div>
+        <div class="status-row" data-stage="return"><span class="badge b-return">사회환원</span><span class="region">🇰🇷 한국 · 부산 남구</span><span class="user">고*경</span><span class="desc">환원 나눔 참여 완료</span></div>
+        <div class="status-row" data-stage="return"><span class="badge b-return">사회환원</span><span class="region">🇰🇷 한국 · 인천 남동구</span><span class="user">곽*태</span><span class="desc">사회환원 기록 등록</span></div>
+        <div class="status-row" data-stage="return"><span class="badge b-return">사회환원</span><span class="region">🇰🇷 한국 · 서울 마포구</span><span class="user">이*영</span><span class="desc">이웃 환원 나눔 완료</span></div>
+        <div class="status-row" data-stage="return"><span class="badge b-return">사회환원</span><span class="region">🇰🇷 한국 · 대구 수성구</span><span class="user">정*민</span><span class="desc">사회환원 발자취 등록</span></div>
+        <div class="status-row" data-stage="return"><span class="badge b-return">사회환원</span><span class="region">🇰🇷 한국 · 광주 서구</span><span class="user">윤*우</span><span class="desc">지역 나눔 환원 완료</span></div>
+        <div class="status-row" data-stage="return"><span class="badge b-return">사회환원</span><span class="region">🇩🇪 독일 · 베를린</span><span class="user">M*üller</span><span class="desc">글로벌 환원 나눔 기록</span></div>
+      </section>
+
+      <div class="bottom-actions">
+        <div class="step-clickbar">
+          <button type="button" class="step-btn" onclick="moveStage(-1)">◀ 이전</button>
+          <a href="../index.html#status" class="home-center-btn" aria-label="홈으로">🏠 홈</a>
+          <button type="button" class="step-btn" onclick="moveStage(1)">다음 ▶</button>
+        </div>
+        <a href="request.html" class="primary-btn">🤝 도움 요청하러 가기</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STAGES = ['member', 'consult', 'match', 'done', 'talent', 'return'];
+    const STAGE_META = {
+      member: {
+        title: '👥 현재 회원 수 시트 · 9개 구멍이',
+        sub: '함께하는 회원 흐름(최대 9개 시트)',
+        bannerClass: 'is-member'
+      },
+      consult: {
+        title: '📞 누적 상담 시트 · 9개 구멍이',
+        sub: '상담 접수 및 확인 흐름(최대 9개 시트)',
+        bannerClass: 'is-consult'
+      },
+      match: {
+        title: '🤝 전문가 매칭 시트 · 9개 구멍이',
+        sub: '전문가족 연결 및 조율(최대 9개 시트)',
+        bannerClass: 'is-match'
+      },
+      done: {
+        title: '✅ 완료건 시트 · 9개 구멍이',
+        sub: '매칭으로 이어진 완료 기록(최대 9개 시트)',
+        bannerClass: 'is-done'
+      },
+      talent: {
+        title: '🌱 재능기부건 시트 · 9개 구멍이',
+        sub: '우리가 나누는 재능기부 흐름(최대 9개 시트)',
+        bannerClass: 'is-talent'
+      },
+      return: {
+        title: '💛 사회환원건 시트 · 9개 구멍이',
+        sub: '함께 일군 사회환원 기록(최대 9개 시트)',
+        bannerClass: 'is-return'
+      }
+    };
+
+    let currentStageIndex = 0;
+
+    function updateTabCounts() {
+      const rows = Array.from(document.querySelectorAll('#statusList .status-row'));
+      const ids = {
+        member: 'tabCountMember',
+        consult: 'tabCountConsult',
+        match: 'tabCountMatch',
+        done: 'tabCountDone',
+        talent: 'tabCountTalent',
+        return: 'tabCountReturn'
+      };
+
+      Object.keys(ids).forEach(function (stage) {
+        const count = rows.filter(r => r.getAttribute('data-stage') === stage).length;
+        const el = document.getElementById(ids[stage]);
+        if (el) el.textContent = count;
+      });
+    }
+
+    function updateBanner(stage) {
+      const meta = STAGE_META[stage] || STAGE_META.member;
+      const banner = document.getElementById('sheetBanner');
+      banner.className = 'sheet-banner ' + meta.bannerClass;
+      document.getElementById('sheetBannerTitle').textContent = meta.title;
+      document.getElementById('sheetBannerSub').textContent = meta.sub;
+    }
+
+    function renderRows() {
+      const stage = STAGES[currentStageIndex];
+      const rows = Array.from(document.querySelectorAll('#statusList .status-row'));
+      const matched = rows.filter(function (row) {
+        return row.getAttribute('data-stage') === stage;
+      });
+
+      rows.forEach(function (row) { row.style.display = 'none'; });
+      matched.slice(0, 9).forEach(function (row) { row.style.display = 'flex'; });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-stage') === stage);
+      });
+
+      updateBanner(stage);
+    }
+
+    function selectStage(stage) {
+      const found = STAGES.indexOf(stage);
+      currentStageIndex = found >= 0 ? found : 0;
+      renderRows();
+    }
+
+    function moveStage(delta) {
+      if (delta < 0 && currentStageIndex === 0) {
+        window.location.href = '../index.html#status';
+        return;
+      }
+
+      const nextIndex = currentStageIndex + delta;
+      if (nextIndex >= STAGES.length) {
+        currentStageIndex = 0;
+      } else if (nextIndex < 0) {
+        currentStageIndex = 0;
+      } else {
+        currentStageIndex = nextIndex;
+      }
+      renderRows();
+    }
+
+    updateTabCounts();
+    renderRows();
+  </script>
+</body>
+</html>
