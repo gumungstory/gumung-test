@@ -1,0 +1,2796 @@
+/* ========================================
+   구멍가게이야기 - 전체 CSS
+   ======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}   
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Noto Sans KR", "맑은 고딕", "Malgun Gothic", sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+header {
+    background: #4caf50;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 50px;
+    font-weight: 800;
+    animation: fadeIn 1.2s ease;
+}
+
+header p {
+    margin: 10px 0 0;
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* ========================================
+   NAV
+   ======================================== */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #2c7a4b;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a{
+    padding:10px 14px;
+    color:#222;
+    text-decoration:none;
+    font-family:"Malgun Gothic","맑은 고딕",sans-serif;
+    font-size:18px;
+    font-weight:700;
+    border-radius:10px;
+}
+
+nav a:hover {
+    color: #ffe082;
+    background: rgba(255,255,255,0.18);
+}
+
+nav a.active {
+    background: white;
+    color: #2c7a4b;
+}
+
+/* ========================================
+   MAIN
+   ======================================== */
+
+main {
+    width: min(900px, calc(100% - 30px));
+    margin: 30px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #2c7a4b;
+}
+
+p {
+    line-height: 1.8;
+    color: #555;
+}
+
+/* ========================================
+   ABOUT
+   ======================================== */
+
+
+#about p {
+    font-size: 19px;
+    line-height: 1.8;
+    font-weight: 600;
+    text-align: center;
+    margin: 10px 0;
+} 
+
+.about-intro {
+    text-align: center;
+}
+
+#about h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c7a4b;
+    text-align: center;
+}
+
+#about ul {
+    padding-left: 0;
+    list-style-position: inside;
+    text-align: center;
+    font-size: 19px;
+    line-height: 2;
+    font-weight: 600;
+}
+
+/* ========================================
+   STORY
+   ======================================== */
+
+
+#story p {
+    font-size: 18px;
+    line-height: 1.9;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+/* ========================================
+   MAIN IMAGE
+   ======================================== */
+
+.main-image {
+    width: 90%;
+    max-width: 850px;
+    height: auto;
+    display: block;
+    margin: 30px auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ========================================
+   CARD
+   ======================================== */
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+}
+
+/* ========================================
+   BUTTON
+   ======================================== */
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #2c7a4b;
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.btn:hover {
+    background: #1f5f3b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* ========================================
+   LANGUAGE
+   ======================================== */
+
+#language {
+    width: 90%;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 20px;
+    background: #fff;
+    border: 2px solid #2c7a4b;
+    border-radius: 15px;
+    text-align: center;
+}
+
+
+#language button {
+    display: block;
+    width: 90%;
+    max-width: 400px;
+    margin: 8px auto;
+    padding: 13px;
+    border: 1px solid #2c7a4b;
+    border-radius: 10px;
+    background: #fff;
+    color: #2c7a4b;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#language button:hover {
+    background: #2c7a4b;
+    color: #fff;
+}
+
+#language button.selected {
+    background: #2c7a4b;
+    color: #fff;
+}
+
+/* ========================================
+   REGION
+   ======================================== */
+
+.region-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 90%;
+    margin: 20px auto 0;
+}
+
+.region-button {
+    width: 100%;
+    min-height: 58px;
+    padding: 10px 6px;
+    border: 2px solid #bbb;
+    border-radius: 10px;
+    background: #fff;
+    color: #111;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.2;
+    transition: 0.25s ease;
+}
+
+.region-button:hover {
+    border-color: #2c7a4b;
+    background: #f0faf4;
+    transform: translateY(-2px);
+}
+
+.region-button.selected {
+    background: #2c7a4b;
+    color: white;
+    border-color: #2c7a4b;
+}
+
+.region-button .region-name {
+    display: inline;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.region-button .status {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 2px 5px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #087443;
+    background: #b8e8cf;
+}
+
+/* ========================================
+   SUBCATEGORY / HELP
+   ======================================== */
+
+.subcategory,
+.help-category {
+    margin: 40px 0;
+    padding: 30px;
+    background: #e8f8f5 !important;
+    border-radius: 15px;
+}
+
+
+/* 제목 */
+.subcategory h2,
+.help-category h2 {
+    margin: 0 0 15px;
+    font-size: 28px;
+    font-weight: 900;
+    color: #2c7a4b;
+}
+
+/* 목록 */
+.subcategory-list,
+.help-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* 선택 버튼 */
+.subcategory-list button,
+.help-list button {
+    padding: 18px 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* 마우스 올림 */
+.subcategory-list button:hover,
+.help-list button:hover {
+    border-color: #2c7a4b;
+    background: #f0faf4;
+}
+
+/* 선택됨 */
+.subcategory-list button.selected,
+.help-list button.selected {
+    background: #2c7a4b;
+    color: #fff;
+    border-color: #2c7a4b;
+}
+
+/* ========================================
+   REQUEST
+   ======================================== */
+.request,
+.contact-form {
+    margin: 40px 0;
+    padding: 30px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.request h2,
+.contact-form h2 {
+    text-align: center;
+    color: #2c7a4b;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.form-group textarea,
+.request textarea,
+.contact input,
+.contact textarea,
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    resize: vertical;
+}
+
+.form-group textarea:focus,
+.request textarea:focus,
+.contact input:focus,
+.contact textarea:focus,
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #2c7a4b;
+    box-shadow: 0 0 0 3px rgba(44,122,75,0.1);
+}
+
+/* ========================================
+   CONTACT METHOD
+   ======================================== */
+
+.contact-method {
+    margin: 35px 0;
+    text-align: center;
+}
+
+.contact-method h3 {
+    font-size: 24px;
+    color: #2e8b57;
+}
+
+.contact-guide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: #111;
+}
+
+.contact-options {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.contact-btn {
+    width: 150px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 2px solid #ddd;
+    border-radius: 30px;
+    background: white;
+    color: #333;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(76,175,80,0.15);
+    transition: 0.3s;
+}
+
+.contact-btn:hover,
+.contact-btn.selected {
+    background: #2c7a4b;
+    color: white;
+    border-color: #2c7a4b;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   SUBMIT
+   ======================================== */
+
+#requestSubmit {
+    display: block;
+    width: 180px;
+    height: 58px;
+    margin: 25px auto;
+    border: 2px solid #2c7a4b;
+    border-radius: 30px;
+    background: white;
+    color: #000;
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#requestSubmit:hover {
+    background: #2c7a4b;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   CALENDAR
+   ======================================== */
+
+.schedule {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.schedule-description {
+    font-size: 18px;
+    font-weight: 800 !important;
+    color: #333 !important;
+    text-align: center !important;
+}
+
+.calendar-title {
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.calendar-box {
+    width: 100%;
+    padding: 22px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.calendar-header strong {
+    font-size: 25px;
+}
+
+.calendar-header button {
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 14px;
+    background: #eaf5ea;
+    color: #4c8b4c;
+    font-size: 30px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.calendar-header button:hover {
+    background: #d9ecd9;
+}
+
+.weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.weekdays {
+    margin-bottom: 8px;
+}
+
+.weekdays span {
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #555;
+}
+
+.weekdays span:first-child {
+    color: #e05252;
+}
+
+.weekdays span:last-child {
+    color: #477bc4;
+}
+
+.calendar-empty {
+    min-height: 56px;
+}
+
+.calendar-day {
+    min-height: 56px;
+    width: 100%;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: #f4f7f4;
+    color: #333;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calendar-day:hover {
+    background: #e4f2e4;
+    border-color: #72a872;
+    transform: scale(1.03);
+}
+
+.calendar-day.selected {
+    background: #65a765;
+    border-color: #65a765;
+    color: white;
+    font-weight: 800;
+}
+
+.calendar-day.today
+ {
+    background: #fff3cd;
+    border: 3px solid #ff9800;
+    color: #d97706;
+    font-weight: 900;
+}
+
+.selected-date {
+    margin: 20px auto 0;
+    padding: 16px;
+    border-radius: 14px;
+    background: #eef8ee;
+    color: #4d7f4d;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* ========================================
+   STATUS
+   ======================================== */
+
+.status-list {
+    margin: 30px 0;
+}
+
+.status-item {
+    display: none;
+    padding: 15px;
+    margin: 8px 0;
+    border-radius: 10px;
+    background: #eee;
+}
+
+.status-item.active,
+.status-item.completed {
+    display: block;
+}
+
+.status-item.active
+ {
+    background: #2c7a4b;
+    color: white;
+    font-weight: bold;
+}
+
+/* ========================================
+   FAMILY MATCH
+   ======================================== */
+
+.family-match {
+    margin: 40px 0;
+    padding: 30px;
+    background: #f6fff6;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.family-match h2,
+.family-match > p {
+    text-align: center;
+}
+
+.family-request-card,
+.family-info {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #2c7a4b;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.family-request-card h3,
+.family-info h3 {
+    margin-top: 0;
+    color: #2c7a4b;
+}
+
+.family-request-card p,
+.family-info p {
+    margin: 12px 0;
+}
+
+.family-request-card span,
+.family-info span {
+    font-weight: bold;
+    color: #333;
+}
+
+.connection-status {
+    margin-top: 20px !important;
+    padding: 15px;
+    background: #e8f5e9;
+    border-radius: 10px;
+}
+
+#family-status {
+    color: #2563eb;
+}
+
+.family-connect-button {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #2c7a4b;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.family-connect-button:hover {
+    background: #1f5f3b;
+    transform: translateY(-2px);
+}
+
+.family-connect-button:disabled {
+    background: #999;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   QUOTE METHOD
+   ======================================== */
+
+#quote-method-box {
+    margin-top: 30px;
+}
+
+#quote-method-box h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #2c7a4b;
+}
+
+.quote-method-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.quote-method-list button {
+    min-height: 110px;
+    padding: 20px;
+    border: 2px solid #ddd;
+    border-radius: 15px;
+    background: white;
+    color: #333;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.quote-method-list button:hover {
+    border-color: #2c7a4b;
+    transform: translateY(-2px);
+}
+
+.quote-method-list button small {
+    display: block;
+    margin-top: 10px;
+    color: #777;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* ========================================
+   AGREEMENT
+   ======================================== */
+
+.agreement {
+    margin: 40px 0;
+    padding: 30px;
+    background: #fffaf0;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.agreement h2 {
+    text-align: center;
+}
+
+.agreement-info {
+    margin-top: 25px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    border-left: 5px solid #2c7a4b;
+}
+
+.agreement-info p {
+    margin: 10px 0;
+}
+
+.negotiation-area {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.negotiation-area label {
+    display: block;
+    margin: 18px 0 7px;
+    font-weight: bold;
+}
+
+.negotiation-area input,
+.negotiation-area textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.negotiate-button,
+.agreement-complete-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.negotiate-button {
+    background: #2c7a4b;
+    color: white;
+}
+
+.agreement-complete-button {
+    background: #2563eb;
+    color: white;
+}
+
+.negotiate-button:hover {
+    background: #1f5f3b;
+}
+
+.agreement-complete-button:hover {
+    background: #1d4ed8;
+}
+
+/* ========================================
+   PROCESS
+   ======================================== */
+
+.process {
+    margin-top: 50px;
+    padding: 40px;
+    background: #f8fff9;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.process h2 {
+    color: #2c7a4b;
+}
+
+.process-box {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.process-box h3 {
+    color: #2c7a4b;
+}
+
+.process-info p {
+    margin: 10px 0;
+}
+
+/* ========================================
+   COMPLETE
+   ======================================== */
+
+.complete {
+    margin: 40px 0;
+    padding: 30px;
+    text-align: center;
+    background: #f6fff6;
+    border-radius: 15px;
+}
+
+.complete-info {
+    margin-top: 20px;
+}
+
+.complete-info p {
+    margin: 10px 0;
+}
+
+/* ========================================
+   PHOTO
+   ======================================== */
+
+#previewArea {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.photo-box {
+    text-align: center;
+}
+
+.photo-box img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.photo-box button {
+    margin-top: 7px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+/* ========================================
+   IMAGE MODAL
+   ======================================== */
+
+#imageModal,
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+#imageModal img,
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+#closeModal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+#previousImage,
+#nextImage {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55px;
+    height: 70px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.55);
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+#previousImage {
+    left: 20px;
+}
+
+#nextImage {
+    right: 20px;
+}
+
+#previousImage:hover,
+#nextImage:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+footer,
+#footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    margin-top: 30px;
+}
+
+.footer-wrap h3 {
+    margin-bottom: 20px;
+    color: white;
+}
+
+.footer-wrap p {
+    margin: 8px 0;
+    color: #ddd;
+}
+
+.footer-wrap small {
+    display: block;
+    margin-top: 25px;
+    color: #bbb;
+}
+
+/* ========================================
+   TOP BUTTON
+   ======================================== */
+
+#topBtn {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 2000;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: #2c7a4b;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+#topBtn:hover {
+    background: #1f5f3b;
+    transform: scale(1.1);
+}
+
+/* ========================================
+   ANIMATION
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeUp 1s ease forwards;
+}
+
+/* ========================================
+   FAMILY PAGE
+   ======================================== */
+
+.family-page {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.family-page .main-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #087443;
+    margin: 10px 0 35px;
+}
+
+.family-page .family-card,
+.family-page .sharing-card {
+    background: white;
+    border-radius: 18px;
+    padding: 30px 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.family-page .family-card h2,
+.family-page .sharing-card h3 {
+    margin-top: 0;
+    color: #665844;
+}
+
+.family-page .family-card p,
+.family-page .sharing-card p {
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.sharing {
+    margin-top: 42px;
+}
+
+.sharing-title {
+    text-align: center;
+    font-size: 28px;
+    color: #087443;
+    margin-bottom: 25px;
+}
+
+.home-btn {
+    display: block;
+    width: fit-content;
+    margin: 40px auto;
+    padding: 12px 24px;
+    background: #087443;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    header p {
+        font-size: 17px;
+    }
+
+    nav {
+        padding: 10px;
+    }
+
+    nav a {
+        margin: 3px;
+        padding: 7px 10px;
+        font-size: 14px;
+    }
+
+    main {
+        width: calc(100% - 20px);
+        padding: 20px 15px;
+        margin: 20px auto;
+    }
+
+    .region-grid,
+    .subcategory-list,
+    .help-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quote-method-list {
+        grid-template-columns: 1fr;
+    }
+
+    .family-match,
+    .agreement,
+    .process,
+    .complete {
+        padding: 20px;
+    }
+
+    .calendar-box {
+        padding: 18px 10px;
+    }
+
+    .calendar-header strong {
+        font-size: 21px;
+    }
+
+    .calendar-header button {
+        width: 44px;
+        height: 44px;
+        font-size: 25px;
+    }
+
+    .weekdays,
+    .calendar-days {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        min-height: 52px;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    .calendar-empty {
+        min-height: 52px;
+    }
+
+    .contact-btn {
+        width: 140px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .region-grid {
+        gap: 7px;
+    }
+
+    .region-button {
+        padding: 16px 5px;
+    }
+
+    .region-button .region-name {
+        font-size: 16px;
+    }
+
+    .region-button .status {
+        font-size: 11px;
+    }
+
+    .subcategory-list,
+    .help-list {
+        gap: 8px;
+    }
+
+    .subcategory-list button,
+    .help-list button {
+        padding: 14px 7px;
+        font-size: 14px;
+    }
+
+    .calendar-day {
+        min-height: 48px;
+        font-size: 14px;
+    }
+
+    .family-page .family-card,
+    .family-page .sharing-card {
+        padding: 24px 20px;
+    }
+
+    .family-page .family-card p,
+    .family-page .sharing-card p {
+        font-size: 16px;
+    }
+
+    .sharing-title {
+        font-size: 24px;
+    }
+}
+
+/* 돌아가기 */
+
+/* ========================================
+   구·군 클릭바
+   ======================================== */
+
+.district-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.district-button {
+    width: 100%;
+    padding: 12px 8px;
+    border: 2px solid #bbb;
+    border-radius: 10px;
+    background: white;
+    color: #111;
+    cursor: pointer;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.district-button:hover {
+    border-color: #2c7a4b;
+    background: #f0faf4;
+}
+
+.district-button.selected {
+    background: #2c7a4b;
+    color: white;
+    border-color: #2c7a4b;
+}
+
+/* 지역 다시 선택 버튼 */
+.back-button {
+    display: block;
+    width: fit-content;
+    margin: 15px 0 20px;
+    padding: 10px 18px;
+    border: 2px solid #2c7a4b;
+    border-radius: 10px;
+    background: #fff4dc;
+    color: #000;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background: #e8f5e9;
+    border-color: #2c7a4b;
+}
+
+/* =========================
+   도움 선택 안내
+========================= */
+.help-guide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    font-size:16px;
+    font-weight:800;
+    text-align:center;
+}
+
+.help-arrow{
+    display:inline-block;
+    color:#003b8f;
+    font-size:32px;
+    font-weight:900;
+    line-height:.7;
+    margin:0 -10px;
+    animation:helpArrowMove 0.8s ease-in-out infinite alternate;
+}
+
+.help-guide-text{
+    margin:0 5px;
+    font-size: 20px;
+    font-weight:900;
+    color:#111;
+    text-align: center;
+}
+
+@keyframes helpArrowMove{
+    from{
+        transform:translateY(-4px);
+    }
+    to{
+        transform:translateY(7px);
+    }
+}
+
+
+/* 구·군 선택 안내 - 별도 */
+.district-guide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    text-align:center;
+}
+
+.district-arrow{
+    display:inline-block;
+    color:#003b8f;
+    font-size:32px;
+    font-weight:900;
+    line-height:.7;
+    margin:0 -10px;
+    animation:districtArrowMove 0.8s ease-in-out infinite alternate;
+}
+
+.district-guide-text{
+    margin:0 5px;
+    font-size:20px;
+    font-weight:900;
+    color:#111;
+}
+
+@keyframes districtArrowMove{
+    from{
+        transform:translateY(-4px);
+    }
+    to{
+        transform:translateY(7px);
+    }
+}
+
+/* 세부 분야 제목 */
+
+/* 요청사항·사진첨부 제목/부제목 */
+.request-sheet h2{
+    font-size:28px;
+    font-weight:900;
+    text-align:center;
+}
+
+.request-sheet p{
+    font-size:20px;
+    font-weight:900;
+    text-align:center;
+}
+
+.request-guide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    font-size:20px;
+    font-weight:900;
+    text-align:center;
+}
+
+.request-arrow{
+    display:inline-block;
+    color:#003b8f;
+    font-size:32px;
+    font-weight:900;
+    line-height:.7;
+    margin:0 -10px;
+    animation:requestArrowMove 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes requestArrowMove{
+    from{
+        transform:translateY(-4px);
+    }
+    to{
+        transform:translateY(7px);
+    }
+}
+
+
+/* 세부 분야 설명 */
+.subcategory > p{
+    font-size:20px;
+    font-weight:900;
+    color:#111;
+    text-align:center;
+    margin: 10px 0;
+}
+
+/* 세부 분야 화살표 - 별도 */
+.subcategory-guide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    text-align:center;
+}
+
+.subcategory-arrow{
+    display:inline-block;
+    color:#003b8f;
+    font-size:32px;
+    font-weight:900;
+    line-height:.7;
+    margin:0 -10px;
+    animation:subcategoryArrowMove 0.8s ease-in-out infinite alternate;
+}
+
+.subcategory-guide-text{
+    margin:0 5px;
+    font-size:20px;
+    font-weight:900;
+    color:#111;
+}
+
+@keyframes subcategoryArrowMove{
+    from{
+        transform:translateY(-4px);
+    }
+    to{
+        transform:translateY(7px);
+    }
+}
+
+#requestInput::placeholder{
+    font-size:15px;
+    font-weight: 900;
+}
+
+/* 희망 날짜 + 연락 방법 속 시트 */
+.schedule-contact-sheet{
+    padding:25px 20px;
+    background:#FFF0F5;
+}
+
+/* 희망 날짜 속 시트 */
+.schedule-contact-sheet > h2,
+.schedule-contact-sheet > .schedule-description,
+.schedule-contact-sheet > .calendar-title,
+.schedule-contact-sheet > .calendar-box,
+.schedule-contact-sheet > .selected-date{
+    width:90%;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* 연락 방법 속 시트 */
+.schedule-contact-sheet .contact-method{
+    width:90%;
+    margin:30px auto 10px;
+    padding:20px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+
+/* 희망 날짜 · 연락 방법 글자 크기 */
+
+.schedule-contact-sheet .schedule-description{
+    font-size:16px;
+    font-weight:800;
+}
+
+.schedule-contact-sheet .contact-guide{
+    font-size:18px;
+    font-weight:900;
+}
+
+
+
+/* ========================================
+   희망 날짜 · 연락 방법 안내 화살표
+======================================== */
+
+.schedule-guide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    text-align:center;
+    margin:10px 0 15px;
+}
+
+.schedule-arrow{
+    display:inline-block;
+    color:#003b8f;
+    font-size:28px;
+    font-weight:900;
+    line-height:.7;
+    margin:0 -8px;
+    animation:scheduleArrowMove 0.8s ease-in-out infinite alternate;
+}
+
+.schedule-guide-text{
+    margin:0 5px;
+    font-size:18px;
+    font-weight:900;
+    color:#111;
+}
+
+@keyframes scheduleArrowMove{
+    from{
+        transform:translateY(-4px);
+    }
+    to{
+        transform:translateY(7px);
+    }
+}
+
+
+/* =========================
+   접수 시트
+   ========================= */
+
+/* 1. 바탕색 */
+.request-sheet{
+    background:#FFF0F5;
+}
+
+
+/* =========================
+   접수하기 클릭바
+   ========================= */
+
+.request-submit-bar{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    margin:20px auto !important;
+    gap:0 !important;
+}
+
+.request-submit-button{
+    margin:0 !important;
+    min-width:180px !important;
+    padding:16px 30px !important;
+    font-size:20px !important;
+    font-weight:900 !important;
+}
+
+/* 화살표 */
+.submit-arrow{
+    display:inline-block !important;
+    width:auto !important;
+    margin:0 !important;
+    padding:0 !important;
+    color:#1976D2 !important;
+    font-family:Arial,sans-serif !important;
+    font-size:30px !important;
+    font-weight:900 !important;
+    line-height:1 !important;
+    letter-spacing:-5px !important;
+    white-space:nowrap !important;
+    -webkit-text-stroke:2px #1976D2 !important;
+    text-shadow:
+        1px 0 #1976D2,
+       -1px 0 #1976D2,
+        0 1px #1976D2,
+        0 -1px #1976D2 !important;
+}
+
+/* 왼쪽 화살표만 조금 더 멀리 */
+.request-submit-bar .submit-arrow:first-child{
+    margin-right:15px !important;
+}
+
+/* 오른쪽은 현재 그대로 */
+.request-submit-bar .submit-arrow:last-child{
+    margin-left:10px !important;
+}
+
+/* 살짝 움직임 */
+.request-submit-bar .submit-arrow:first-child{
+    animation:arrowLeft .7s ease-in-out infinite alternate;
+}
+
+.request-submit-bar .submit-arrow:last-child{
+    animation:arrowRight .7s ease-in-out infinite alternate;
+}
+
+@keyframes arrowLeft{
+    from{transform:translateX(2px);}
+    to{transform:translateX(-2px);}
+}
+
+@keyframes arrowRight{
+    from{transform:translateX(-2px);}
+    to{transform:translateX(2px);}
+}
+
+/* =========================
+   ② 접수 전 확인
+   ========================= */
+
+.request-confirm{
+    background:#FFF0F5;
+    padding:25px 15px;
+}
+
+.request-confirm h2{
+    font-size:28px;
+    font-weight:900;
+    text-align:center;
+}
+
+.request-confirm-subtitle{
+    text-align:center;
+    font-size:18px;
+    font-weight:900;
+    margin: 10px 0;
+}
+
+.request-confirm-card{
+    width:90%;
+    margin:25px auto;
+    padding:20px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    box-sizing:border-box;
+}
+
+.confirm-item{
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+}
+
+.confirm-item:last-child{
+    border-bottom:none;
+}
+
+.confirm-item strong{
+    display:block;
+    font-size:17px;
+    font-weight:900;
+    margin-bottom:6px;
+}
+
+.confirm-item p{
+    margin:0;
+    font-size:16px;
+}
+
+#confirm-photo{
+    font-size:16px;
+}
+
+
+/* =========================
+   ③ 진행 흐름 - ① 접수
+   ========================= */
+
+.request-status.process-sheet{
+    background:#EAF4FF;
+    padding:25px 15px;
+    box-sizing:border-box;
+}
+
+/* 제목 통일 */
+.process-sheet h2{
+    font-size:28px;
+    font-weight:900;
+    text-align:center;
+    margin:0 0 10px;
+}
+
+/* 부제목 통일 */
+.process-subtitle{
+    text-align:center;
+    font-size:18px;
+    font-weight:900;
+    margin:0 0 25px;
+}
+
+/* 진행 단계 */
+.request-status .status-list{
+    width:90%;
+    margin:0 auto;
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-sizing:border-box;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* 단계 하나 */
+.request-status .status-item{
+    padding:15px;
+    margin:8px 0;
+    border-radius:10px;
+    background:#f5f5f5;
+    font-size:17px;
+    font-weight:800;
+    text-align:center;
+}
+
+/* 현재 단계 */
+.request-status .status-item.active
+{
+    background:#1976D2;
+    color:#fff;
+    font-weight:900;
+}
+
+/* 아래 화살표 */
+.request-status .process-arrow{
+    text-align:center;
+    color:#1976D2;
+    font-size:30px;
+    font-weight:900;
+    line-height:1;
+    margin:18px 0;
+}
+
+/* 다음 단계 */
+.request-status .next-status-button{
+    display:block;
+    margin:0 auto;
+    font-size:18px;
+    font-weight:900;
+}
+
+/* =========================
+   ③ 진행 흐름 - ② 담당자 확인
+   ========================= */
+
+.manager.process-sheet{
+    background:#F3E8FF;
+    padding:25px 15px;
+    box-sizing:border-box;
+}
+
+/* 제목 */
+.manager.process-sheet h2{
+    font-size:28px;
+    font-weight:900;
+    text-align:center;
+    margin:0 0 10px;
+}
+
+/* 부제목 */
+.manager.process-subtitle{
+    text-align:center;
+    font-size:18px;
+    font-weight:900;
+    margin:0 0 25px;
+}
+
+/* 담당자 확인 카드 */
+.manager-request-card{
+    width:90%;
+    margin:0 auto;
+    padding:20px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    box-sizing:border-box;
+}
+
+/* 진행 단계 */
+.manager-status{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.manager-step{
+    padding:16px;
+    background:#f5f5f5;
+    border-radius:10px;
+    text-align:center;
+    font-size:17px;
+    font-weight:800;
+}
+
+/* 현재 단계 */
+.manager-step.active
+{
+    background:#7B1FA2;
+    color:#fff;
+    font-weight:900;
+}
+
+/* 아래 화살표 */
+.manager .process-arrow{
+    text-align:center;
+    color:#7B1FA2;
+    font-size:30px;
+    font-weight:900;
+    line-height:1;
+    margin:18px 0;
+}
+
+/* 다음 단계 */
+.manager-next-button{
+    display:block;
+    margin:0 auto;
+    font-size:18px;
+    font-weight:900;
+}
+
+/* =========================
+   ③ 진행 흐름 - ③ 견적
+   ========================= */
+
+.agreement.process-quote{
+    background:#FFF4D6;
+    padding:25px 15px;
+    box-sizing:border-box;
+}
+
+/* 제목 */
+.process-quote h2{
+    font-size:28px;
+    font-weight:900;
+    text-align:center;
+    margin:0 0 10px;
+}
+
+/* 부제목 */
+.process-quote .process-subtitle{
+    text-align:center;
+    font-size:18px;
+    font-weight:900;
+    margin:0 0 25px;
+}
+
+/* 견적 정보 */
+.process-quote .process-card{
+    width:90%;
+    margin:0 auto 20px;
+    padding:20px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    box-sizing:border-box;
+}
+
+/* 정보 항목 */
+.process-quote .process-item{
+    padding:14px 0;
+    border-bottom:1px solid #eee;
+}
+
+.process-quote .process-item:last-child{
+    border-bottom:none;
+}
+
+.process-quote .process-item strong{
+    display:block;
+    font-size:17px;
+    font-weight:900;
+    margin-bottom:5px;
+}
+
+.process-quote .process-item p{
+    margin:0;
+    font-size:16px;
+}
+
+/* 견적 금액 강조 */
+.process-quote .quote-amount{
+    background:#FFF9E8;
+    border-radius:10px;
+    padding:16px;
+}
+
+.process-quote #agreement-quote{
+    font-size:20px;
+    font-weight:900;
+    color:#D97706;
+}
+
+/* 비용 협의 버튼 */
+.process-quote .negotiate-button{
+    display:block;
+    margin:20px auto;
+    font-size:18px;
+    font-weight:900;
+}
+
+/* 아래 화살표 */
+.process-quote .process-arrow{
+    text-align:center;
+    color:#D97706;
+    font-size:30px;
+    font-weight:900;
+    line-height:1;
+    margin:18px 0;
+}
+
+/* 다음 단계 */
+.process-quote .quote-next-button{
+    display:block;
+    margin:0 auto;
+    font-size:18px;
+    font-weight:900;
+}
+
+
+/* =========================
+   ④ 비용 합의
+   ========================= */
+
+.agreement-negotiation-sheet{
+    background:#E8F5E9;
+    padding:25px 15px;
+    box-sizing:border-box;
+    display:block !important;
+    visibility:visible !important;
+}
+
+
+/* 제목 */
+.agreement-negotiation-sheet h2{
+    font-size:28px;
+    font-weight:900;
+    text-align:center;
+    margin:0 0 10px;
+}
+
+/* 부제목 */
+.agreement-negotiation-sheet .process-subtitle{
+    text-align:center;
+    font-size:18px;
+    font-weight:900;
+    margin:0 0 25px;
+}
+
+/* 입력 카드 */
+.negotiation-card{
+    width:90%;
+    margin:0 auto;
+    padding:20px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    box-sizing:border-box;
+}
+
+/* 항목 */
+.negotiation-item{
+    margin-bottom:18px;
+}
+
+.negotiation-item:last-child{
+    margin-bottom:0;
+}
+
+.negotiation-item label{
+    display:block;
+    font-size:17px;
+    font-weight:900;
+    margin-bottom:8px;
+}
+
+.negotiation-item input,
+.negotiation-item textarea{
+    width:100%;
+    padding:12px;
+    box-sizing:border-box;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+}
+
+/* 화살표 */
+.agreement-negotiation-sheet .process-arrow{
+    text-align:center;
+    color:#2E7D32;
+    font-size:30px;
+    font-weight:900;
+    line-height:1;
+    margin:18px 0;
+}
+
+/* 합의 완료 */
+.agreement-negotiation-sheet
+.agreement-complete-button{
+    display:block;
+    margin:0 auto;
+    font-size:18px;
+    font-weight:900;
+}
+
+/* =========================
+   ⑤ 진행
+   ========================= */
+
+.process-work{
+    background:#E8F5E9;
+    padding:25px 15px;
+    box-sizing:border-box;
+}
+
+/* 제목 */
+.process-work h2{
+    font-size:28px;
+    font-weight:900;
+    text-align:center;
+    margin:0 0 10px;
+}
+
+/* 부제목 */
+.process-work .process-subtitle{
+    text-align:center;
+    font-size:18px;
+    font-weight:900;
+    margin:0 0 25px;
+}
+
+/* 진행 내용 카드 */
+.process-work .process-card{
+    width:90%;
+    margin:0 auto 20px;
+    padding:20px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    box-sizing:border-box;
+}
+
+/* 내용 */
+.process-work .process-item{
+    padding:14px 0;
+    border-bottom:1px solid #eee;
+}
+
+.process-work .process-item:last-child{
+    border-bottom:none;
+}
+
+.process-work .process-item strong{
+    display:block;
+    font-size:17px;
+    font-weight:900;
+    margin-bottom:6px;
+}
+
+.process-work .process-item p{
+    margin:0;
+    font-size:16px;
+}
+
+/* 진행 협의 확정 */
+.process-confirm-button{
+    display:block;
+    margin:20px auto;
+    font-size:18px;
+    font-weight:900;
+}
+
+/* 화살표 */
+.process-work .process-arrow{
+    text-align:center;
+    color:#2E7D32;
+    font-size:30px;
+    font-weight:900;
+    line-height:1;
+    margin:18px 0;
+}
+
+/* 진행 상태 */
+.process-status-flow{
+    width:90%;
+    margin:0 auto;
+    padding:18px;
+    background:#fff;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    box-sizing:border-box;
+}
+
+.process-status-flow p{
+    margin:8px 0;
+    font-size:18px;
+    font-weight:800;
+}
+
+.process-status-flow .flow-arrow{
+    color:#2E7D32;
+    font-size:24px;
+    font-weight:900;
+}
+
+/* 작업 완료 */
+.process-complete-button{
+    display:block;
+    margin:0 auto;
+    font-size:18px;
+    font-weight:900;
+}
+
+
+/* =========================
+   ⑥ 완료
+   ========================= */
+
+.complete.process-complete{
+    background:#FFF1E6;
+    padding:25px 15px;
+    box-sizing:border-box;
+}
+
+/* 제목 */
+.process-complete h2{
+    font-size:28px;
+    font-weight:900;
+    text-align:center;
+    margin:0 0 10px;
+}
+
+/* 부제목 */
+.process-complete .process-subtitle{
+    text-align:center;
+    font-size:18px;
+    font-weight:900;
+    margin:0 0 25px;
+}
+
+/* 완료 정보 */
+.process-complete .process-card{
+    width:90%;
+    margin:0 auto;
+    padding:20px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    box-sizing:border-box;
+}
+
+/* 완료 항목 */
+.process-complete .process-item{
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+}
+
+.process-complete .process-item:last-child{
+    border-bottom:none;
+}
+
+.process-complete .process-item strong{
+    display:block;
+    font-size:17px;
+    font-weight:900;
+    margin-bottom:6px;
+}
+
+.process-complete .process-item p{
+    margin:0;
+    font-size:16px;
+}
+
+/* 화살표 */
+.process-complete .process-arrow{
+    text-align:center;
+    color:#E65100;
+    font-size:30px;
+    font-weight:900;
+    line-height:1;
+    margin:18px 0;
+}
+
+/* 최종 완료 문구 */
+.complete-message{
+    width:90%;
+    margin:0 auto;
+    padding:20px;
+    background:#fff;
+    border-radius:15px;
+    text-align:center;
+    color:#E65100;
+    font-size:20px;
+    font-weight:900;
+    box-sizing:border-box;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   🌱 나눔 갤러리
+   ========================= */
+
+.nanum-gallery-sheet{
+    width:100%;
+    background:#FFF8E7;
+    padding:25px 15px 35px;
+    box-sizing:border-box;
+}
+
+/* 제목 */
+.nanum-gallery-sheet h2{
+    margin:0 0 10px;
+    text-align:center;
+    font-size:28px;
+    font-weight:900;
+}
+
+/* 부제목 */
+.nanum-gallery-subtitle{
+    margin:0 0 15px;
+    text-align:center;
+    font-size:18px;
+    font-weight:900;
+}
+
+/* 안내 문구 */
+.nanum-gallery-guide{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    margin:10px 0 25px;
+    text-align:center;
+    font-size:18px;
+    font-weight:900;
+    color:#111;
+}
+
+/* 화살표 */
+.nanum-arrow{
+    display:inline-block;
+    color:#1976D2;
+    font-family:Arial,sans-serif;
+    font-size:30px;
+    font-weight:900;
+    line-height:1;
+    -webkit-text-stroke:1.5px #1976D2;
+}
+
+/* 게시물 목록 */
+.nanum-post-list{
+    width:90%;
+    margin:0 auto;
+}
+
+/* 게시물 */
+.nanum-post{
+    margin-bottom:25px;
+    padding:15px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    box-sizing:border-box;
+}
+
+/* 사진 영역 */
+.nanum-post-images{
+    width:100%;
+}
+
+/* 대표 사진 */
+.nanum-main-image{
+    width:100%;
+    height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#F3F3F3;
+    border-radius:12px;
+    font-size:50px;
+    overflow:hidden;
+}
+
+/* 작은 사진 */
+.nanum-small-images{
+    display:flex;
+    gap:8px;
+    margin-top:8px;
+}
+
+.nanum-small-images div{
+    flex:1;
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#F3F3F3;
+    border-radius:8px;
+    font-size:28px;
+}
+
+/* 글 영역 */
+.nanum-post-content{
+    padding:15px 5px 5px;
+}
+
+/* 게시물 제목 */
+.nanum-post-content h3{
+    margin:0 0 8px;
+    font-size:20px;
+    font-weight:900;
+}
+
+/* 게시물 내용 */
+.nanum-post-content p{
+    margin:0;
+    font-size:16px;
+    line-height:1.6;
+}
+
+
+/* =========================
+   🌱 나눔 갤러리 안내 문구
+   ========================= */
+
+.nanum-gallery-sheet .nanum-gallery-guide{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:6px !important;
+    text-align:center !important;
+    margin:12px 0 25px !important;
+    color:#111 !important;
+    font-size:18px !important;
+    font-weight:900 !important;
+    line-height:1.3 !important;
+}
+
+/* 안내 문구 */
+.nanum-gallery-sheet .nanum-guide-text{
+    font-size:17px !important;
+    font-weight:900 !important;
+    color:#111 !important;
+    white-space:nowrap !important;
+}
+
+/* 화살표 - 기존 사용하던 정도 */
+.nanum-gallery-sheet .nanum-arrow{
+    display:inline-block !important;
+    width:auto !important;
+    margin:0 !important;
+    padding:0 !important;
+    color:#1976D2 !important;
+    font-family:Arial,sans-serif !important;
+    font-size:24px !important;
+    font-weight:900 !important;
+    line-height:1 !important;
+    letter-spacing:-3px !important;
+    white-space:nowrap !important;
+    -webkit-text-stroke:1px #1976D2 !important;
+    text-shadow:none !important;
+}
+
+
+
+/* 🌱 나눔 갤러리 화살표 - 위아래 움직임 */
+
+
+
+/* 왼쪽 화살표 */
+.nanum-gallery-sheet .nanum-arrow:nth-child(1),
+.nanum-gallery-sheet .nanum-arrow:nth-child(2){
+    animation:nanumArrowUpDown .7s ease-in-out infinite alternate !important;
+}
+
+/* 오른쪽 화살표 */
+.nanum-gallery-sheet .nanum-arrow:nth-child(4),
+.nanum-gallery-sheet .nanum-arrow:nth-child(5){
+    animation:nanumArrowUpDown .7s ease-in-out infinite alternate !important;
+}
+
+@keyframes nanumArrowUpDown{
+    from{
+        transform:translateY(3px);
+    }
+    to{
+        transform:translateY(-3px);
+    }
+}
+
+/* 📞 문의하기 + 💛 감사합니다 : 하나의 시트 */
+.contact-thanks{
+    background:#F3F8FF !important;
+}
+
+/* 감사합니다 영역 */
+.contact-thanks-message{
+    margin-top:35px;
+    padding-top:25px;
+    border-top:2px solid rgba(25,118,210,0.15);
+    text-align:center;
+}
+
+.contact-thanks-message h2{
+    font-size:28px !important;
+    font-weight:900 !important;
+}
+
+.contact-thanks-message p{
+    font-size:16px;
+    font-weight:700;
+    line-height:1.7;
+}
+
+/* 문의하기 밑 설명 */
+.contact-thanks > p{
+    font-size:17px !important;
+    font-weight:900 !important;
+}
+
+/* =========================
+   구멍가게이야기 푸터 최종
+   ========================= */
+
+#footer.compact-footer
+{
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:16px 12px !important;
+
+    background:#F5F7FA !important;
+    color:#333 !important;
+
+    text-align:center !important;
+    box-sizing:border-box !important;
+}
+
+/* 제목 */
+#footer.compact-footer
+ h3{
+    margin:0 0 8px !important;
+    padding:0 !important;
+
+    font-size:19px !important;
+    font-weight:900 !important;
+}
+
+/* 대표 · 주소 */
+#footer.compact-footer
+ .footer-info{
+    display:flex !important;
+    justify-content:center !important;
+    align-items:center !important;
+    flex-wrap:wrap !important;
+    gap:4px 15px !important;
+
+    margin:3px 0 !important;
+}
+
+/* 전화 · 이메일 */
+#footer.compact-footer
+ .footer-contact{
+    display:flex !important;
+    justify-content:center !important;
+    align-items:center !important;
+    flex-wrap:wrap !important;
+    gap:4px 15px !important;
+
+    margin:5px 0 !important;
+}
+
+/* 정보 글자 */
+#footer.compact-footer
+ .footer-info span,
+#footer.compact-footer
+ .footer-contact span{
+    display:inline !important;
+    margin:0 !important;
+    padding:0 !important;
+
+    font-size:14px !important;
+    font-weight:700 !important;
+    line-height:1.4 !important;
+}
+
+/* 저작권 */
+#footer.compact-footer
+ small{
+    display:block !important;
+    margin:8px 0 0 !important;
+    padding:0 !important;
+
+    font-size:11px !important;
+    font-weight:500 !important;
+    color:#777 !important;
+}
+
+/* =========================
+   4개국 언어 선택
+========================= */
+
+.language-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:32px;
+    padding:20px;
+    background:#fff;
+    transition:background .3s;
+}
+
+/* 한국어 */
+.language-box:has(button[data-lang="ko"].active){
+    background:#fff4d6;
+}
+
+/* 영어 */
+.language-box:has(button[data-lang="en"].active){
+    background:#e5f1ff;
+}
+
+/* 중국어 */
+.language-box:has(button[data-lang="zh"].active){
+    background:#ffe8e8;
+}
+
+/* 일본어 */
+.language-box:has(button[data-lang="ja"].active){
+    background:#f0eaff;
+}
+
+.language-box button{
+    padding:14px 24px;
+    min-height:50px;
+    border:2px solid #ccc;
+    border-radius:12px;
+    background:#fff;
+    color:#222;
+    font-size:18px;
+    font-weight:900;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.language-box button.active{
+    background:#2e8b57;
+    color:#fff;
+    border-color:#2e8b57;
+}
+
+.language-box button:hover{
+    border-color:#2e8b57;
+    transform:translateY(-2px);
+}
+
+/* 모바일 */
+@media(max-width:600px){
+
+    .language-box{
+        column-gap:18px !important;
+        row-gap:15px !important;
+        padding:15px 8px;
+    }
+
+    .language-box button{
+        padding:12px 16px;
+        min-height:46px;
+        font-size:16px;
+    }
+
+}
+
+/* 언어 버튼 크기 최종 조정 */
+
+.language-box button{
+    padding:16px 28px !important;
+    min-height:55px !important;
+    font-size:19px !important;
+    font-weight:900 !important;
+    border-radius:12px !important;
+}
+
+@media(max-width:600px){
+
+    .language-box button{
+        padding:13px 18px !important;
+        min-height:50px !important;
+        font-size:17px !important;
+    }
+
+}
+
+/* =========================
+   9개 카테고리 메뉴 (스크롤 시 고정되지 않고 정지 유지)
+========================= */
+
+.main-menu {
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 12px;
+}
+
+.main-menu a {
+    position: static;
+    display: inline-block;
+    padding: 13px 17px;
+    background: #eaf3ed;
+    color: #245c3b;
+    border: 1px solid #cbded0;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.main-menu a:hover {
+    background: #087443;
+    color: white;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .main-menu {
+        position: static;
+        gap: 8px;
+        padding: 12px 6px;
+    }
+
+    .main-menu a {
+        position: static;
+        padding: 11px 12px;
+        font-size: 14px;
+    }
+}
+
+
+/* ===== 8차 대문: 밝은 원본 + 하늘/초원 톤 맞춤 텍스트 박스 & 마크 분리 ===== */
+#home.gate-hero-bg {
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+    padding: 18px 24px 240px;
+    border-radius: 18px;
+    background: url("images/sheet0/gumung_longmain.jpeg") center 65% / cover no-repeat;
+    color: #fff;
+    text-align: center;
+}
+
+#home.gate-hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, rgba(244, 248, 236, 0.22) 0%, rgba(244, 248, 236, 0.04) 45%, rgba(0, 0, 0, 0) 100%),
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 72%, rgba(22, 62, 36, 0.14) 100%);
+}
+
+/* 원본 마크 준비 전까지 빈 원형 방지 */
+#home.gate-hero-bg .hero-mark-badge {
+    display: none;
+}
+
+/* 기와와 나무 사이 중앙 쪽 글자 간판(제목 박스) */
+#home.gate-hero-bg .gate-hero-inner {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    left: 4%;
+    max-width: 660px;
+    padding: 10px 24px 12px;
+    border-radius: 16px;
+    background: rgba(248, 251, 244, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(24, 58, 34, 0.12);
+}
+
+#home.gate-hero-bg .gate-hero-inner h1 {
+    color: #163e24 !important;
+    margin: 0 0 4px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+#home.gate-hero-bg .gate-hero-inner p {
+    color: #244732 !important;
+    font-weight: 600;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+    #home.gate-hero-bg {
+        min-height: 280px;
+        padding: 14px 14px 120px;
+    }
+
+    #home.gate-hero-bg .gate-hero-inner {
+        left: 0;
+        max-width: 100%;
+        padding: 10px 16px;
+    }
+}

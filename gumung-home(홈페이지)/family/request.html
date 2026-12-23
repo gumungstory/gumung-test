@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>도움 요청 - 구멍가게이야기</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px 10px;
+      background: #f3f4f6;
+      color: #222222;
+      font-family: "맑은 고딕", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .req-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px 15px 18px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+    }
+
+    .req-toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.92);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .req-toast.show {
+      opacity: 1;
+    }
+
+    .req-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .req-main-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #087443;
+      line-height: 1.25;
+    }
+
+    .req-badge-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ff5722;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .req-sub-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .req-mini-action {
+      padding: 6px 11px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .req-mini-action:hover {
+      background: #f3f4f6;
+    }
+
+    .req-sheet-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 15px 12px;
+    }
+
+    .req-sheet-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #087443;
+      text-align: center;
+    }
+
+    .req-sheet-sub {
+      margin: 0 0 10px;
+      color: #374151;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .req-guide-arrow {
+      text-align: center;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: #087443;
+      margin: 6px 0 8px;
+    }
+
+    .req-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .req-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin: 8px 0;
+    }
+
+    .req-choice-btn {
+      padding: 9px 7px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      line-height: 1.3;
+      transition: all 0.14s ease;
+    }
+
+    .req-choice-btn:hover {
+      border-color: #087443;
+      background: #f0fdf4;
+    }
+
+    .req-choice-btn.center {
+      text-align: center;
+    }
+
+    .req-choice-btn.active {
+      background: #087443;
+      color: #ffffff;
+      border-color: #087443;
+    }
+
+    .req-choice-btn.coming-soon {
+      background: #f9fafb;
+      color: #6b7280;
+      border-color: #e5e7eb;
+    }
+
+    .req-input,
+    .req-textarea,
+    .req-select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-top: 5px;
+      font-size: 13px;
+      font-family: "맑은 고딕", sans-serif;
+      background: #ffffff;
+      color: #111827;
+    }
+
+    .req-textarea {
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .req-field-label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: #1f2937;
+      text-align: left;
+    }
+
+    .smart-calendar-box {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px;
+      margin-top: 6px;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .cal-month-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #087443;
+    }
+
+    .cal-nav-btn {
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+
+    .cal-day-head {
+      font-size: 11px;
+      font-weight: 800;
+      color: #6b7280;
+      padding: 3px 0;
+    }
+
+    .cal-day-cell {
+      padding: 8px 0 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .cal-day-cell:hover {
+      background: #f0fdf4;
+    }
+
+    .cal-day-cell.today {
+      border-color: #ff5722;
+      color: #ff5722;
+    }
+
+    .cal-day-cell.today::after {
+      content: '오늘';
+      position: absolute;
+      bottom: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .cal-day-cell.selected {
+      background: #087443 !important;
+      color: #ffffff !important;
+      border-color: #087443 !important;
+    }
+
+    .cal-day-cell.empty {
+      cursor: default;
+      background: transparent !important;
+    }
+
+    .cal-quick-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .cal-quick-chip {
+      flex: 1;
+      padding: 6px 4px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .cal-quick-chip:hover {
+      background: #e5e7eb;
+    }
+
+    .req-media-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .req-media-btn {
+      flex: 1 1 auto;
+      padding: 8px 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .req-media-btn:hover {
+      border-color: #087443;
+      background: #f0fdf4;
+    }
+
+    .req-media-preview {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .req-media-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 6px;
+      background: #ffffff;
+    }
+
+    .req-media-card img,
+    .req-media-card video {
+      width: 100%;
+      max-height: 110px;
+      object-fit: cover;
+      border-radius: 7px;
+      background: #000000;
+    }
+
+    .req-media-name {
+      margin-top: 4px;
+      font-size: 11px;
+      word-break: break-all;
+      color: #374151;
+    }
+
+    .req-confirm-box,
+    .req-info-box {
+      margin-top: 8px;
+      padding: 11px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #ffffff;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .req-confirm-row,
+    .req-info-row {
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .req-confirm-row:last-child,
+    .req-info-row:last-child {
+      border-bottom: none;
+    }
+
+    .req-review-card {
+      margin-top: 10px;
+      padding: 11px;
+      border: 1px solid #86efac;
+      background: #f0fdf4;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .req-action-primary {
+      margin-top: 8px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #087443;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .req-action-primary:hover {
+      background: #065f37;
+    }
+
+    .req-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .req-prev-btn {
+      flex: 1.15;
+      padding: 11px 8px;
+      border: 0;
+      border-radius: 12px;
+      background: #d1d5db;
+      color: #1f2937;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .req-prev-btn:hover {
+      background: #c4c9d0;
+    }
+
+    .req-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 11px 12px;
+      border: 0;
+      background: #fbe6dc;
+      color: #9a3412;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .req-home-btn:hover {
+      background: #f7d7c8;
+    }
+
+    .req-next-btn {
+      flex: 1.25;
+      padding: 11px 8px;
+      border: 0;
+      background: #087443;
+      color: #ffffff;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 12px;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .req-next-btn:hover {
+      background: #065f37;
+    }
+  </style>
+</head>
+<body>
+  <main class="req-shell">
+    <div id="toastMessage" class="req-toast">준비중</div>
+
+    <div class="req-header-bar">
+      <h1 class="req-main-title">3. 도움 요청</h1>
+      <span class="req-badge-pill">접수·진행</span>
+    </div>
+
+    <div class="req-sub-actions">
+      <button type="button" class="req-mini-action" onclick="resetAllSheets()">🔄 처음부터 다시</button>
+    </div>
+
+    <!-- 1. 도시 선택 -->
+    <section id="sheet1City" class="req-sheet-card">
+      <h2 class="req-sheet-title">1. 🏙️ 도시 선택</h2>
+      <p class="req-sheet-sub">구멍가게이야기의 가족들이 가족의 마음으로 친절히 도와드릴게요. 도시를 선택해 주세요.</p>
+      <div class="req-guide-arrow">↓↓ 도시를 선택해주세요 ↓↓</div>
+
+      <div id="cityGrid" class="req-grid-3"></div>
+
+      <div class="req-nav-bar">
+        <a href="../index.html" class="req-prev-btn req-home-link">← 이전 화면</a>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="2">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 2. 구·군 선택 -->
+    <section id="sheet2Gugun" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">2. 📍 구·군 선택 (<span id="currentCityTitle">부산광역시</span>)</h2>
+      <p class="req-sheet-sub">가까운 구·군을 누르시면 바로 다음 단계로 넘어갑니다.</p>
+      <div class="req-guide-arrow">↓↓ 가까운 구·군을 선택해주세요 ↓↓</div>
+
+      <div id="gugunGrid" class="req-grid-3"></div>
+      <input type="text" id="gugunDirectInput" class="req-input" placeholder="구·군 또는 읍·면·동을 직접 입력 후 다음 단계를 누르세요." />
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="1">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="3">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 3. 도움유형 (분야) -->
+    <section id="sheet3HelpType" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">3. 🤝 도움유형 (분야)</h2>
+      <p class="req-sheet-sub">어떤 도움이 필요하세요? 분야를 누르시면 바로 다음 단계로 넘어갑니다.</p>
+      <div class="req-guide-arrow">↓↓ 필요한 분야를 선택해주세요 ↓↓</div>
+
+      <div id="helpTypeGrid" class="req-grid-2"></div>
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="2">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="4">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 4. 세부내용 (세부분야) -->
+    <section id="sheet4Detail" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">4. 🔎 세부내용 (세부분야)</h2>
+      <p class="req-sheet-sub">선택하신 분야의 세부 항목을 고르거나 직접 적어주세요.</p>
+
+      <div id="subCategoryGrid" class="req-grid-2"></div>
+
+      <label for="subCategoryDirectInput" class="req-field-label">세부 분야 직접 입력</label>
+      <input type="text" id="subCategoryDirectInput" class="req-input" placeholder="세부 분야를 직접 입력해 주세요." />
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="3">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="5">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 5. 구체적 도움 요청 내용 + 참고 사진 및 동영상 -->
+    <section id="sheet5RequestMedia" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">5. 📝📷🎬 구체적 도움 요청 및 참고자료</h2>
+      <p class="req-sheet-sub">구체적 도움 요청 내용과 참고 사진·동영상을 함께 남겨주세요.</p>
+
+      <label for="detailRequestMemo" class="req-field-label">구체적 도움 요청 내용</label>
+      <textarea id="detailRequestMemo" class="req-textarea" rows="4" placeholder="구체적으로 어떤 도움이 필요한지 적어주세요. (비워 두셔도 됩니다)"></textarea>
+
+      <div class="req-field-label">참고 사진 및 동영상 (선택 · 여러 개 가능)</div>
+      <div class="req-media-actions">
+        <button type="button" class="req-media-btn" data-trigger-input="photoOnlyInput">📷 사진 선택</button>
+        <button type="button" class="req-media-btn" data-trigger-input="videoOnlyInput">🎬 동영상 첨부</button>
+        <button type="button" class="req-media-btn" data-trigger-input="photoFilesInput">📁 함께 선택</button>
+      </div>
+
+      <input type="file" id="photoOnlyInput" accept="image/*" multiple style="display:none;" />
+      <input type="file" id="videoOnlyInput" accept="video/*" multiple style="display:none;" />
+      <input type="file" id="photoFilesInput" accept="image/*,video/*" multiple style="display:none;" />
+
+      <div id="photoPreviewList" style="margin-top:6px; font-size:12px; color:#4b5563; text-align:center;">첨부된 사진·동영상이 없습니다.</div>
+      <div id="mediaPreviewGrid" class="req-media-preview"></div>
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="4">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="6">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 6. 방문일정 (스마트 달력) -->
+    <section id="sheet6Schedule" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">6. 📅 상담/방문 일정</h2>
+      <p class="req-sheet-sub">달력에서 희망 날짜를 누르시고 시간대를 선택해 주세요.</p>
+
+      <div class="req-field-label">희망 날짜 선택</div>
+      <div class="smart-calendar-box">
+        <div class="cal-header">
+          <button type="button" class="cal-nav-btn" id="calPrevMonthBtn">&lt; 이전달</button>
+          <div class="cal-month-title" id="calMonthTitle">2026년 12월</div>
+          <button type="button" class="cal-nav-btn" id="calNextMonthBtn">다음달 &gt;</button>
+        </div>
+        <div class="cal-grid" id="calDaysGrid"></div>
+        <div class="cal-quick-bar">
+          <button type="button" class="cal-quick-chip" id="calQuickToday">오늘</button>
+          <button type="button" class="cal-quick-chip" id="calQuickTomorrow">내일</button>
+          <button type="button" class="cal-quick-chip" id="calQuickWeekend">이번 주말</button>
+        </div>
+      </div>
+
+      <div class="req-field-label">희망 시간대</div>
+      <div id="visitTimeGrid" class="req-grid-3">
+        <button type="button" class="req-choice-btn center" data-visit-time="오전 (09:00~12:00)">오전 (09:00~12:00)</button>
+        <button type="button" class="req-choice-btn center" data-visit-time="오후 (12:00~18:00)">오후 (12:00~18:00)</button>
+        <button type="button" class="req-choice-btn center" data-visit-time="저녁·협의 가능">저녁·협의 가능</button>
+      </div>
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="5">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="7">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 7. 상담 연락처 -->
+    <section id="sheet7Contact" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">7. 📞 상담 연락처</h2>
+      <p class="req-sheet-sub">연락받으실 방법과 연락처를 입력해 주세요.</p>
+
+      <div id="contactMethodGrid" class="req-grid-2">
+        <button type="button" class="req-choice-btn center" data-contact-method="전화">📞 전화</button>
+        <button type="button" class="req-choice-btn center" data-contact-method="문자">💬 문자</button>
+        <button type="button" class="req-choice-btn center" data-contact-method="카카오톡">🟢 카카오톡</button>
+        <button type="button" class="req-choice-btn center" data-contact-method="이메일">✉️ 이메일</button>
+      </div>
+
+      <input type="text" id="contactValueInput" class="req-input" placeholder="연락처 / 전화번호 / 카카오톡 ID / 이메일 입력" />
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="6">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" id="toConfirmBtn">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 8. 최종확인 -->
+    <section id="sheet8Confirm" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">8. 📨 최종확인</h2>
+      <p class="req-sheet-sub">입력하신 내용을 한눈에 확인하시고 접수를 진행해 주세요. 수정이 필요하면 이전 단계로 돌아가세요.</p>
+
+      <div class="req-confirm-box">
+        <div class="req-confirm-row"><strong>1. 도시:</strong> <span id="cf1City">-</span></div>
+        <div class="req-confirm-row"><strong>2. 지역(구·군):</strong> <span id="cf2Gugun">-</span></div>
+        <div class="req-confirm-row"><strong>3. 도움유형:</strong> <span id="cf3Help">-</span></div>
+        <div class="req-confirm-row"><strong>4. 세부분야:</strong> <span id="cf4Sub">-</span></div>
+        <div class="req-confirm-row"><strong>5. 구체적 요청 및 참고자료:</strong> <span id="cf5RequestMedia">-</span></div>
+        <div class="req-confirm-row"><strong>6. 방문일정:</strong> <span id="cf6Schedule">-</span></div>
+        <div class="req-confirm-row"><strong>7. 연락처:</strong> <span id="cf7Contact">-</span></div>
+      </div>
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="7">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" id="submitReceiptBtn">✅ 접수 완료 →</button>
+      </div>
+    </section>
+
+    <!-- 9. 접수 완료 -->
+    <section id="sheet9Receipt" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">9. 📝 접수 완료</h2>
+      <p class="req-sheet-sub">접수번호: <strong id="receiptNumber9">-</strong> · 요청 내역이 등록되었습니다.</p>
+
+      <div class="req-info-box">
+        <div class="req-info-row"><strong>접수 지역:</strong> <span id="s9Region">-</span></div>
+        <div class="req-info-row"><strong>도움유형 / 세부분야:</strong> <span id="s9Detail">-</span></div>
+        <div class="req-info-row"><strong>희망 방문일정:</strong> <span id="s9Schedule">-</span></div>
+        <div class="req-info-row"><strong>연락처:</strong> <span id="s9Contact">-</span></div>
+      </div>
+
+      <label for="memo9ReceiptInput" class="req-field-label">접수 메모</label>
+      <input type="text" id="memo9ReceiptInput" class="req-input" placeholder="접수 시 참고할 메모를 입력하세요." />
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="8">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="10">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 10. 담당자 확인 -->
+    <section id="sheet10Check" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">10. 👀 담당자 확인</h2>
+      <p class="req-sheet-sub">접수번호: <strong id="receiptNumber10">-</strong> · 담당자가 지역과 요청 내용을 확인합니다.</p>
+
+      <label for="checkerNameInput" class="req-field-label">확인 담당자 이름</label>
+      <input type="text" id="checkerNameInput" class="req-input" placeholder="예: 김담당 매니저" />
+
+      <label for="checkStatusSelect" class="req-field-label">확인 상태</label>
+      <select id="checkStatusSelect" class="req-select">
+        <option value="접수 내역 확인 중">접수 내역 확인 중</option>
+        <option value="현장·사진 확인 완료">현장·사진 확인 완료</option>
+        <option value="배정 준비 완료">배정 준비 완료</option>
+      </select>
+
+      <label for="memo10CheckInput" class="req-field-label">담당자 확인 메모</label>
+      <textarea id="memo10CheckInput" class="req-textarea" rows="3" placeholder="확인한 사항이나 특이사항을 적어주세요."></textarea>
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="9">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="11">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 11. 담당자 배정 -->
+    <section id="sheet11Assign" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">11. 🧑‍🤝‍🧑 담당자 배정</h2>
+      <p class="req-sheet-sub">접수번호: <strong id="receiptNumber11">-</strong> · 담당자와 마을 가족 정보를 입력하세요.</p>
+
+      <label for="managerNameInput" class="req-field-label">담당자 이름</label>
+      <input type="text" id="managerNameInput" class="req-input" placeholder="예: 박성실 담당자" />
+
+      <label for="managerPhoneInput" class="req-field-label">담당자 연락처</label>
+      <input type="text" id="managerPhoneInput" class="req-input" placeholder="예: 010-1234-5678 또는 카카오톡 ID" />
+
+      <label for="assignedFamilyInput" class="req-field-label">배정된 마을 가족 / 팀</label>
+      <input type="text" id="assignedFamilyInput" class="req-input" placeholder="예: 부산 해운대 사랑방 가족" />
+
+      <label for="assignNoteInput" class="req-field-label">배정 상세 내용 / 전달사항</label>
+      <textarea id="assignNoteInput" class="req-textarea" rows="3" placeholder="준비물, 방문 시 주의사항, 배정 사유 등을 적어주세요."></textarea>
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="10">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="12">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 12. 일정 조율 및 방문 -->
+    <section id="sheet12Visit" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">12. 🚗 일정 조율 및 방문</h2>
+      <p class="req-sheet-sub">접수번호: <strong id="receiptNumber12">-</strong> · 진행 방식이나 조율 결과를 선택해 주세요.</p>
+
+      <div class="req-info-box">
+        <div class="req-info-row"><strong>배정 담당자:</strong> <span id="s12Manager">미입력</span></div>
+        <div class="req-info-row"><strong>담당자 연락처:</strong> <span id="s12Phone">미입력</span></div>
+        <div class="req-info-row"><strong>배정 마을 가족:</strong> <span id="s12Family">미입력</span></div>
+        <div class="req-info-row"><strong>희망 일정:</strong> <span id="s12WishSchedule">미선택</span></div>
+      </div>
+
+      <div class="req-field-label">진행 / 조율 결과 선택</div>
+      <div id="visitOutcomeGrid" class="req-grid-3">
+        <button type="button" class="req-choice-btn center" data-visit-outcome="방문 진행">🚗 방문 진행</button>
+        <button type="button" class="req-choice-btn center" data-visit-outcome="전화 상담 완료">📞 전화 상담</button>
+        <button type="button" class="req-choice-btn center" data-visit-outcome="조율 안 됨">⚠️ 조율 안 됨</button>
+      </div>
+
+      <div id="unmatchedActionBox" style="display:none; margin-top:8px; padding:9px; border:1px dashed #cbd5e1; border-radius:10px; background:#fffbeb;">
+        <div style="font-weight:700; font-size:12px; margin-bottom:6px;">조율이 되지 않을 때 다음 처리</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="req-mini-action" data-go-sheet="11">👤 담당자 변경 (11번)</button>
+          <button type="button" class="req-mini-action" onclick="resetAllSheets()">🔁 재신청</button>
+        </div>
+      </div>
+
+      <label for="confirmedVisitDateInput" class="req-field-label">조율 확정 방문일</label>
+      <input type="date" id="confirmedVisitDateInput" class="req-input" />
+
+      <label for="visitNoteInput" class="req-field-label">방문/상담 조율 메모</label>
+      <textarea id="visitNoteInput" class="req-textarea" rows="3" placeholder="통화/문자 조율 결과나 방문 위치 안내를 적어주세요."></textarea>
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="11">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="13">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 13. 서비스 진행 중 -->
+    <section id="sheet13Progress" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">13. 🛠️ 서비스 진행 중</h2>
+      <p class="req-sheet-sub">접수번호: <strong id="receiptNumber13">-</strong> · 요청하신 도움이 진행되고 있습니다.</p>
+
+      <div class="req-info-box">
+        <div class="req-info-row"><strong>진행 담당자 / 가족:</strong> <span id="s13Worker">미입력</span></div>
+        <div class="req-info-row"><strong>배정 상세 내용:</strong> <span id="s13AssignNote">미입력</span></div>
+      </div>
+
+      <label for="progressNoteInput" class="req-field-label">진행 상황 메모</label>
+      <textarea id="progressNoteInput" class="req-textarea" rows="3" placeholder="현재 작업/도움 진행 상황을 기록해 주세요."></textarea>
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="12">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" data-go-sheet="14">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- 14. 완료 및 후기 -->
+    <section id="sheet14Complete" class="req-sheet-card" style="display:none;">
+      <h2 class="req-sheet-title">14. 🎉 완료 및 후기</h2>
+      <p class="req-sheet-sub">접수번호: <strong id="receiptNumber14">-</strong> · 서비스가 완료되었습니다. 후기를 남겨주세요!</p>
+
+      <div class="req-info-box">
+        <div class="req-info-row"><strong>완료 담당자 / 가족:</strong> <span id="s14Worker">미입력</span></div>
+        <div class="req-info-row"><strong>요청 요약:</strong> <span id="s14Summary">-</span></div>
+      </div>
+
+      <label for="reviewRatingSelect" class="req-field-label">만족도 / 평점</label>
+      <select id="reviewRatingSelect" class="req-select">
+        <option value="⭐⭐⭐⭐⭐ (5점 - 매우 만족)">⭐⭐⭐⭐⭐ (5점 - 매우 만족)</option>
+        <option value="⭐⭐⭐⭐ (4점 - 만족)">⭐⭐⭐⭐ (4점 - 만족)</option>
+        <option value="⭐⭐⭐ (3점 - 보통)">⭐⭐⭐ (3점 - 보통)</option>
+      </select>
+
+      <label for="reviewAuthorInput" class="req-field-label">작성자 이름 (선택)</label>
+      <input type="text" id="reviewAuthorInput" class="req-input" placeholder="예: 봉달이" />
+
+      <label for="reviewTextInput" class="req-field-label">이용 후기</label>
+      <textarea id="reviewTextInput" class="req-textarea" rows="3" placeholder="담당자와 마을 가족에게 전할 후기를 남겨주세요."></textarea>
+
+      <div>
+        <button type="button" class="req-action-primary" id="submitReviewBtn">✍️ 후기 등록하기</button>
+      </div>
+
+      <div id="reviewListBox" class="req-review-card">아직 등록된 후기가 없습니다. 위에서 후기를 작성해 보세요.</div>
+
+      <div class="req-nav-bar">
+        <button type="button" class="req-prev-btn" data-go-sheet="13">← 이전 단계</button>
+        <a href="../index.html" class="req-home-btn req-home-link">🏠 홈</a>
+        <button type="button" class="req-next-btn" onclick="resetAllSheets()">새로 접수 →</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const HOME_PAGE_URL = '../index.html';
+    const ACTIVE_CITIES = ['부산광역시'];
+
+    const CITIES = [
+      '서울특별시', '부산광역시', '대구광역시', '인천광역시',
+      '광주광역시', '대전광역시', '울산광역시', '세종특별자치시',
+      '경기도', '강원특별자치도', '충청북도', '충청남도',
+      '전북특별자치도', '전라남도', '경상북도', '경상남도',
+      '제주특별자치도', '기타 지역'
+    ];
+
+    const GUGUN_BY_CITY = {
+      '서울특별시': ['종로구', '중구', '용산구', '성동구', '광진구', '동대문구', '중랑구', '성북구', '강북구', '도봉구', '노원구', '은평구', '서대문구', '마포구', '양천구', '강서구', '구로구', '금천구', '영등포구', '동작구', '관악구', '서초구', '강남구', '송파구', '강동구'],
+      '부산광역시': ['중구', '서구', '동구', '영도구', '부산진구', '동래구', '남구', '북구', '해운대구', '사하구', '금정구', '강서구', '연제구', '수영구', '사상구', '기장군'],
+      '대구광역시': ['중구', '동구', '서구', '남구', '북구', '수성구', '달서구', '달성군', '군위군'],
+      '인천광역시': ['중구', '동구', '미추홀구', '연수구', '남동구', '부평구', '계양구', '서구', '강화군', '옹진군'],
+      '광주광역시': ['동구', '서구', '남구', '북구', '광산구'],
+      '대전광역시': ['동구', '중구', '서구', '유성구', '대덕구'],
+      '울산광역시': ['중구', '남구', '동구', '북구', '울주군'],
+      '세종특별자치시': ['세종시 전지역', '조치원읍', '연기면', '연동면', '부강면', '금남면', '장군면', '연서면', '전의면', '전동면', '소정면'],
+      '경기도': ['수원시', '성남시', '고양시', '용인시', '부천시', '안산시', '안양시', '남양주시', '화성시', '평택시', '의정부시', '시흥시', '파주시', '김포시', '광명시', '광주시', '군포시', '하남시', '오산시', '이천시', '안성시', '의왕시', '양평군', '여주시', '과천시', '동두천시', '가평군', '연천군'],
+      '강원특별자치도': ['춘천시', '원주시', '강릉시', '동해시', '태백시', '속초시', '삼척시', '홍천군', '횡성군', '영월군', '평창군', '정선군', '철원군', '화천군', '양구군', '인제군', '고성군', '양양군'],
+      '충청북도': ['청주시', '충주시', '제천시', '보은군', '옥천군', '영동군', '증평군', '진천군', '괴산군', '음성군', '단양군'],
+      '충청남도': ['천안시', '공주시', '보령시', '아산시', '서산시', '논산시', '계룡시', '당진시', '금산군', '부여군', '서천군', '청양군', '홍성군', '예산군', '태안군'],
+      '전북특별자치도': ['전주시', '군산시', '익산시', '정읍시', '남원시', '김제시', '완주군', '진안군', '무주군', '장수군', '임실군', '순창군', '고창군', '부안군'],
+      '전라남도': ['목포시', '여수시', '순천시', '나주시', '광양시', '담양군', '곡성군', '구례군', '고흥군', '보성군', '화순군', '장흥군', '강진군', '해남군', '영암군', '무안군', '함평군', '영광군', '장성군', '완도군', '진도군', '신안군'],
+      '경상북도': ['포항시', '경주시', '김천시', '안동시', '구미시', '영주시', '영천시', '상주시', '문경시', '경산시', '의성군', '청송군', '영양군', '영덕군', '청도군', '고령군', '성주군', '칠곡군', '예천군', '봉화군', '울진군', '울릉군'],
+      '경상남도': ['창원시', '진주시', '통영시', '사천시', '김해시', '밀양시', '거제시', '양산시', '의령군', '함안군', '창녕군', '고성군', '남해군', '하동군', '산청군', '함양군', '거창군', '합천군'],
+      '제주특별자치도': ['제주시', '서귀포시'],
+      '기타 지역': ['해외·기타 지역']
+    };
+
+    const HELP_TYPES = [
+      '🏗️ 건축·인테리어·자재',
+      '🔧 수리·설치·교체·점검',
+      '🏥 의료·기기·용품',
+      '👨‍👩‍👧 돌봄·가사·복지·생활',
+      '⚖️ 법률·행정',
+      '🐶 반려동물',
+      '✈️ 여행·숙박·캠핑·레저',
+      '💻 컴퓨터·디지털',
+      '🌾 농·축·수산, 가공식품, 기타 식품',
+      '🎨 디자인·광고·제작',
+      '🚚 이동·운송·생활서비스',
+      '🧹 청소·위생·관리·용역',
+      '🏭 산업·공산품·납품',
+      '🏢 사업·기업서비스',
+      '🌐 글로벌·외국어·통번역',
+      '🏃 무한 사랑방·동네 심부름',
+      '🎓 교육·배움·취미',
+      '💇 뷰티·미용·케어',
+      '기타/ 잘 모르겠어요?'
+    ];
+
+    const SUB_ITEMS_MAP = {
+      '🏗️ 건축·인테리어·자재': ['도배·장판', '인테리어 상담·견적', '건축자재 문의·구입', '방수·단열·샤시', '타일·욕실 리모델링', '직접 입력'],
+      '🔧 수리·설치·교체·점검': ['조명·전등·스위치 교체', '수도·배관·누수 수리', '문·손잡이·방충망', '가전·설비 점검·수리', '싱크대·후드 교체', '직접 입력'],
+      '🏥 의료·기기·용품': ['의무용품·소모품 문의', '의료기기 대여·구매', '건강보조용품 안내', '병원 동행 상담', '직접 입력'],
+      '👨‍👩‍👧 돌봄·가사·복지·생활': ['어르신 돌봄·말벗', '병원·관공서 동행', '가사 지원·생활 정리', '복지 혜택 안내·신청', '직접 입력'],
+      '⚖️ 법률·행정': ['법률 자문·상담', '행정 서류 작성 대행', '계약서 검토·서식', '민원 신청 안내', '직접 입력'],
+      '🐶 반려동물': ['반려동물 돌봄·산책', '용품·사료 추천', '미용·위생 안내', '임시 위탁·이동 지원', '직접 입력'],
+      '✈️ 여행·숙박·캠핑·레저': ['국내/외 여행 안내', '숙박·펜션 추천', '캠핑 용품·장비', '레저·체험 활동', '직접 입력'],
+      '💻 컴퓨터·디지털': ['PC·노트북 수리·점검', '인터넷·와이파이 설정', '스마트폰 사용법 안내', '데이터 복구·백업', '프로그램 설치', '직접 입력'],
+      '🌾 농·축·수산, 가공식품, 기타 식품': ['산지 직송 농산물', '싱싱 수산물·건어물', '축산물·가공식품', '제철 식품·특산물', '직접 입력'],
+      '🎨 디자인·광고·제작': ['명함·전단지·현수막', '로고·브랜드 디자인', 'SNS·온라인 홍보물', '영상 편집·제작', '직접 입력'],
+      '🚚 이동·운송·생활서비스': ['소형 짐 이동·용달', '가구·가전 배치', '단거리 물품 운송', '생활 심부름·대행', '직접 입력'],
+      '🧹 청소·위생·관리·용역': ['방·주방 입주 청소', '정리정돈·수납', '방역·소독·위생', '건물·주거 관리', '직접 입력'],
+      '🏭 산업·공산품·납품': ['산업용 자재·부품', '공산품 소량/대량 납품', '공구·장비 수급', '직접 입력'],
+      '🏢 사업·기업서비스': ['창업·매장 컨설팅', '마케팅·매출 관리', '세무·회계 연결', '기업 용역 지원', '직접 입력'],
+      '🌐 글로벌·외국어·통번역': ['서류 번역·검토', '통역 지원·동행', '외국어 서식 작성', '직접 입력'],
+      '🏃 무한 사랑방·동네 심부름': ['동네 소소한 심부름', '줄서기·구매 대행', '무거운 짐 들기', '사랑방 수다·말벗', '직접 입력'],
+      '🎓 교육·배움·취미': ['컴퓨터·스마트폰 배움', '취미·공예 강좌', '학생·성인 학습 지도', '직접 입력'],
+      '💇 뷰티·미용·케어': ['헤어·미용 출장/상담', '피부·네일 케어', '건강·체형 관리', '직접 입력'],
+      '기타/ 잘 모르겠어요?': ['일반 상담', '현장 확인 요청', '무엇이든 문의', '직접 입력']
+    };
+
+    const appData = {
+      city: '',
+      gugun: '',
+      helpType: '',
+      subCategory: '',
+      memo: '',
+      visitDate: '',
+      visitTime: '',
+      mediaFiles: [],
+      contactMethod: '',
+      contactValue: '',
+      receiptNo: '',
+      checkerName: '',
+      checkStatus: '접수 내역 확인 중',
+      managerName: '',
+      managerPhone: '',
+      assignedFamily: '',
+      assignNote: '',
+      visitOutcome: '',
+      confirmedDate: '',
+      stageMemos: { 9: '', 10: '', 12: '', 13: '' },
+      reviews: []
+    };
+
+    const SHEET_IDS = {
+      1: 'sheet1City',
+      2: 'sheet2Gugun',
+      3: 'sheet3HelpType',
+      4: 'sheet4Detail',
+      5: 'sheet5RequestMedia',
+      6: 'sheet6Schedule',
+      7: 'sheet7Contact',
+      8: 'sheet8Confirm',
+      9: 'sheet9Receipt',
+      10: 'sheet10Check',
+      11: 'sheet11Assign',
+      12: 'sheet12Visit',
+      13: 'sheet13Progress',
+      14: 'sheet14Complete'
+    };
+
+    let calCurrentYear = 2026;
+    let calCurrentMonth = 11;
+    let toastTimer = null;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a.req-home-link').forEach(link => {
+        link.setAttribute('href', HOME_PAGE_URL);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const qCity = params.get('city');
+      const startStep = parseInt(params.get('startStep') || '1', 10);
+
+      if (qCity && ACTIVE_CITIES.includes(qCity)) {
+        appData.city = qCity;
+      }
+
+      renderCityButtons();
+      applyCityToGugunSheet(appData.city || '부산광역시');
+      renderHelpTypeButtons();
+      bindStaticControls();
+      initSmartCalendar();
+
+      if (!Number.isNaN(startStep) && SHEET_IDS[startStep]) {
+        showOnlySheet(startStep);
+      } else {
+        showOnlySheet(1);
+      }
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMessage');
+      el.textContent = msg || '준비중';
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 1200);
+    }
+
+    function bindStaticControls() {
+      document.querySelectorAll('[data-go-sheet]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          goSheet(Number(this.dataset.goSheet));
+        });
+      });
+
+      document.getElementById('gugunDirectInput').addEventListener('input', function (e) {
+        const val = e.target.value.trim();
+        if (val) {
+          appData.gugun = val;
+          document.querySelectorAll('#gugunGrid .req-choice-btn').forEach(b => b.classList.remove('active'));
+        }
+      });
+
+      document.querySelectorAll('#visitTimeGrid [data-visit-time]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          pickVisitTime(this.dataset.visitTime, this);
+        });
+      });
+
+      document.querySelectorAll('[data-trigger-input]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const input = document.getElementById(this.dataset.triggerInput);
+          if (input) input.click();
+        });
+      });
+
+      ['photoOnlyInput', 'videoOnlyInput', 'photoFilesInput'].forEach(id => {
+        document.getElementById(id).addEventListener('change', function () {
+          addMediaFiles(this.files);
+        });
+      });
+
+      document.querySelectorAll('#contactMethodGrid [data-contact-method]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          pickContactMethod(this.dataset.contactMethod, this);
+        });
+      });
+
+      document.getElementById('contactValueInput').addEventListener('input', function (e) {
+        appData.contactValue = e.target.value.trim();
+      });
+
+      document.getElementById('toConfirmBtn').addEventListener('click', prepareConfirmAndGo);
+      document.getElementById('submitReceiptBtn').addEventListener('click', submitToProgress);
+
+      document.getElementById('memo9ReceiptInput').addEventListener('input', function (e) {
+        appData.stageMemos[9] = e.target.value;
+      });
+
+      document.getElementById('checkerNameInput').addEventListener('input', syncManagerFromCheck);
+      document.getElementById('checkStatusSelect').addEventListener('change', function (e) {
+        appData.checkStatus = e.target.value;
+      });
+      document.getElementById('memo10CheckInput').addEventListener('input', function (e) {
+        appData.stageMemos[10] = e.target.value;
+      });
+
+      document.getElementById('managerNameInput').addEventListener('input', function (e) {
+        appData.managerName = e.target.value;
+      });
+      document.getElementById('managerPhoneInput').addEventListener('input', function (e) {
+        appData.managerPhone = e.target.value;
+      });
+      document.getElementById('assignedFamilyInput').addEventListener('input', function (e) {
+        appData.assignedFamily = e.target.value;
+      });
+      document.getElementById('assignNoteInput').addEventListener('input', function (e) {
+        appData.assignNote = e.target.value;
+      });
+
+      document.querySelectorAll('#visitOutcomeGrid [data-visit-outcome]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          pickVisitOutcome(this.dataset.visitOutcome, this);
+        });
+      });
+
+      document.getElementById('confirmedVisitDateInput').addEventListener('change', function (e) {
+        appData.confirmedDate = e.target.value;
+      });
+      document.getElementById('visitNoteInput').addEventListener('input', function (e) {
+        appData.stageMemos[12] = e.target.value;
+      });
+      document.getElementById('progressNoteInput').addEventListener('input', function (e) {
+        appData.stageMemos[13] = e.target.value;
+      });
+      document.getElementById('submitReviewBtn').addEventListener('click', submitReview);
+    }
+
+    function showOnlySheet(num) {
+      const target = Number(num);
+      Object.entries(SHEET_IDS).forEach(([key, elId]) => {
+        const el = document.getElementById(elId);
+        if (el) {
+          el.style.display = (Number(key) === target) ? 'block' : 'none';
+        }
+      });
+      if (target === 4 && appData.helpType) {
+        renderSubCategoryButtons(appData.helpType);
+      }
+      if (target === 5) {
+        renderMediaPreview();
+      }
+      if (target >= 9) {
+        populateStageSheets(target);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCityButtons() {
+      const box = document.getElementById('cityGrid');
+      box.innerHTML = '';
+      CITIES.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActiveCity = ACTIVE_CITIES.includes(c);
+        btn.className = 'req-choice-btn center' +
+          (appData.city === c ? ' active' : '') +
+          (!isActiveCity ? ' coming-soon' : '');
+        btn.textContent = c;
+        btn.addEventListener('click', function () {
+          if (!isActiveCity) {
+            showToast('준비중');
+            return;
+          }
+          appData.city = c;
+          appData.gugun = '';
+          document.getElementById('gugunDirectInput').value = '';
+          renderCityButtons();
+          applyCityToGugunSheet(c);
+          showOnlySheet(2);
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function applyCityToGugunSheet(city) {
+      document.getElementById('currentCityTitle').textContent = city;
+      renderGugunButtons(city);
+    }
+
+    function renderGugunButtons(city) {
+      const box = document.getElementById('gugunGrid');
+      box.innerHTML = '';
+      (GUGUN_BY_CITY[city] || ['시내·중심가', '읍·면 지역', '기타 지역']).forEach(g => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'req-choice-btn center' + (appData.gugun === g ? ' active' : '');
+        btn.textContent = g;
+        btn.addEventListener('click', function () {
+          appData.gugun = g;
+          document.getElementById('gugunDirectInput').value = '';
+          box.querySelectorAll('.req-choice-btn').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active');
+          showOnlySheet(3);
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function goSheet(num) {
+      const target = Number(num);
+      if (target === 2) {
+        if (!appData.city) {
+          appData.city = '부산광역시';
+        }
+        applyCityToGugunSheet(appData.city);
+      }
+
+      if (target === 3) {
+        const direct = document.getElementById('gugunDirectInput').value.trim();
+        if (direct) appData.gugun = direct;
+        if (!appData.gugun) {
+          alert('구·군을 선택하거나 입력해 주세요.');
+          return;
+        }
+      }
+
+      if (target === 4) {
+        if (!appData.helpType) {
+          alert('도움유형을 먼저 선택해 주세요.');
+          return;
+        }
+        renderSubCategoryButtons(appData.helpType);
+      }
+
+      if (target === 5) {
+        const directSub = document.getElementById('subCategoryDirectInput').value.trim();
+        if (directSub) appData.subCategory = directSub;
+      }
+
+      if (target === 6) {
+        const directSub = document.getElementById('subCategoryDirectInput').value.trim();
+        if (directSub) appData.subCategory = directSub;
+        appData.memo = document.getElementById('detailRequestMemo').value.trim();
+      }
+
+      if (target >= 9 && !appData.receiptNo) {
+        appData.receiptNo = 'GK-' + Date.now().toString().slice(-6);
+      }
+
+      showOnlySheet(target);
+    }
+
+    function renderHelpTypeButtons() {
+      const box = document.getElementById('helpTypeGrid');
+      box.innerHTML = '';
+      HELP_TYPES.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'req-choice-btn' + (appData.helpType === item ? ' active' : '');
+        btn.textContent = item;
+        btn.addEventListener('click', function () {
+          appData.helpType = item;
+          appData.subCategory = '';
+          document.getElementById('subCategoryDirectInput').value = '';
+          box.querySelectorAll('.req-choice-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderSubCategoryButtons(item);
+          showOnlySheet(4);
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderSubCategoryButtons(helpType) {
+      const box = document.getElementById('subCategoryGrid');
+      const list = SUB_ITEMS_MAP[helpType] || ['현장 방문 및 상담', '점검 및 수리·지원', '맞춤형 안내', '직접 입력'];
+      box.innerHTML = '';
+      list.forEach(sub => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'req-choice-btn center' + (appData.subCategory === sub ? ' active' : '');
+        btn.textContent = sub;
+        btn.addEventListener('click', function () {
+          appData.subCategory = sub;
+          document.getElementById('subCategoryDirectInput').value = sub;
+          box.querySelectorAll('.req-choice-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function initSmartCalendar() {
+      const today = new Date();
+      calCurrentYear = today.getFullYear();
+      calCurrentMonth = today.getMonth();
+
+      document.getElementById('calPrevMonthBtn').addEventListener('click', () => {
+        calCurrentMonth--;
+        if (calCurrentMonth < 0) {
+          calCurrentMonth = 11;
+          calCurrentYear--;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('calNextMonthBtn').addEventListener('click', () => {
+        calCurrentMonth++;
+        if (calCurrentMonth > 11) {
+          calCurrentMonth = 0;
+          calCurrentYear++;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('calQuickToday').addEventListener('click', () => {
+        const d = new Date();
+        selectCalDate(d.getFullYear(), d.getMonth(), d.getDate());
+      });
+
+      document.getElementById('calQuickTomorrow').addEventListener('click', () => {
+        const d = new Date();
+        d.setDate(d.getDate() + 1);
+        selectCalDate(d.getFullYear(), d.getMonth(), d.getDate());
+      });
+
+      document.getElementById('calQuickWeekend').addEventListener('click', () => {
+        const d = new Date();
+        const day = d.getDay();
+        const diffToSat = (6 - day + 7) % 7 || 7;
+        d.setDate(d.getDate() + diffToSat);
+        selectCalDate(d.getFullYear(), d.getMonth(), d.getDate());
+      });
+
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calMonthTitle').textContent = `${calCurrentYear}년 ${calCurrentMonth + 1}월`;
+      const grid = document.getElementById('calDaysGrid');
+      grid.innerHTML = '';
+
+      ['일', '월', '화', '수', '목', '금', '토'].forEach(h => {
+        const headEl = document.createElement('div');
+        headEl.className = 'cal-day-head';
+        headEl.textContent = h;
+        grid.appendChild(headEl);
+      });
+
+      const firstDayIndex = new Date(calCurrentYear, calCurrentMonth, 1).getDay();
+      const lastDate = new Date(calCurrentYear, calCurrentMonth + 1, 0).getDate();
+      const today = new Date();
+
+      for (let i = 0; i < firstDayIndex; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'cal-day-cell empty';
+        grid.appendChild(emptyCell);
+      }
+
+      for (let d = 1; d <= lastDate; d++) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-day-cell';
+        cell.textContent = d;
+
+        const isToday = (
+          today.getFullYear() === calCurrentYear &&
+          today.getMonth() === calCurrentMonth &&
+          today.getDate() === d
+        );
+        if (isToday) cell.classList.add('today');
+
+        const formattedDate = `${calCurrentYear}-${String(calCurrentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        if (appData.visitDate === formattedDate) {
+          cell.classList.add('selected');
+        }
+
+        cell.addEventListener('click', () => {
+          selectCalDate(calCurrentYear, calCurrentMonth, d);
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    function selectCalDate(yr, mo, dt) {
+      calCurrentYear = yr;
+      calCurrentMonth = mo;
+      appData.visitDate = `${yr}-${String(mo + 1).padStart(2, '0')}-${String(dt).padStart(2, '0')}`;
+      renderCalendar();
+    }
+
+    function pickVisitTime(timeLabel, btn) {
+      appData.visitTime = timeLabel;
+      document.querySelectorAll('#visitTimeGrid .req-choice-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function addMediaFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      Array.from(fileList).forEach(file => {
+        const isVideo = file.type && file.type.startsWith('video/');
+        const url = URL.createObjectURL(file);
+        appData.mediaFiles.push({
+          name: file.name,
+          kind: isVideo ? '동영상' : '사진',
+          isVideo,
+          url
+        });
+      });
+      renderMediaPreview();
+    }
+
+    function renderMediaPreview() {
+      const listEl = document.getElementById('photoPreviewList');
+      const gridEl = document.getElementById('mediaPreviewGrid');
+      gridEl.innerHTML = '';
+
+      if (!appData.mediaFiles.length) {
+        listEl.textContent = '첨부된 사진·동영상이 없습니다.';
+        return;
+      }
+
+      listEl.textContent = '첨부된 파일 (' + appData.mediaFiles.length + '개): ' +
+        appData.mediaFiles.map(m => `[${m.kind}] ${m.name}`).join(', ');
+
+      appData.mediaFiles.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'req-media-card';
+        if (item.isVideo) {
+          const vid = document.createElement('video');
+          vid.src = item.url;
+          vid.controls = true;
+          card.appendChild(vid);
+        } else {
+          const img = document.createElement('img');
+          img.src = item.url;
+          img.alt = item.name;
+          card.appendChild(img);
+        }
+        const label = document.createElement('div');
+        label.className = 'req-media-name';
+        label.textContent = `[${item.kind}] ${item.name}`;
+        card.appendChild(label);
+        gridEl.appendChild(card);
+      });
+    }
+
+    function pickContactMethod(method, btn) {
+      appData.contactMethod = method;
+      document.querySelectorAll('#contactMethodGrid .req-choice-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function prepareConfirmAndGo() {
+      const directSub = document.getElementById('subCategoryDirectInput').value.trim();
+      if (directSub) appData.subCategory = directSub;
+      appData.memo = document.getElementById('detailRequestMemo').value.trim();
+      appData.contactValue = document.getElementById('contactValueInput').value.trim();
+
+      document.getElementById('cf1City').textContent = appData.city || '미선택';
+      document.getElementById('cf2Gugun').textContent = appData.gugun || '미선택';
+      document.getElementById('cf3Help').textContent = appData.helpType || '미선택';
+      document.getElementById('cf4Sub').textContent = appData.subCategory || '미입력';
+
+      const mediaText = appData.mediaFiles.length
+        ? '첨부: ' + appData.mediaFiles.map(m => `[${m.kind}] ${m.name}`).join(', ')
+        : '첨부 없음';
+      const reqMediaParts = [appData.memo, mediaText].filter(Boolean);
+      document.getElementById('cf5RequestMedia').textContent =
+        reqMediaParts.length ? reqMediaParts.join(' / ') : '미입력';
+
+      const scheduleParts = [appData.visitDate, appData.visitTime].filter(Boolean);
+      document.getElementById('cf6Schedule').textContent =
+        scheduleParts.length ? scheduleParts.join(' / ') : '미선택';
+
+      const contactParts = [appData.contactMethod, appData.contactValue].filter(Boolean);
+      document.getElementById('cf7Contact').textContent =
+        contactParts.length ? contactParts.join(' / ') : '미입력';
+
+      showOnlySheet(8);
+    }
+
+    function submitToProgress() {
+      if (!appData.receiptNo) {
+        appData.receiptNo = 'GK-' + Date.now().toString().slice(-6);
+      }
+      showOnlySheet(9);
+    }
+
+    function syncManagerFromCheck() {
+      appData.checkerName = document.getElementById('checkerNameInput').value.trim();
+      if (!appData.managerName && appData.checkerName) {
+        appData.managerName = appData.checkerName;
+        document.getElementById('managerNameInput').value = appData.managerName;
+      }
+    }
+
+    function pickVisitOutcome(outcome, btn) {
+      appData.visitOutcome = outcome;
+      document.querySelectorAll('#visitOutcomeGrid .req-choice-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('unmatchedActionBox').style.display = (outcome === '조율 안 됨') ? 'block' : 'none';
+    }
+
+    function buildSummaryText() {
+      const region = [appData.city, appData.gugun].filter(Boolean).join(' ') || '지역 미선택';
+      const help = appData.helpType || '도움유형 미선택';
+      const sub = appData.subCategory || '세부분야 미선택';
+      return `${region} | ${help} (${sub})`;
+    }
+
+    function populateStageSheets(stageNum) {
+      const no = appData.receiptNo || '-';
+      ['receiptNumber9', 'receiptNumber10', 'receiptNumber11', 'receiptNumber12', 'receiptNumber13', 'receiptNumber14']
+        .forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = no;
+        });
+
+      const region = [appData.city, appData.gugun].filter(Boolean).join(' ') || '미선택';
+      const detail = [appData.helpType, appData.subCategory, appData.memo].filter(Boolean).join(' / ') || '미입력';
+      const wishSched = [appData.visitDate, appData.visitTime].filter(Boolean).join(' / ') || '미선택';
+      const contact = [appData.contactMethod, appData.contactValue].filter(Boolean).join(' / ') || '미입력';
+      const worker = [appData.managerName, appData.assignedFamily].filter(Boolean).join(' · ') || '담당자·가족 미입력';
+
+      document.getElementById('s9Region').textContent = region;
+      document.getElementById('s9Detail').textContent = detail;
+      document.getElementById('s9Schedule').textContent = wishSched;
+      document.getElementById('s9Contact').textContent = contact;
+      document.getElementById('memo9ReceiptInput').value = appData.stageMemos[9] || '';
+
+      document.getElementById('checkerNameInput').value = appData.checkerName;
+      document.getElementById('checkStatusSelect').value = appData.checkStatus;
+      document.getElementById('memo10CheckInput').value = appData.stageMemos[10] || '';
+
+      document.getElementById('managerNameInput').value = appData.managerName;
+      document.getElementById('managerPhoneInput').value = appData.managerPhone;
+      document.getElementById('assignedFamilyInput').value = appData.assignedFamily;
+      document.getElementById('assignNoteInput').value = appData.assignNote;
+
+      document.getElementById('s12Manager').textContent = appData.managerName || '미입력';
+      document.getElementById('s12Phone').textContent = appData.managerPhone || '미입력';
+      document.getElementById('s12Family').textContent = appData.assignedFamily || '미입력';
+      document.getElementById('s12WishSchedule').textContent = wishSched;
+      document.getElementById('confirmedVisitDateInput').value = appData.confirmedDate || appData.visitDate || '';
+      document.getElementById('visitNoteInput').value = appData.stageMemos[12] || '';
+
+      document.getElementById('s13Worker').textContent = worker;
+      document.getElementById('s13AssignNote').textContent = appData.assignNote || '배정 내용 없음';
+      document.getElementById('progressNoteInput').value = appData.stageMemos[13] || '';
+
+      document.getElementById('s14Worker').textContent = worker;
+      document.getElementById('s14Summary').textContent = buildSummaryText();
+      renderReviews();
+    }
+
+    function submitReview() {
+      const rating = document.getElementById('reviewRatingSelect').value;
+      const author = document.getElementById('reviewAuthorInput').value.trim() || '이용자';
+      const text = document.getElementById('reviewTextInput').value.trim();
+      if (!text) {
+        alert('후기 내용을 입력해 주세요.');
+        return;
+      }
+      appData.reviews.unshift({
+        rating,
+        author,
+        text,
+        time: new Date().toLocaleString('ko-KR')
+      });
+      document.getElementById('reviewTextInput').value = '';
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const box = document.getElementById('reviewListBox');
+      if (!appData.reviews.length) {
+        box.innerHTML = '아직 등록된 후기가 없습니다. 위에서 후기를 작성해 보세요.';
+        return;
+      }
+      box.innerHTML = appData.reviews.map(r => `
+        <div style="padding:7px 0; border-bottom:1px dashed #86efac;">
+          <div><strong>${r.rating}</strong> · <strong>${r.author}</strong> <span style="color:#64748b; font-size:11px;">(${r.time})</span></div>
+          <div style="margin-top:3px;">${r.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function resetAllSheets() {
+      appData.mediaFiles.forEach(m => {
+        if (m.url) {
+          try { URL.revokeObjectURL(m.url); } catch (e) {}
+        }
+      });
+
+      appData.city = '';
+      appData.gugun = '';
+      appData.helpType = '';
+      appData.subCategory = '';
+      appData.memo = '';
+      appData.visitDate = '';
+      appData.visitTime = '';
+      appData.mediaFiles = [];
+      appData.contactMethod = '';
+      appData.contactValue = '';
+      appData.receiptNo = '';
+      appData.checkerName = '';
+      appData.checkStatus = '접수 내역 확인 중';
+      appData.managerName = '';
+      appData.managerPhone = '';
+      appData.assignedFamily = '';
+      appData.assignNote = '';
+      appData.visitOutcome = '';
+      appData.confirmedDate = '';
+      appData.stageMemos = { 9: '', 10: '', 12: '', 13: '' };
+      appData.reviews = [];
+
+      document.querySelectorAll('.req-choice-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('gugunDirectInput').value = '';
+      document.getElementById('subCategoryDirectInput').value = '';
+      document.getElementById('detailRequestMemo').value = '';
+      document.getElementById('photoOnlyInput').value = '';
+      document.getElementById('videoOnlyInput').value = '';
+      document.getElementById('photoFilesInput').value = '';
+      document.getElementById('contactValueInput').value = '';
+      document.getElementById('reviewAuthorInput').value = '';
+      document.getElementById('reviewTextInput').value = '';
+      document.getElementById('unmatchedActionBox').style.display = 'none';
+
+      renderCityButtons();
+      applyCityToGugunSheet('부산광역시');
+      renderHelpTypeButtons();
+      renderMediaPreview();
+      renderReviews();
+      renderCalendar();
+
+      showOnlySheet(1);
+    }
+  </script>
+</body>
+</html>
