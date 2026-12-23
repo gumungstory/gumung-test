@@ -2682,48 +2682,115 @@ footer,
    9개 카테고리 메뉴 (스크롤 시 고정되지 않고 정지 유지)
 ========================= */
 
-.main-menu{
-    position:static;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:12px;
-    padding:18px 12px;
+.main-menu {
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 12px;
 }
 
-.main-menu a{
-    position:static;
-    display:inline-block;
-    padding:13px 17px;
-    background:#eaf3ed;
-    color:#245c3b;
-    border:1px solid #cbded0;
-    border-radius:12px;
-    text-decoration:none;
-    font-size:16px;
-    font-weight:800;
-    transition:0.3s;
+.main-menu a {
+    position: static;
+    display: inline-block;
+    padding: 13px 17px;
+    background: #eaf3ed;
+    color: #245c3b;
+    border: 1px solid #cbded0;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    transition: 0.3s;
 }
 
-.main-menu a:hover{
-    background:#087443;
-    color:white;
-    transform:translateY(-2px);
+.main-menu a:hover {
+    background: #087443;
+    color: white;
+    transform: translateY(-2px);
 }
 
-@media(max-width:600px){
-
-    .main-menu{
-        position:static;
-        gap:8px;
-        padding:12px 6px;
+@media (max-width: 600px) {
+    .main-menu {
+        position: static;
+        gap: 8px;
+        padding: 12px 6px;
     }
 
-    .main-menu a{
-        position:static;
-        padding:11px 12px;
-        font-size:14px;
+    .main-menu a {
+        position: static;
+        padding: 11px 12px;
+        font-size: 14px;
+    }
+}
+
+
+/* ===== 8차 대문: 밝은 원본 + 하늘/초원 톤 맞춤 텍스트 박스 & 마크 분리 ===== */
+#home.gate-hero-bg {
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+    padding: 18px 24px 240px;
+    border-radius: 18px;
+    background: url("images/sheet0/gumung_longmain.jpeg") center 65% / cover no-repeat;
+    color: #fff;
+    text-align: center;
+}
+
+#home.gate-hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, rgba(244, 248, 236, 0.22) 0%, rgba(244, 248, 236, 0.04) 45%, rgba(0, 0, 0, 0) 100%),
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 72%, rgba(22, 62, 36, 0.14) 100%);
+}
+
+/* 원본 마크 준비 전까지 빈 원형 방지 */
+#home.gate-hero-bg .hero-mark-badge {
+    display: none;
+}
+
+/* 기와와 나무 사이 중앙 쪽 글자 간판(제목 박스) */
+#home.gate-hero-bg .gate-hero-inner {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    left: 4%;
+    max-width: 660px;
+    padding: 10px 24px 12px;
+    border-radius: 16px;
+    background: rgba(248, 251, 244, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(24, 58, 34, 0.12);
+}
+
+#home.gate-hero-bg .gate-hero-inner h1 {
+    color: #163e24 !important;
+    margin: 0 0 4px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+#home.gate-hero-bg .gate-hero-inner p {
+    color: #244732 !important;
+    font-weight: 600;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+    #home.gate-hero-bg {
+        min-height: 280px;
+        padding: 14px 14px 120px;
     }
 
+    #home.gate-hero-bg .gate-hero-inner {
+        left: 0;
+        max-width: 100%;
+        padding: 10px 16px;
+    }
 }

@@ -848,7 +848,7 @@ const flows = [
         ]
     },
     {
-        name: "3. 협찬·후원 가족 가입",
+        name: "3. 협찬·후원·협업 가족 가입",
         isConsumerForm: false,
         steps: [
             ["1단계 · 가입 안내", "기본 동참 등록 방식, 차후 도움 요청, 상생·보답 선순환 및 현금영수증 원칙을 확인합니다."],
@@ -862,7 +862,7 @@ const flows = [
         ]
     },
     {
-        name: "4. 광고 가족 가입",
+        name: "4. 광고 가족 가입(전문가족전용)",
         isConsumerForm: false,
         steps: [
             ["1단계 · 가입 안내", "광고 가족 참여 방식, 구멍가게이야기 자체수익 연계 및 소비자 가족 혜택 겸함 안내를 확인합니다."],
@@ -912,54 +912,117 @@ function ensureConsumerReceipt(){
    [영역 5-1: 소비자 가족 1~6단계 화면 렌더링]
 ========================================================= */
 
+const CONSUMER_STEP_MEMOS = {
+    0: {
+        title: "[9차 메모 · 1단계 가입 안내]",
+        crm: "1인 1차트 최초 개설 관문, 2~5번 가족 확장 시 기존 차트 대조·병합",
+        web: "첫 관문·당사자 분쟁 해결 원칙·부산편 중심/타 지역 대기·4단계 일괄 동의 안내"
+    },
+    1: {
+        title: "[9차 메모 · 2단계 기본정보 입력]",
+        crm: "동명이인·기존 차트 매칭 기준, 허위/명의도용 검수 큐 진입 조건",
+        web: "필수 입력 검증 및 '기타' 선택 시 입력창 유지"
+    },
+    2: {
+        title: "[9차 메모 · 3단계 간편인증]",
+        crm: "인증 실패/재발송 로그 정책, 부정가입 알림 기준",
+        web: "문자/인증 API 연동 전 안내 유지 및 상태 피드백"
+    },
+    3: {
+        title: "[9차 메모 · 4단계 약관 동의]",
+        crm: "버튼 1회로 부서별 서류함(원무·법무/감사·관제) 저장",
+        web: "분쟁·면책 조항 별도 구분 노출, 필수 미동의 차단"
+    },
+    4: {
+        title: "[9차 메모 · 5단계 승인대기]",
+        crm: "접수번호 채번 규칙, 탈퇴·강퇴·중복 자동 조회 및 보류 사유 기록",
+        web: "접수 요약 일치 여부 확인 및 대기 안내"
+    },
+    5: {
+        title: "[9차 메모 · 6단계 결과안내]",
+        crm: "승인/불승인 웹훅, 차트 활성화(2~5번 가족 확장 해금)",
+        web: "검수 버튼 권한 제한(실운영 시 노출 제어)"
+    }
+};
+
+function renderStepMemoBox(stepIndex){
+    const memo = CONSUMER_STEP_MEMOS[stepIndex];
+    if(!memo) return "";
+    return `
+        <div class="spec-memo-box">
+            <strong>${memo.title}</strong><br>
+- <strong>통합관제소(CRM):</strong> ${memo.crm}<br>
+- <strong>홈피:</strong> ${memo.web}
+        </div>
+    `;
+}
+
 function renderConsumerStep(){
     const stepIndex = currentStep;
+    stepContent.setAttribute("data-step", String(stepIndex));
 
-    if(stepIndex === 0){
-        stepContent.innerHTML = `
-            <h3>가입 안내</h3>
-            <p>구멍가게이야기 마을의 반가운 <strong>소비자 가족</strong>을 환영합니다!</p>
-            <div class="info-box">
-- <strong>중심 가족:</strong> 모든 구멍가게이야기 서비스 이용과 가족 활동의 기본이 됩니다.<br>
-- <strong>가족 확장:</strong> 가입 후 언제든 전문가족, 협찬·후원, 광고, 자원봉사 가족으로 확장할 수 있습니다.<br>
-- <strong>간편 가입:</strong> 실명과 연락처 확인 후 간단한 간편인증으로 쉽고 빠르게 가입됩니다.
-            </div>
-        `;
+   if(stepIndex === 0){
+        // [9차·접시1] 첫 관문(차트 개설), 당사자 분쟁 해결 원칙, 부산편 중심/타 지역 대기, 4단계 일괄 동의 안내
+    stepContent.innerHTML = `
+    <h3>가입 안내</h3>
+    <p>구멍가게이야기 모든 가족의 출발, <strong>소비자 가족</strong>을 환영합니다!</p>
+    <div class="info-box" style="background:#fff8f2; border:1px solid #e7cbb6; padding:14px 16px; border-radius:12px;">
+        <div style="margin-bottom:12px;"><strong style="display:block; color:#c85216; font-weight:700; margin-bottom:2px;">모든 가족의 첫 관문</strong><span style="display:block; color:#3a3a3a;">소비자 가족 등록이 되어야 전문가족, 협찬·후원, 광고, 자원봉사 가족으로도 확장 등록할 수 있습니다.</span></div>
+        <div style="margin-bottom:12px;"><strong style="display:block; color:#c85216; font-weight:700; margin-bottom:2px;">한 번 가입으로 전체 열람</strong><span style="display:block; color:#3a3a3a;">한 번 등록하면 구멍가게이야기의 모든 안내와 서비스를 하나의 흐름으로 이용할 수 있습니다.</span></div>
+        <div style="margin-bottom:12px;"><strong style="display:block; color:#c85216; font-weight:700; margin-bottom:2px;">원무과 개인 차트 구조</strong><span style="display:block; color:#3a3a3a;">가입과 함께 개인 차트(기본 회원번호)가 만들어지며, 문의·연결·후기·추가 가족 활동까지 한곳에서 이어 관리됩니다.</span></div>
+        <div style="margin-bottom:12px;"><strong style="display:block; color:#c85216; font-weight:700; margin-bottom:2px;">승인제 및 지역 운영</strong><span style="display:block; color:#3a3a3a;">신청 즉시 확정되지 않으며 검토·승인 절차를 거칩니다. 현재 부산편으로 운영 중이며, 소비자 가족은 전국적으로 가입 가능하나 그 밖의 회원가입(전문가족·협찬·후원·광고·자원봉사 등)은 부산만 가능합니다.</span></div>
+        <div style="margin-bottom:12px;"><strong style="display:block; color:#c85216; font-weight:700; margin-bottom:2px;">허위·명의도용·중복 금지</strong><span style="display:block; color:#3a3a3a;">실명·연락처 도용, 허위 기재, 중복 신청이 확인되면 가입 보류·취소 또는 이용 제한 대상이 될 수 있습니다.</span></div>
+        <div style="margin-bottom:12px;"><strong style="display:block; color:#c85216; font-weight:700; margin-bottom:2px;">전문가족 정보 확인 한계</strong><span style="display:block; color:#3a3a3a;">전문가족 프로필·이력·자격 안내는 참고용이며, 최종 계약·거래 조건·시공 및 상담 범위는 당사자가 직접 확인해야 합니다.</span></div>
+        <div style="margin-bottom:12px;"><strong style="display:block; color:#c85216; font-weight:700; margin-bottom:2px;">전문가족과의 관계 및 분쟁</strong><span style="display:block; color:#3a3a3a;">구멍가게이야기는 연결과 안내의 공간이며, 직접 분쟁을 조율하지 않습니다. 거래·서비스 과정의 분쟁과 책임은 당사자 간 해결을 원칙으로 하며, 운영 기준 위반이나 신고·이용 제한 이력만 관리 기준에 따라 반영됩니다.</span></div>
+        <div style="margin-bottom:12px;"><strong style="display:block; color:#c85216; font-weight:700; margin-bottom:2px;">탈퇴·강퇴 및 재가입 제한</strong><span style="display:block; color:#3a3a3a;">탈퇴 이력이나 강퇴 조치가 있는 경우 재가입이 제한될 수 있으며, 예외 검토가 필요한 사안은 별도 확인 절차를 거칩니다.</span></div>
+        <div><strong style="display:block; color:#c85216; font-weight:700; margin-bottom:2px;">동의 시점 및 서류 저장</strong><span style="display:block; color:#3a3a3a;">본 화면은 안내 전용이며, 최종 약관 동의는 4단계에서 한 번에 진행합니다. 4단계 동의 시 분쟁 미개입·면책 등 관련 서류는 통합관제(CRM) 각 부서 서류함에 함께 저장됩니다.</span></div>
+    </div>
+    ${renderStepMemoBox(0)}
+`;   
     }
 
     if(stepIndex === 1){
+        // [9차·접시2] 동명이인·기존 차트 매칭 기준, 허위/명의도용 검수 큐 진입 조건
         stepContent.innerHTML = `
             <h3>기본정보 입력</h3>
-            <div class="form-group">
-                <label for="consumerName">이름(실명) *</label>
-                <input type="text" id="consumerName" placeholder="실명을 입력하세요" value="${consumerData.name}">
+            <div style="background:#f4faf6; border:1px solid #c7dfd0; padding:14px 16px; border-radius:12px;">
+                <div class="form-group">
+                    <label for="consumerName">이름(실명) *</label>
+                    <input type="text" id="consumerName" placeholder="실명을 입력하세요" value="${consumerData.name}">
+                </div>
+                <div class="form-group">
+                    <label for="consumerPhone">연락처 *</label>
+                    <input type="tel" id="consumerPhone" placeholder="예: 010-1234-5678" value="${consumerData.phone}">
+                </div>
+                <div class="form-group">
+                    <label for="consumerInvitePath">초대 경로</label>
+                    <select id="consumerInvitePath">
+                        <option value="">선택해 주세요</option>
+                        <option value="소개" ${consumerData.invitePath === "소개" ? "selected" : ""}>소개</option>
+                        <option value="광고" ${consumerData.invitePath === "광고" ? "selected" : ""}>광고</option>
+                        <option value="SNS" ${consumerData.invitePath === "SNS" ? "selected" : ""}>SNS</option>
+                        <option value="전단지" ${consumerData.invitePath === "전단지" ? "selected" : ""}>전단지</option>
+                        <option value="기타" ${consumerData.invitePath === "기타" ? "selected" : ""}>기타</option>
+                    </select>
+                </div>
+                ${consumerData.invitePath === "기타" ? `
+                <div class="form-group">
+                    <label for="consumerInviteEtc">기타 내용 입력</label>
+                    <input type="text" id="consumerInviteEtc" placeholder="경로를 간단히 적어주세요" value="${consumerData.inviteEtc}">
+                </div>
+                ` : ""}
+                ${renderCommonOptionalFields("consumer", consumerData)}
             </div>
-            <div class="form-group">
-                <label for="consumerPhone">연락처 *</label>
-                <input type="tel" id="consumerPhone" placeholder="예: 010-1234-5678" value="${consumerData.phone}">
-            </div>
-            <div class="form-group">
-                <label for="consumerInvitePath">초대 경로</label>
-                <select id="consumerInvitePath">
-                    <option value="">선택해 주세요</option>
-                    <option value="소개" ${consumerData.invitePath === "소개" ? "selected" : ""}>소개</option>
-                    <option value="광고" ${consumerData.invitePath === "광고" ? "selected" : ""}>광고</option>
-                    <option value="SNS" ${consumerData.invitePath === "SNS" ? "selected" : ""}>SNS</option>
-                    <option value="전단지" ${consumerData.invitePath === "전단지" ? "selected" : ""}>전단지</option>
-                    <option value="기타" ${consumerData.invitePath === "기타" ? "selected" : ""}>기타</option>
-                </select>
-            </div>
-            ${consumerData.invitePath === "기타" ? `
-            <div class="form-group">
-                <label for="consumerInviteEtc">기타 내용 입력</label>
-                <input type="text" id="consumerInviteEtc" placeholder="경로를 간단히 적어주세요" value="${consumerData.inviteEtc}">
-            </div>
-            ` : ""}
-            ${renderCommonOptionalFields("consumer", consumerData)}
+            ${renderStepMemoBox(1)}
         `;
 
+        // [9차·재료·홈피] consumerName, consumerPhone: 실명·연락처 포맷/마스킹, 공백 제거
+        // [9차·재료·CRM] consumerName, consumerPhone: 1인 1차트 키 대조, 탈퇴·강퇴·블랙리스트 플래그 조회
         document.getElementById("consumerName").addEventListener("input", e => consumerData.name = e.target.value.trim());
         document.getElementById("consumerPhone").addEventListener("input", e => consumerData.phone = e.target.value.trim());
+
+        // [9차·재료·홈피] consumerInvitePath / inviteEtc: 기타 선택 시 입력창 노출·필수 여부
+        // [9차·재료·CRM] consumerInvitePath / inviteEtc: 유입 채널 통계 및 소개자/광고 캠페인 귀속
         document.getElementById("consumerInvitePath").addEventListener("change", e => {
             consumerData.invitePath = e.target.value;
             if(consumerData.invitePath !== "기타"){
@@ -972,10 +1035,14 @@ function renderConsumerStep(){
         if(etcInput){
             etcInput.addEventListener("input", e => consumerData.inviteEtc = e.target.value.trim());
         }
+
+        // [9차·재료·홈피] renderCommonOptionalFields: 지역·생일·기념일·메모 선택/최소수집
+        // [9차·재료·CRM] renderCommonOptionalFields: 차트 부가정보 저장(현장 모임·부산편 우선 분류용)
         bindCommonOptionalEvents("consumer", consumerData);
     }
 
     if(stepIndex === 2){
+        // [9차·접시3] 인증 실패/재발송 로그 정책, 부정가입 알림 기준
         stepContent.innerHTML = `
             <h3>간편인증</h3>
             <p>입력하신 연락처(<strong>${consumerData.phone || "미입력"}</strong>)로 인증 절차를 진행합니다.</p>
@@ -990,11 +1057,14 @@ function renderConsumerStep(){
                     ${consumerData.authVerified ? "본인 인증이 확인되었습니다." : (consumerData.authSent ? "인증번호 발송 처리됨 (실제 문자 발송·인증 API 연동 필요)" : "인증요청 버튼을 누른 뒤 인증을 확인해 주세요.")}
                 </div>
             </div>
-            <div class="info-box">
+            <div class="info-box" style="background:#f4f8fc; border:1px solid #c8d9ea; padding:14px 16px; border-radius:12px;">
                 ※ 실제 휴대폰 문자 발송 및 간편인증 검증은 추후 외부 문자/인증 서비스 연동 시 실동작으로 연결됩니다.
             </div>
+            ${renderStepMemoBox(2)}
         `;
 
+        // [9차·재료·홈피] authCodeInput / sendAuthBtn / verifyAuthBtn: 발송 쿨타임·유효시간·오류 문구
+        // [9차·재료·CRM] authCodeInput / sendAuthBtn / verifyAuthBtn: 인증 성공/실패·재발송 이력 차트 로그
         document.getElementById("authCodeInput").addEventListener("input", e => consumerData.authCode = e.target.value.trim());
         document.getElementById("sendAuthBtn").addEventListener("click", () => {
             consumerData.authSent = true;
@@ -1008,33 +1078,42 @@ function renderConsumerStep(){
     }
 
     if(stepIndex === 3){
+        // [9차·접시4] 버튼 1회로 부서별 서류함(원무·법무/감사·관제) 저장, 면책 조항 별도 구분 노출
         stepContent.innerHTML = `
             <h3>약관 동의</h3>
-            <label class="terms-item">
-                <input type="checkbox" id="chkTerms" ${consumerData.agreeTerms ? "checked" : ""}>
-                <span><strong>[필수]</strong> 구멍가게이야기 서비스 이용약관에 동의합니다.</span>
-            </label>
-            <label class="terms-item">
-                <input type="checkbox" id="chkPrivacy" ${consumerData.agreePrivacy ? "checked" : ""}>
-                <span><strong>[필수]</strong> 소비자 가족 가입을 위한 개인정보 수집·이용에 동의합니다.</span>
-            </label>
-            <label class="terms-item">
-                <input type="checkbox" id="chkMarketing" ${consumerData.agreeMarketing ? "checked" : ""}>
-                <span><strong>[선택]</strong> 구멍가게이야기 안내·기념일 및 소식 수신에 동의합니다.</span>
-            </label>
+            <div style="background:#fbf8f1; border:1px solid #e2d7be; padding:14px 16px; border-radius:12px;">
+                <label class="terms-item">
+                    <input type="checkbox" id="chkTerms" ${consumerData.agreeTerms ? "checked" : ""}>
+                    <span><strong>[필수]</strong> 구멍가게이야기 서비스 이용약관에 동의합니다.</span>
+                </label>
+                <label class="terms-item">
+                    <input type="checkbox" id="chkPrivacy" ${consumerData.agreePrivacy ? "checked" : ""}>
+                    <span><strong>[필수]</strong> 소비자 가족 가입을 위한 개인정보 수집·이용에 동의합니다.</span>
+                </label>
+                <label class="terms-item">
+                    <input type="checkbox" id="chkMarketing" ${consumerData.agreeMarketing ? "checked" : ""}>
+                    <span><strong>[선택]</strong> 구멍가게이야기 안내·기념일 및 소식 수신에 동의합니다.</span>
+                </label>
+            </div>
+            ${renderStepMemoBox(3)}
         `;
 
+        // [9차·재료·홈피] chkTerms, chkPrivacy, chkMarketing: 분쟁·면책 조항 별도 열람·구분
+        // [9차·재료·CRM] chkTerms, chkPrivacy, chkMarketing: 동의 버전·일시·식별값 -> 부서별 서류함 적재
         document.getElementById("chkTerms").addEventListener("change", e => consumerData.agreeTerms = e.target.checked);
         document.getElementById("chkPrivacy").addEventListener("change", e => consumerData.agreePrivacy = e.target.checked);
         document.getElementById("chkMarketing").addEventListener("change", e => consumerData.agreeMarketing = e.target.checked);
     }
 
     if(stepIndex === 4){
+        // [9차·접시5] 접수번호 채번 규칙, 탈퇴·강퇴·중복 자동 조회 및 보류 사유 기록
         ensureConsumerReceipt();
         const pathSummary = consumerData.invitePath === "기타"
             ? (consumerData.inviteEtc ? `기타 (${consumerData.inviteEtc})` : "기타")
             : (consumerData.invitePath || "미선택");
 
+        // [9차·재료·홈피] window.latestConsumerApplication: 접수 요약 표시 일치 여부
+        // [9차·재료·CRM] window.latestConsumerApplication: 승인대기 큐 적재, 중복·재신청 검토 스냅샷
         window.latestConsumerApplication = {
             family: "소비자",
             seqNo: consumerData.seqNo,
@@ -1054,7 +1133,7 @@ function renderConsumerStep(){
         stepContent.innerHTML = `
             <h3>신청 접수 · 승인대기</h3>
             <p><strong>${consumerData.name || "회원"}</strong>님의 소비자 가족 신청이 접수되었습니다. (승인대기)</p>
-            <div class="summary-list">
+            <div class="summary-list" style="background:#f6f6fb; border:1px solid #d4d6e6; padding:14px 16px; border-radius:12px;">
 - <strong>접수번호:</strong> ${consumerData.receiptNo} (#${consumerData.seqNo})<br>
 - <strong>신청일시:</strong> ${consumerData.appliedAt}<br>
 - <strong>가입 유형:</strong> 1. 소비자 가족<br>
@@ -1066,10 +1145,12 @@ ${formatCommonOptionalSummary(consumerData)}
 - <strong>필수 약관 동의:</strong> ${consumerData.agreeTerms && consumerData.agreePrivacy ? "동의 완료" : "확인 필요"}
             </div>
             <p class="status-note">재가입·중복 신청 여부와 가족 운영 기준 검토 후 안내됩니다.</p>
+            ${renderStepMemoBox(4)}
         `;
     }
 
     if(stepIndex === 5){
+        // [9차·접시6] 승인/불승인 웹훅, 차트 활성화(2~5번 가족 확장 해금), 검수 버튼 권한 제한
         ensureConsumerReceipt();
         const isApproved = consumerData.reviewStatus === "approved";
         const isRejected = consumerData.reviewStatus === "rejected";
@@ -1081,13 +1162,16 @@ ${formatCommonOptionalSummary(consumerData)}
 
         stepContent.innerHTML = `
             <h3>승인·불승인 안내</h3>
-            <div class="info-box">${msg}</div>
+            <div class="info-box" style="background:#fff5f0; border:1px solid #e8c4b2; padding:14px 16px; border-radius:12px;">${msg}</div>
             <div class="inline-row" style="margin-top:10px;">
                 <button type="button" class="mini-btn" id="btnPreviewApprove">승인 안내</button>
                 <button type="button" class="mini-btn" id="btnPreviewReject">불승인 안내</button>
             </div>
+            ${renderStepMemoBox(5)}
         `;
 
+        // [9차·재료·홈피] consumerData.reviewStatus + 승인/불승인 버튼: 실운영 시 미리보기 버튼 숨김/권한 제한
+        // [9차·재료·CRM] consumerData.reviewStatus + 승인/불승인 버튼: 상태 변경 웹훅, 승인 시 2~5번 가족 확장 해금
         document.getElementById("btnPreviewApprove").addEventListener("click", () => {
             consumerData.reviewStatus = "approved";
             renderConsumerStep();
@@ -1098,6 +1182,7 @@ ${formatCommonOptionalSummary(consumerData)}
         });
     }
 }
+
 
 /* =========================================================
    [영역 5-2: 전문가족 1~9단계 양식 틀 렌더링]
