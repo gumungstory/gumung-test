@@ -1,1 +1,0 @@
-# gumung-test
