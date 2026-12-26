@@ -593,7 +593,7 @@ body{
         <button type="button" class="join-card card-expert" data-flow="1">
             <div class="card-left-box"><span>2번</span><span>영상</span></div>
             <div class="card-body">
-                <h2>2. 전문가족 <span class="tag-plus">(+소비자)</span></h2>
+                <h2>2. 전문가족 <span class="tag-plus"></span></h2>
                 <p>전문 기술과 재능으로 서비스를 제공하는 회원</p>
             </div>
         </button>
@@ -601,7 +601,7 @@ body{
         <button type="button" class="join-card card-sponsor" data-flow="2">
             <div class="card-left-box"><span>3번</span><span>영상</span></div>
             <div class="card-body">
-                <h2>3. 협찬·후원 가족 <span class="tag-plus">(+소비자)</span></h2>
+                <h2>3. 협찬·후원 가족 <span class="tag-plus"></span></h2>
                 <p>구멍가게이야기에 기여하는 활동과 나눔이 복합된 회원</p>
             </div>
         </button>
@@ -609,7 +609,7 @@ body{
         <button type="button" class="join-card card-ad" data-flow="3">
             <div class="card-left-box"><span>4번</span><span>영상</span></div>
             <div class="card-body">
-                <h2>4. 광고 가족 <span class="tag-plus">(+소비자)</span></h2>
+                <h2>4. 광고 가족 <span class="tag-plus"></span></h2>
                 <p>플랫폼을 통해 기업 및 사업을 홍보하는 회원</p>
             </div>
         </button>
@@ -617,7 +617,7 @@ body{
         <button type="button" class="join-card card-volunteer" data-flow="4">
             <div class="card-left-box"><span>5번</span><span>영상</span></div>
             <div class="card-body">
-                <h2>5. 자원봉사 가족 <span class="tag-plus">(+소비자)</span></h2>
+                <h2>5. 자원봉사 가족 <span class="tag-plus"></span></h2>
                 <p>지역 사회 봉사와 재능 나눔에 참여하는 회원</p>
             </div>
         </button>
@@ -830,15 +830,16 @@ const volunteerData = {
 
 const flows = [
     {
-        name: "1. 소비자 가족 가입",
+       name: "1. 소비자 가족 가입",
         isConsumerForm: true,
         steps: [
             ["1단계 · 가입 안내", "소비자 가족의 역할과 구멍가게이야기 이용 기본 안내를 확인합니다."],
-            ["2단계 · 기본정보 입력", "실명, 연락처, 초대 경로 및 공통 선택항목을 입력합니다."],
-            ["3단계 · 간편인증", "입력한 연락처로 인증번호를 받고 본인 인증을 진행합니다."],
-            ["4단계 · 약관 동의", "서비스 이용 및 개인정보 처리 관련 약관에 동의합니다."],
-            ["5단계 · 승인대기", "접수번호 발급 및 재가입·중복·운영 기준 검토를 대기합니다."],
-            ["6단계 · 결과안내", "운영자 검토 후 승인·불승인 결과를 안내합니다."]
+            ["2단계 · 마음 설문", "승인 신청 전 읽음 확인, 공감 체크 및 짧은 메모를 작성합니다."],
+            ["3단계 · 기본정보 입력", "실명, 연락처, 초대 경로 및 공통 선택항목을 입력합니다."],
+            ["4단계 · 간편인증", "입력한 연락처로 인증번호를 받고 본인 인증을 진행합니다."],
+            ["5단계 · 약관 동의", "서비스 이용 및 개인정보 처리 관련 약관에 동의합니다."],
+            ["6단계 · 승인대기", "접수번호 발급 및 재가입·중복·운영 기준 검토를 대기합니다."],
+            ["7단계 · 결과안내", "운영자 검토 후 승인·불승인 결과를 안내합니다."]
         ]
     },
     {
@@ -918,41 +919,89 @@ function ensureConsumerReceipt(){
 }
 
 /* =========================================================
-   [영역 5-1: 소비자 가족 1~6단계 화면 렌더링]
+   [영역 5-1: 소비자 가족 1~7단계 화면 렌더링]
 ========================================================= */
 
 const CONSUMER_STEP_MEMOS = {
     0: {
         title: "[9차 메모 · 1단계 가입 안내]",
         crm: "1인 1차트 최초 개설 관문, 2~5번 가족 확장 시 기존 차트 대조·병합",
-        web: "첫 관문·당사자 분쟁 해결 원칙·부산편 중심/타 지역 대기·4단계 일괄 동의 안내"
+        web: "첫 관문·당사자 분쟁 해결 원칙·부산편 중심/타 지역 대기·5단계 일괄 동의 안내"
     },
     1: {
-        title: "[9차 메모 · 2단계 기본정보 입력]",
+        title: "[9차 메모 · 2단계 마음 설문 접시]",
+        crm: "승인 신청 전 필수 관문(읽음 확인·공감 체크·짧은 메모) 차트 부가 기록 적재",
+        web: "문항 전 '구멍가게이야기란을 읽어 보셨나요?' 확인 → 체크(1개 이상) → 메모 완료 시 다음 잠금 해제"
+    },
+    2: {
+        title: "[9차 메모 · 3단계 기본정보 입력]",
         crm: "동명이인·기존 차트 매칭 기준, 허위/명의도용 검수 큐 진입 조건",
         web: "필수 입력 검증 및 '기타' 선택 시 입력창 유지"
     },
-    2: {
-        title: "[9차 메모 · 3단계 간편인증]",
+    3: {
+        title: "[9차 메모 · 4단계 간편인증]",
         crm: "인증 실패/재발송 로그 정책, 부정가입 알림 기준",
         web: "문자/인증 API 연동 전 안내 유지 및 상태 피드백"
     },
-    3: {
-        title: "[9차 메모 · 4단계 약관 동의]",
+    4: {
+        title: "[9차 메모 · 5단계 약관 동의]",
         crm: "버튼 1회로 부서별 서류함(원무·법무/감사·관제) 저장",
         web: "분쟁·면책 조항 별도 구분 노출, 필수 미동의 차단"
     },
-    4: {
-        title: "[9차 메모 · 5단계 승인대기]",
-        crm: "접수번호 채번 규칙, 탈퇴·강퇴·중복 자동 조회 및 보류 사유 기록",
-        web: "접수 요약 일치 여부 확인 및 대기 안내"
-    },
     5: {
-        title: "[9차 메모 · 6단계 결과안내]",
+        title: "[9차 메모 · 6단계 승인대기]",
+        crm: "접수번호 채번 규칙, 탈퇴·강퇴·중복 자동 조회 및 보류 사유 기록",
+        web: "접수 요약(설문 포함) 일치 여부 확인 및 대기 안내"
+    },
+    6: {
+        title: "[9차 메모 · 7단계 결과안내]",
         crm: "승인/불승인 웹훅, 차트 활성화(2~5번 가족 확장 해금)",
         web: "검수 버튼 권한 제한(실운영 시 노출 제어)"
     }
 };
+
+const CONSUMER_SURVEY_OPTIONS = [
+    "사람들의 도움과 상담, 물건만을 주고받는 곳이 아니라 온정과 신뢰를 나누는 곳",
+    "최소 운영비를 제외한 나머지를 다음 세대까지 사회환원하는 구조",
+    "자체 회원들끼리 서로 도움을 주고받는 선순환 구조",
+    "부산에서 시작해 전국·세계로 이어지는 우리 가족의 이야기"
+];
+
+function ensureConsumerSurveyState(){
+    if(!consumerData.survey || typeof consumerData.survey !== "object"){
+        consumerData.survey = {
+            readCheck: "",
+            empathy: [],
+            memo: ""
+        };
+    }
+    if(!Array.isArray(consumerData.survey.empathy)){
+        consumerData.survey.empathy = [];
+    }
+}
+
+function isConsumerSurveyComplete(){
+    ensureConsumerSurveyState();
+    return (
+        consumerData.survey.readCheck === "yes" &&
+        consumerData.survey.empathy.length >= 1 &&
+        String(consumerData.survey.memo || "").trim().length > 0
+    );
+}
+
+function isConsumerStepReady(stepIndex){
+    if(stepIndex === 0) return Boolean(consumerData.guideAck);
+    if(stepIndex === 1) return isConsumerSurveyComplete();
+    return true;
+}
+
+function syncConsumerNextButton(stepIndex, nextBtnId = "btnNextStep"){
+    const nextBtn = document.getElementById(nextBtnId);
+    if(!nextBtn) return;
+    const ready = isConsumerStepReady(stepIndex);
+    nextBtn.disabled = !ready;
+    nextBtn.setAttribute("aria-disabled", String(!ready));
+}
 
 function renderStepMemoBox(stepIndex){
     const memo = CONSUMER_STEP_MEMOS[stepIndex];
@@ -968,10 +1017,11 @@ function renderStepMemoBox(stepIndex){
 
 function renderConsumerStep(){
     const stepIndex = currentStep;
+    ensureConsumerSurveyState();
     stepContent.setAttribute("data-step", String(stepIndex));
 
     if(stepIndex === 0){
-        // [9차·접시1] 첫 관문(차트 개설), 당사자 분쟁 해결 원칙, 부산편 중심/타 지역 대기, 4단계 일괄 동의 안내
+        // [9차·접시1] 첫 관문(차트 개설), 당사자 분쟁 해결 원칙, 부산편 중심/타 지역 대기, 5단계 일괄 동의 안내
         stepContent.innerHTML = `
     <h3>가입 안내</h3>
     <p>구멍가게이야기의 중심 축이며 주인입니다. 모든 가족의 출발점, <strong>소비자 가족</strong>을 환영합니다!</p>
@@ -985,29 +1035,50 @@ function renderConsumerStep(){
                 물건을 담아 가지만 온정을 함께 담아드립니다.
             </span>
             <span style="display:block; color:#3a3a3a;">
-                구멍가게이야기는 2014년 11월 14일 블로그/카페/밴드를 시작점으로 인스타, 유튜브, 카카오스토리, 페이스북 등으로 작지만 꾸준히 활동을 이어 왔습니다.
+                구멍가게이야기는 2014년 11월 14일 블로그/카페/밴드를 시작점으로 인스타, 유튜브, 카카오스토리, 페이스북 등으로 크지 않지만 꾸준히 활동을 이어 왔습니다.
             </span>
         </div>
         <div style="margin-bottom:14px;">
             <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">최소 운영비, 그리고 환원</strong>
             <span style="display:block; color:#3a3a3a;">
-                구멍가게이야기는 우리가 살아가면서 신뢰할 수 있고 온정이 있는 곳으로 만들어 가고 있습니다. 최소한의 운영비를 제외한 나머지를 다시 이웃에게 환원하기 위해, 건강한 수익 구조를 만들어 가고 있습니다. 회원님들이 이용하고 참여해 수익이 발생하면, 그 작은 정성을 모아 대신 기부·후원·재능기부 등의 활동에 쓰여집니다.
+                구멍가게이야기는 우리가 살아가면서 신뢰할 수 있고 온정이 있는 곳으로 만들어 가고 있습니다. 상업적 목적을 배제할 수 없는 이유는, <strong>최소 운영비를 제외한 환원</strong>을 목적으로 나아가고 있기 때문입니다. 회원님들이 이용하고 참여해 수익이 발생하면, 그 작은 정성을 모아 대신 기부·후원·재능기부 등의 활동에 쓰여집니다.
             </span>
         </div>
         <div style="margin-bottom:14px;">
             <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">자체 선순환과 응원후원</strong>
-            <span style="display:block; color:#3a3a3a; margin-bottom:8px;">
-                회원 누구나 구멍가게이야기에 응원후원을 하실 수 있습니다. 후원금·헌옷·책 등 필요한 곳에 회원님의 작은 정성들을 모으고 그 이야기와 삶을 나누는 곳입니다.<br>
-                <span style="font-size:13.5px; color:#666;">(귀중한 응원후원금은 현금영수증 발행 / 카드 결제도 가능)</span>
+            <span style="display:block; color:#3a3a3a; margin-bottom:10px;">
+                회원 누구나 구멍가게이야기에 응원후원을 하실 수 있습니다. 후원금·헌옷·책 등 필요한 곳에 회원님의 작은 정성들을 모으고 그 이야기와 삶을 나누는 곳입니다.
             </span>
+            <div style="background:#fff1e3; border:2px solid #c85216; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+                <strong style="display:block; color:#b33f06; font-size:15.5px; font-weight:800; margin-bottom:6px; text-align:center;">
+                    ★ 응원후원금 안내 ★
+                </strong>
+                <span style="display:block; color:#222; font-weight:700; font-size:14px; margin-bottom:8px;">
+                    응원후원금이란?<br>
+                    구멍가게이야기의 전체 운영비와 환원을 위해, 즉 잘 운영하여 우리들 대신 지금의 세대를 넘어 다음 세대까지 사회환원에 동참하는 회원님들의 온정입니다.
+                </span>
+                <span style="display:block; color:#b33f06; font-weight:800; font-size:14.5px; margin-bottom:4px;">
+                    ● 응원후원 계좌 : 부산은행 101-2097-0446-02 (예금주: 구멍가게이야기)
+                </span>
+                <span style="display:block; color:#444; font-weight:700; font-size:13.5px;">
+                    ● 귀중한 응원후원금은 현금영수증 발행 / 카드 결제도 가능합니다.
+                </span>
+            </div>
             <span style="display:block; color:#3a3a3a;">
-                구멍가게이야기는 선순환 구조로 자체 내에 모든 분야, 여러 가지 업무를 하는 회원이 있으며 구멍가게이야기와 회원들은 자체 안에서 무엇이든 도움을 주고받는 곳입니다. 환원과 기부·후원·재능기부 역시 구멍가게이야기 자체 내에서만 모든 것을 소화합니다.
+                구멍가게이야기는 <strong>선순환 구조</strong>로 자체 내에 모든 분야, 여러 가지 업무를 하는 회원이 있으며 구멍가게이야기와 회원들은 자체 안에서 무엇이든 도움을 주고받는 곳입니다. 환원과 기부·후원·재능기부 역시 구멍가게이야기 자체 내에서만 모든 것을 소화합니다.
+            </span>
+        </div>
+        <div style="margin-bottom:14px;">
+            <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">부담 없는 참여</strong>
+            <span style="display:block; color:#3a3a3a;">
+                <strong>소비자 가족은 별도의 의무나 부담이 없습니다.</strong><br>
+                평소처럼 필요한 정보를 얻고, 구멍가게이야기의 서비스와 이야기를 편하게 이용하며, 공감되는 순간에 함께 마음을 보태주시면 그것으로 충분합니다.
             </span>
         </div>
         <div style="margin-bottom:14px;">
             <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">부산에서 다음 세대까지</strong>
             <span style="display:block; color:#3a3a3a; margin-bottom:8px;">
-                구멍가게이야기의 이야기는 부산을 출발점으로 전국과 세계에 전달하고자 합니다. 그리고 지금 세대를 넘어 다음 세대에도 구멍가게이야기가 이어지도록 우리 함께해요.
+                구멍가게이야기의 이야기는 <strong>부산</strong>을 출발점으로 전국과 세계에 전달하고자 합니다. 그리고 지금 세대를 넘어 다음 세대에도 구멍가게이야기가 이어지도록 우리 함께해요.
             </span>
             <span style="display:block; color:#222; font-weight:700;">
                 우리는 가족입니다. 함께 동행하지 않으시렵니까?<br>
@@ -1020,16 +1091,108 @@ function renderConsumerStep(){
                 소비자 가족 등록이 되어야 전문가족, 협찬·후원, 광고, 자원봉사 가족으로도 확장 등록할 수 있으며, 가입과 함께 개인 차트(기본 회원번호)가 만들어집니다.
             </span>
             <span style="display:block; color:#3a3a3a;">
-                본 화면은 안내 전용이며, 최종 약관 동의는 4단계에서 한 번에 진행합니다. 4단계 동의 시 분쟁 미개입·면책 등 관련 서류는 통합관제(CRM) 각 부서 서류함에 함께 저장됩니다.
+                본 화면은 안내 전용이며, 최종 약관 동의는 5단계에서 한 번에 진행합니다. 5단계 동의 시 분쟁 미개입·면책 등 관련 서류는 통합관제(CRM) 각 부서 서류함에 함께 저장됩니다.
             </span>
         </div>
     </div>
+    <label class="terms-item" style="display:flex; align-items:center; gap:8px; margin-top:14px; cursor:pointer; font-weight:700; color:#222;">
+        <input type="checkbox" id="chkConsumerGuideAck" ${consumerData.guideAck ? "checked" : ""}>
+        <span>네, 구멍가게이야기의 마음을 잘 읽었습니다. (소비자 가족으로 함께할게요)</span>
+    </label>
     ${renderStepMemoBox(0)}
 `;
+        document.getElementById("chkConsumerGuideAck").addEventListener("change", e => {
+            consumerData.guideAck = e.target.checked;
+            syncConsumerNextButton(0);
+        });
+        syncConsumerNextButton(0);
     }
 
     if(stepIndex === 1){
-        // [9차·접시2] 동명이인·기존 차트 매칭 기준, 허위/명의도용 검수 큐 진입 조건
+        // [9차·접시2·별도 설문 접시] 승인 신청 전 필수 관문
+        const optionsHtml = CONSUMER_SURVEY_OPTIONS.map((text, idx) => {
+            const checked = consumerData.survey.empathy.includes(text) ? "checked" : "";
+            return `
+                <label style="display:block; font-size:13.5px; color:#333; margin-bottom:6px; cursor:pointer;">
+                    <input type="checkbox" class="consumer-survey-empathy" data-idx="${idx}" value="${text}" ${checked}>
+                    ${text}
+                </label>
+            `;
+        }).join("");
+
+        stepContent.innerHTML = `
+            <h3>1번. 소비자 가족 미니 설문지</h3>
+            <p>승인 신청 절차로 넘어가기 전 작성하는 필수 관문입니다. 아래 항목을 모두 마쳐야 다음 단계로 넘어갑니다.</p>
+            <div style="background:#fffaf4; border:1px solid #e4cbb5; padding:14px 16px; border-radius:12px; line-height:1.6;">
+                <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px dashed #e4cbb5;">
+                    <strong style="display:block; color:#b33f06; margin-bottom:6px;">구멍가게이야기란을 읽어 보셨나요? *</strong>
+                    <label style="display:inline-flex; align-items:center; gap:6px; margin-right:16px; cursor:pointer;">
+                        <input type="radio" name="consumerReadCheck" value="yes" ${consumerData.survey.readCheck === "yes" ? "checked" : ""}>
+                        <span>네, 읽었습니다</span>
+                    </label>
+                    <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                        <input type="radio" name="consumerReadCheck" value="no" ${consumerData.survey.readCheck === "no" ? "checked" : ""}>
+                        <span>아직 덜 읽었습니다</span>
+                    </label>
+                </div>
+                <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px dashed #e4cbb5;">
+                    <strong style="display:block; color:#222; margin-bottom:6px;">질문 1. (체크 - 필수) 구멍가게이야기가 어떤 곳인지 가장 공감되는 부분은? (1개 이상 선택)</strong>
+                    ${optionsHtml}
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="consumerSurveyMemo" style="display:block; font-weight:700; color:#222; margin-bottom:6px;">
+                        질문 2. (짧은 글 메모 - 필수) 구멍가게이야기에 바라는 점이나, 봉달이에게 건네고 싶은 짧은 인사·한마디를 남겨주세요.
+                    </label>
+                    <textarea id="consumerSurveyMemo" rows="3" style="width:100%; padding:10px; border-radius:8px; border:1px solid #d4c5b5;" placeholder='예: "좋은 취지 응원합니다!", "서로 도움 주고받고 싶어요."'>${consumerData.survey.memo || ""}</textarea>
+                </div>
+                <div class="status-note" id="consumerSurveyStatus" style="margin-top:8px; color:#b33f06; font-weight:600;"></div>
+            </div>
+            ${renderStepMemoBox(1)}
+        `;
+
+        const updateSurveyStatus = () => {
+            const statusEl = document.getElementById("consumerSurveyStatus");
+            if(statusEl){
+                if(consumerData.survey.readCheck === "no"){
+                    statusEl.textContent = "1단계 안내문을 먼저 다 읽으신 뒤 '네, 읽었습니다'를 선택해 주세요.";
+                } else if(isConsumerSurveyComplete()){
+                    statusEl.textContent = "설문 작성이 완료되었습니다. 다음 단계로 진행할 수 있습니다.";
+                } else {
+                    statusEl.textContent = "읽음 확인 · 공감 체크(1개 이상) · 짧은 메모를 모두 입력해야 다음 칸으로 넘어갑니다.";
+                }
+            }
+            syncConsumerNextButton(1);
+        };
+
+        document.querySelectorAll('input[name="consumerReadCheck"]').forEach(radio => {
+            radio.addEventListener("change", e => {
+                consumerData.survey.readCheck = e.target.value;
+                updateSurveyStatus();
+            });
+        });
+
+        document.querySelectorAll(".consumer-survey-empathy").forEach(chk => {
+            chk.addEventListener("change", e => {
+                const val = e.target.value;
+                if(e.target.checked){
+                    if(!consumerData.survey.empathy.includes(val)) consumerData.survey.empathy.push(val);
+                } else {
+                    consumerData.survey.empathy = consumerData.survey.empathy.filter(v => v !== val);
+                }
+                updateSurveyStatus();
+            });
+        });
+
+        document.getElementById("consumerSurveyMemo").addEventListener("input", e => {
+            consumerData.survey.memo = e.target.value;
+            updateSurveyStatus();
+        });
+
+        updateSurveyStatus();
+    }
+
+    if(stepIndex === 2){
+        // [9차·접시3] 동명이인·기존 차트 매칭 기준, 허위/명의도용 검수 큐 진입 조건
         stepContent.innerHTML = `
             <h3>기본정보 입력</h3>
             <div style="background:#f4faf6; border:1px solid #c7dfd0; padding:14px 16px; border-radius:12px;">
@@ -1060,21 +1223,15 @@ function renderConsumerStep(){
                 ` : ""}
                 ${renderCommonOptionalFields("consumer", consumerData)}
             </div>
-            ${renderStepMemoBox(1)}
+            ${renderStepMemoBox(2)}
         `;
 
-        // [9차·재료·홈피] consumerName, consumerPhone: 실명·연락처 포맷/마스킹, 공백 제거
-        // [9차·재료·CRM] consumerName, consumerPhone: 1인 1차트 키 대조, 탈퇴·강퇴·블랙리스트 플래그 조회
         document.getElementById("consumerName").addEventListener("input", e => consumerData.name = e.target.value.trim());
         document.getElementById("consumerPhone").addEventListener("input", e => consumerData.phone = e.target.value.trim());
 
-        // [9차·재료·홈피] consumerInvitePath / inviteEtc: 기타 선택 시 입력창 노출·필수 여부
-        // [9차·재료·CRM] consumerInvitePath / inviteEtc: 유입 채널 통계 및 소개자/광고 캠페인 귀속
         document.getElementById("consumerInvitePath").addEventListener("change", e => {
             consumerData.invitePath = e.target.value;
-            if(consumerData.invitePath !== "기타"){
-                consumerData.inviteEtc = "";
-            }
+            if(consumerData.invitePath !== "기타") consumerData.inviteEtc = "";
             renderConsumerStep();
         });
 
@@ -1083,13 +1240,12 @@ function renderConsumerStep(){
             etcInput.addEventListener("input", e => consumerData.inviteEtc = e.target.value.trim());
         }
 
-        // [9차·재료·홈피] renderCommonOptionalFields: 지역·생일·기념일·메모 선택/최소수집
-        // [9차·재료·CRM] renderCommonOptionalFields: 차트 부가정보 저장(현장 모임·부산편 우선 분류용)
         bindCommonOptionalEvents("consumer", consumerData);
+        syncConsumerNextButton(2);
     }
 
-    if(stepIndex === 2){
-        // [9차·접시3] 인증 실패/재발송 로그 정책, 부정가입 알림 기준
+    if(stepIndex === 3){
+        // [9차·접시4] 인증 실패/재발송 로그 정책, 부정가입 알림 기준
         stepContent.innerHTML = `
             <h3>간편인증</h3>
             <p>입력하신 연락처(<strong>${consumerData.phone || "미입력"}</strong>)로 인증 절차를 진행합니다.</p>
@@ -1107,11 +1263,9 @@ function renderConsumerStep(){
             <div class="info-box" style="background:#f4f8fc; border:1px solid #c8d9ea; padding:14px 16px; border-radius:12px;">
                 ※ 실제 휴대폰 문자 발송 및 간편인증 검증은 추후 외부 문자/인증 서비스 연동 시 실동작으로 연결됩니다.
             </div>
-            ${renderStepMemoBox(2)}
+            ${renderStepMemoBox(3)}
         `;
 
-        // [9차·재료·홈피] authCodeInput / sendAuthBtn / verifyAuthBtn: 발송 쿨타임·유효시간·오류 문구
-        // [9차·재료·CRM] authCodeInput / sendAuthBtn / verifyAuthBtn: 인증 성공/실패·재발송 이력 차트 로그
         document.getElementById("authCodeInput").addEventListener("input", e => consumerData.authCode = e.target.value.trim());
         document.getElementById("sendAuthBtn").addEventListener("click", () => {
             consumerData.authSent = true;
@@ -1122,10 +1276,11 @@ function renderConsumerStep(){
             consumerData.authVerified = true;
             renderConsumerStep();
         });
+        syncConsumerNextButton(3);
     }
 
-    if(stepIndex === 3){
-        // [9차·접시4] 버튼 1회로 부서별 서류함(원무·법무/감사·관제) 저장, 면책 조항 별도 구분 노출
+    if(stepIndex === 4){
+        // [9차·접시5] 버튼 1회로 부서별 서류함(원무·법무/감사·관제) 저장, 면책 조항 별도 구분 노출
         stepContent.innerHTML = `
             <h3>약관 동의</h3>
             <div style="background:#fbf8f1; border:1px solid #e2d7be; padding:14px 16px; border-radius:12px;">
@@ -1142,25 +1297,26 @@ function renderConsumerStep(){
                     <span><strong>[선택]</strong> 구멍가게이야기 안내·기념일 및 소식 수신에 동의합니다.</span>
                 </label>
             </div>
-            ${renderStepMemoBox(3)}
+            ${renderStepMemoBox(4)}
         `;
 
-        // [9차·재료·홈피] chkTerms, chkPrivacy, chkMarketing: 분쟁·면책 조항 별도 열람·구분
-        // [9차·재료·CRM] chkTerms, chkPrivacy, chkMarketing: 동의 버전·일시·식별값 -> 부서별 서류함 적재
         document.getElementById("chkTerms").addEventListener("change", e => consumerData.agreeTerms = e.target.checked);
         document.getElementById("chkPrivacy").addEventListener("change", e => consumerData.agreePrivacy = e.target.checked);
         document.getElementById("chkMarketing").addEventListener("change", e => consumerData.agreeMarketing = e.target.checked);
+        syncConsumerNextButton(4);
     }
 
-    if(stepIndex === 4){
-        // [9차·접시5] 접수번호 채번 규칙, 탈퇴·강퇴·중복 자동 조회 및 보류 사유 기록
+    if(stepIndex === 5){
+        // [9차·접시6] 접수번호 채번 규칙, 탈퇴·강퇴·중복 자동 조회 및 보류 사유 기록
         ensureConsumerReceipt();
         const pathSummary = consumerData.invitePath === "기타"
             ? (consumerData.inviteEtc ? `기타 (${consumerData.inviteEtc})` : "기타")
             : (consumerData.invitePath || "미선택");
+        const surveyEmpathySummary = consumerData.survey.empathy.length
+            ? consumerData.survey.empathy.join(" / ")
+            : "미선택";
+        const surveyMemoSummary = String(consumerData.survey.memo || "").trim() || "미입력";
 
-        // [9차·재료·홈피] window.latestConsumerApplication: 접수 요약 표시 일치 여부
-        // [9차·재료·CRM] window.latestConsumerApplication: 승인대기 큐 적재, 중복·재신청 검토 스냅샷
         window.latestConsumerApplication = {
             family: "소비자",
             seqNo: consumerData.seqNo,
@@ -1174,6 +1330,11 @@ function renderConsumerStep(){
             birthday: consumerData.birthday,
             anniversary: consumerData.anniversary,
             memo: consumerData.memo,
+            survey: {
+                readCheck: consumerData.survey.readCheck,
+                empathy: [...consumerData.survey.empathy],
+                memo: surveyMemoSummary
+            },
             status: "승인대기"
         };
 
@@ -1189,15 +1350,19 @@ function renderConsumerStep(){
 - <strong>초대 경로:</strong> ${pathSummary}<br>
 ${formatCommonOptionalSummary(consumerData)}
 - <strong>간편인증 상태:</strong> ${consumerData.authVerified ? "확인 완료" : "연동 대기/확인 필요"}<br>
-- <strong>필수 약관 동의:</strong> ${consumerData.agreeTerms && consumerData.agreePrivacy ? "동의 완료" : "확인 필요"}
+- <strong>필수 약관 동의:</strong> ${consumerData.agreeTerms && consumerData.agreePrivacy ? "동의 완료" : "확인 필요"}<br>
+- <strong>사전 설문(읽음 확인):</strong> ${consumerData.survey.readCheck === "yes" ? "확인 완료" : "미확인"}<br>
+- <strong>사전 설문(공감 항목):</strong> ${surveyEmpathySummary}<br>
+- <strong>사전 설문(짧은 메모):</strong> ${surveyMemoSummary}
             </div>
             <p class="status-note">재가입·중복 신청 여부와 가족 운영 기준 검토 후 안내됩니다.</p>
-            ${renderStepMemoBox(4)}
+            ${renderStepMemoBox(5)}
         `;
+        syncConsumerNextButton(5);
     }
 
-    if(stepIndex === 5){
-        // [9차·접시6] 승인/불승인 웹훅, 차트 활성화(2~5번 가족 확장 해금), 검수 버튼 권한 제한
+    if(stepIndex === 6){
+        // [9차·접시7] 승인/불승인 웹훅, 차트 활성화(2~5번 가족 확장 해금), 검수 버튼 권한 제한
         ensureConsumerReceipt();
         const isApproved = consumerData.reviewStatus === "approved";
         const isRejected = consumerData.reviewStatus === "rejected";
@@ -1214,11 +1379,9 @@ ${formatCommonOptionalSummary(consumerData)}
                 <button type="button" class="mini-btn" id="btnPreviewApprove">승인 안내</button>
                 <button type="button" class="mini-btn" id="btnPreviewReject">불승인 안내</button>
             </div>
-            ${renderStepMemoBox(5)}
+            ${renderStepMemoBox(6)}
         `;
 
-        // [9차·재료·홈피] consumerData.reviewStatus + 승인/불승인 버튼: 실운영 시 미리보기 버튼 숨김/권한 제한
-        // [9차·재료·CRM] consumerData.reviewStatus + 승인/불승인 버튼: 상태 변경 웹훅, 승인 시 2~5번 가족 확장 해금
         document.getElementById("btnPreviewApprove").addEventListener("click", () => {
             consumerData.reviewStatus = "approved";
             renderConsumerStep();
@@ -1289,30 +1452,80 @@ function renderExpertStep(){
         return;
     }
 
-    if(stepIndex === 0){
+ if(stepIndex === 0){
         stepContent.innerHTML = `
-            <h3>가입 안내</h3>
-            <p>구멍가게이야기 마을의 따뜻한 <strong>전문가족</strong>을 환영합니다!</p>
-            <div class="info-box">
-- <strong>재능 공유:</strong> 전문 기술과 경험으로 지역 이웃들에게 필요한 서비스를 제공합니다.<br>
-- <strong>소비자 겸함:</strong> 전문가족 등록 시 기본 소비자 가족 혜택도 자동으로 함께 포함됩니다.<br>
-- <strong>신뢰 프로필:</strong> 나만의 이력서와 대표 분야를 등록해 이웃에게 어필할 수 있습니다.<br>
-- <strong>우리의 얼굴:</strong> 전문가족은 구멍가게이야기를 대신해 이웃을 직접 만나는 얼굴입니다. 실력이 비슷해도 친절이 우선이며, 신뢰를 줄 수 있고 끝까지 책임지고 마무리하는 자세가 기준입니다.<br>
-- <strong>광고 자격 기준:</strong> 전문가족 승인·자격을 취득해야 광고가 가능하며, 회원가족이 아니면 광고 게시는 불가합니다.<br>
-- <strong>분쟁 발생 시 기준:</strong> 전문가족과 소비자회원 간 분쟁 발생 시 당사자 간 원만한 해결을 우선으로 하며, 플랫폼의 중재·안내 기준 및 관련 약관·책임 범위에 따라 처리됩니다.<br>
-- <strong>검수 안내:</strong> 신청 후 검토를 거쳐 승인·보류·지역 오픈 대기 결과를 안내해 드립니다.
-            </div>
-            <label class="terms-item">
-                <input type="checkbox" id="chkExpertGuideAck" ${expertData.guideAck ? "checked" : ""}>
-                <span><strong>[필수]</strong> 안내 내용을 확인했습니다.</span>
-            </label>
-            <!-- [메모장 — 1단계] 소비자 가족 승인 후 진입 시 안내장 노출 및 확인 체크 일시 기록 연동, 광고 권한(회원가족·승인 여부) 잠금 기준 점검, 분쟁 대응 기준 9차 확정 -->
+        <h3>전문가족 가입 안내</h3>
+<p>구멍가게이야기를 대신하여 소비자를 직접 대면하는 얼굴입니다. <strong>전문가족</strong>을 환영합니다!</p>
+<div class="info-box" style="background:#fff8f2; border:1px solid #e7cbb6; padding:14px 16px; border-radius:12px; line-height:1.65;">
+    <div style="margin-bottom:14px;">
+        <span style="display:block; color:#3a3a3a;">
+            전문 기술과 재능으로 자신의 분야와 노하우를 나누며, 이웃에게 우리 가족같이 친절하게 꼭 필요한 서비스만을 제공하고 서로 신뢰하며 돕는 핵심 파트너입니다. (구멍가게이야기를 대표하는 일)
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">선행 관문 · 차트 연동</strong>
+        <span style="display:block; color:#3a3a3a;">
+            전문가족은 <strong>1번 소비자 가족 등록(개인 차트·기본 회원번호)</strong>이 선행된 뒤 확장 신청하는 구조로, 기존 차트 대조·병합 기준을 따릅니다.
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">선별 기준</strong>
+        <span style="display:block; color:#3a3a3a;">
+            구멍가게이야기의 내부 규정으로 조금은 까다롭게 선별하지만, 우리는 구멍가게이야기를 대표하는 가족을 모십니다. (자격·증빙 확인이나 이력 대조가 필요한 경우 검수 큐에서 보류될 수 있습니다.)
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">상생 구조</strong>
+        <span style="display:block; color:#3a3a3a;">
+            상호 경쟁을 하는 곳이 아니라 도시, 구·군에 맞는 분야의 최소 인력으로 구성합니다. 지금 하는 일이 진행 중이면 다른 분에게 상담을 맡는 구조입니다. (현재는 부산편 중심으로 운영·검증하며, 타 지역은 순차 안내합니다.)
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">운영 원칙과 통제</strong>
+        <span style="display:block; color:#3a3a3a; margin-bottom:8px;">
+            전문가족은 약간의 통제를 받습니다. 상식에 어긋나고 구멍가게이야기와 소비자 가족들에게 해가 된다면 영구히 가입이 되지 않습니다. 시작은 작지만 큰 힘으로 나아가려 합니다. (회원 탈퇴·광고 게시에는 약간의 통제를 받습니다. 우리는 가족을 초빙한 것이지 다른 생각을 가진 분들을 초빙한 것이 아닙니다. 구멍가게이야기는 함께 서로 도우며 성장하는 곳입니다.)
+        </span>
+        <span style="display:block; color:#3a3a3a;">
+            <strong>직접 수행 원칙 · 하도급 금지:</strong> 본인이 직접 하지 않는 일은 받지 않고 맡지 않는 것이 원칙입니다. 업체 간 나눠먹기식 하도급, 명의 대여·재위탁, 경쟁적 끼워넣기나 중개·알선 목적의 접근은 금지됩니다.
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">분쟁·면책 및 기록 기준</strong>
+        <span style="display:block; color:#3a3a3a;">
+            회원 간 상담·거래·시공 등에서 발생하는 개별 분쟁은 당사자 해결을 원칙으로 하며, 구멍가게이야기는 분쟁 미개입·면책 기준을 적용합니다. 동의 내역과 검수·보류 이력은 통합관제(CRM) 차트 및 부서별 서류함에 기록됩니다.
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">회비 및 광고 · 운영후원금</strong>
+        <span style="display:block; color:#3a3a3a; margin-bottom:8px;">
+            전문가족은 회비 납부와 광고를 게시할 수 있으며, 구멍가게이야기의 가족이 아닌 광고는 받지 않습니다. (특권 / 별도 회비·광고비 있음 — 수수료 없음)
+        </span>
+        <span style="display:block; color:#3a3a3a; margin-bottom:8px;">
+            구멍가게이야기의 회비·광고비 등은 '운영후원금'이라는 명칭으로 사용되며, 운영비 우선 사용과 함께 일부는 환원합니다. 어려운 곳에 물품과 재능기부 현장 등 어린이, 어르신 그리고 도움이 필요한 곳을 선별하여 환원합니다. 귀중한 후원금은 전액 현금영수증 발행 및 카드 결제도 가능합니다.
+        </span>
+        <span style="display:block; color:#3a3a3a;">
+            전문가족의 회비와 광고비는 조금이나마 대신하여 좋은 일에 쓰려고 합니다. 광고는 구멍가게이야기의 규정 틀에 따라 직접 제작하고 홍보까지 원스톱으로 진행합니다. (운영후원금 납부가 선별·심사 면제를 의미하지 않으며, 별도 응원후원 계좌는 부산은행 101-2097-0446-02 (예금주: 구멍가게이야기) 기준을 따릅니다.)
+        </span>
+    </div>
+    <div style="font-weight:700; color:#222;">
+        우리는 가족입니다. 함께 동행하지 않으시렵니까? 구멍가게이야기는 계속됩니다.
+    </div>
+</div>
+<label class="terms-item" style="display:flex; align-items:center; gap:8px; margin-top:14px; cursor:pointer; font-weight:700; color:#222;">
+    <input type="checkbox" id="chkExpertGuideAck" ${expertData.guideAck ? "checked" : ""}>
+    <span><strong>[필수]</strong> 안내 내용을 확인했습니다.</span>
+</label>
+<!-- [메모장 — 1단계] 소비자 가족 승인 후 진입 시 안내장 노출 및 확인 체크 일시 기록 연동, 광고 권한(회원가족·승인 여부) 잠금 기준 점검, 분쟁 대응 기준 9차 확정 -->
         `;
         const guideAckEl = document.getElementById("chkExpertGuideAck");
         if(guideAckEl){
-            guideAckEl.addEventListener("change", e => expertData.guideAck = e.target.checked);
+            guideAckEl.addEventListener("change", e => {
+                expertData.guideAck = e.target.checked;
+                if(typeof syncExpertNextButton === "function") syncExpertNextButton(0);
+            });
         }
-    }
+        if(typeof syncExpertNextButton === "function") syncExpertNextButton(0);
+    }   
 
     if(stepIndex === 1){
         stepContent.innerHTML = `
@@ -1798,18 +2011,67 @@ function renderExpertFeeStep(){
 function renderSponsorStep(){
     const stepIndex = currentStep;
 
-    if(stepIndex === 0){
+if(stepIndex === 0){
         stepContent.innerHTML = `
-            <h3>가입 안내</h3>
-            <p>구멍가게이야기 <strong>협찬·후원 가족</strong> 참여 안내를 확인해 주세요.</p>
-            <div class="info-box">
-- <strong>기본 동참 우선:</strong> 초기에는 기본 동참 등록으로 가볍게 등록하며, 차후 알림을 통해 실제 필요한 시점에 도움을 요청합니다.<br>
-- <strong>두 가지 동참 구분:</strong> 이웃 지원 및 물품·자재·현장 중심의 <strong>나눔 동참</strong>과, 행사·운영·자체 영상 중심의 <strong>운영·성장 동참</strong>으로 구분됩니다.<br>
-- <strong>상생·보답 선순환:</strong> 구멍가게이야기가 중간에서 뜻을 전달하고, 참여자의 제품·회사·브랜드 홍보 및 광고판·영상·사진 보답을 통해 함께 성장하는 구조를 지향합니다.<br>
-- <strong>현금영수증 &amp; 소비자 겸함:</strong> 금전 후원 시 <strong>현금영수증을 100% 발행</strong>하며, 기본 <strong>소비자 가족 혜택</strong>이 함께 제공됩니다.
-            </div>
+        <h3>협찬·후원·협업 가족 가입 안내</h3>
+<p>구멍가게이야기에 따뜻한 힘을 보태주시는 <strong>협찬·후원·협업 가족</strong>을 환영합니다!</p>
+<div class="info-box" style="background:#fff8f2; border:1px solid #e7cbb6; padding:14px 16px; border-radius:12px; line-height:1.65;">
+    <div style="margin-bottom:14px;">
+        <span style="display:block; color:#3a3a3a;">
+            함께 만드는 든든한 울타리 물품, 재능, 후원금, 봉사활동 등 다양한 방식으로 구멍가게이야기의 선한 활동과 이웃의 성장을 응원하는 소중한 가족입니다.
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">선행 관문 · 차트 연동</strong>
+        <span style="display:block; color:#3a3a3a;">
+            협찬·후원·협업 가족은 <strong>1번 소비자 가족 등록(개인 차트·기본 회원번호)</strong>이 선행된 뒤 확장 신청하는 구조로, 기존 차트 대조·병합 기준을 따릅니다.
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">투명한 기록과 정산 원칙</strong>
+        <span style="display:block; color:#3a3a3a;">
+            모든 협찬·후원·협업 내역은 정해진 기준에 따라 투명하게 기록·정산되며, 필요한 증빙(영수증 등)과 감사 소식을 안내해 드립니다. <strong>협찬후원금</strong>은 별도 기준에 따라 접수·관리하며, 현금영수증 발행 및 카드 결제 안내 기준을 따릅니다.
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">자체 제작·홍보 및 활동 원동력</strong>
+        <span style="display:block; color:#3a3a3a; margin-bottom:8px;">
+            협찬·후원·협업에 관한 광고는 모두 구멍가게이야기 활동에 게시되며 구멍가게이야기의 규정에 따라 자체 제작과 홍보를 합니다.
+        </span>
+        <span style="display:block; color:#3a3a3a; margin-bottom:6px;">
+            협찬·후원·협업은 구멍가게이야기의 활동 원동력입니다.
+        </span>
+        <span style="display:block; color:#3a3a3a;">
+            • 후원·협찬(각각 별개): 후원금, 물품, 기부, 환원 활동 등 다양하게 참여 가능<br>
+            • 협업: 회원들 중에 좋은 것을 나누는 즉 특가/공동구매 행사, 활동 등에 다양하게 참여 가능
+        </span>
+    </div>
+    <div style="margin-bottom:14px;">
+        <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">분쟁·면책 및 기록 기준</strong>
+        <span style="display:block; color:#3a3a3a;">
+            특가·공동구매·물품/재능 연계 과정에서 발생하는 개별 거래·배송·품질 분쟁은 당사자 해결을 원칙으로 하며, 구멍가게이야기는 분쟁 미개입·면책 기준을 적용합니다. 확인이 필요한 내역은 검수 큐에서 보류될 수 있으며, 동의·정산·검수 이력은 통합관제(CRM) 차트 및 부서별 서류함에 기록됩니다. (단, 협찬·후원·협업 참여가 자격 심사 면제나 별도 특혜를 보증하지 않습니다.)
+        </span>
+    </div>
+    <div style="font-weight:700; color:#222;">
+        우리는 가족입니다. 함께 동행하지 않으시렵니까? 구멍가게이야기는 계속됩니다.
+    </div>
+</div>
+<label class="terms-item" style="display:flex; align-items:center; gap:8px; margin-top:14px; cursor:pointer; font-weight:700; color:#222;">
+    <input type="checkbox" id="chkSponsorGuideAck" ${sponsorData.guideAck ? "checked" : ""}>
+    <span><strong>[필수]</strong> 안내 내용을 확인했습니다.</span>
+</label>
+<!-- [메모장 — 3번 1단계] 소비자 가족 승인 후 확장 노출, 협찬후원금·정산·증빙·면책 동의 일시 CRM/부서별 서류함 기록, 부산편 중심 운영 기준 -->
         `;
+        const guideAckEl = document.getElementById("chkSponsorGuideAck");
+        if(guideAckEl){
+            guideAckEl.addEventListener("change", e => {
+                sponsorData.guideAck = e.target.checked;
+                if(typeof syncSponsorNextButton === "function") syncSponsorNextButton(0);
+            });
+        }
+        if(typeof syncSponsorNextButton === "function") syncSponsorNextButton(0);
     }
+
 
     if(stepIndex === 1){
         stepContent.innerHTML = `
@@ -2003,17 +2265,74 @@ ${formatCommonOptionalSummary(sponsorData)}
 function renderAdStep(){
     const stepIndex = currentStep;
 
-    if(stepIndex === 0){
+   if(stepIndex === 0){
         stepContent.innerHTML = `
-            <h3>가입 안내</h3>
-            <p>구멍가게이야기 <strong>광고 가족</strong> 참여 안내를 확인해 주세요.</p>
-            <div class="info-box">
-- <strong>홍보 &amp; 자체수익 연계:</strong> 기업·사업·상품·매장을 홍보하는 광고 참여이자, 구멍가게이야기의 <strong>자체수익</strong> 기반을 함께 만드는 상생 구조입니다.<br>
-- <strong>운영·선순환 기반:</strong> 광고 참여를 통해 확보되는 자체수익은 플랫폼 운영 안정과 구멍가게이야기 선순환 활동으로 이어집니다.<br>
-- <strong>검토 후 노출:</strong> 등록된 광고 정보와 자료는 검토 절차를 거쳐 게재·노출 기준이 안내됩니다.<br>
-- <strong>소비자 가족 겸함:</strong> 광고 가족 가입 시 기본 <strong>소비자 가족 혜택</strong>도 함께 제공됩니다.
+            <h3>광고 가족 가입 안내</h3>
+            <p>구멍가게이야기와 함께 가치를 알리는 <strong>광고 가족</strong>을 환영합니다!</p>
+            <div class="info-box" style="background:#fff8f2; border:1px solid #e7cbb6; padding:14px 16px; border-radius:12px; line-height:1.65;">
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">전문가족 전용 혜택 및 선행 관문</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        광고는 전문가족 외에는 게시하지 않습니다. 전문가족만 누리는 혜택입니다. 1번 소비자 가족 등록(개인 차트·기본 회원번호)과 2번 전문가족 승인 상태가 확인된 경우에만 확장 신청이 가능하며, 기존 차트 대조·병합 기준을 따릅니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">직접 수행·명의 일치</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        등록된 전문가족 본인(또는 해당 상호)의 실제 사업·서비스만 광고할 수 있으며, 타 업체 광고 대리 게시, 명의 대여, 하도급·나눠먹기식 연계 광고는 허용되지 않습니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">신뢰 기반의 맞춤형 홍보</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        구멍가게이야기 플랫폼을 통해 기업, 가게, 브랜드의 좋은 이야기를 이웃들에게 정직하고 자연스럽게 소개하는 파트너입니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">기준에 맞춘 깔끔한 운영 및 광고후원금</strong>
+                    <span style="display:block; color:#3a3a3a; margin-bottom:6px;">
+                        정해진 기본 프레임과 검수 원칙에 따라 광고·홍보물이 발행되며, 승인된 기간 동안 안정적으로 노출·관리됩니다. (구멍가게이야기 자체 제작 홍보 / <strong>광고후원금</strong> 있음)
+                    </span>
+                    <span style="display:block; color:#3a3a3a;">
+                        <strong>명칭·계좌 분리:</strong> 광고 관련 비용은 <strong>광고후원금</strong> 기준으로 접수·관리하며, 2번 운영후원금·3번 협찬후원금 및 별도 응원후원 계좌와 혼동하지 않습니다. 광고후원금 납부가 검수 면제나 승인 보증을 의미하지 않습니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">검수·수정·게재 기간 기준</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        허위·과장 표현, 증빙 미비, 권리 침해(상표·저작권·초상권 등), 법령 위반·사행성·불법 중개 소지가 있으면 검수 큐에서 보류되거나 비공개·중단될 수 있습니다. 검수 반려·수정 요청 시 자료 제출 기한과 그에 따른 게재 일정 지연 기준을 따르며, 기간 만료·중도 해지·환불/연장 여부는 정해진 운영 규정에 따릅니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">전 채널 지속 게시 및 현실적 한계</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        구멍가게이야기 홈페이지와 전체 SNS(블로그/카페/유튜브/인스타/밴드/페이스북/카카오스토리 등)에 지속적으로 게시합니다. 다만 각 채널의 정책·알고리즘·계정 운영 사정에 따라 노출 범위나 시점에 차이가 생길 수 있습니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">권한 연동 및 분쟁·면책·기록 기준</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        전문가족 자격이 정지·탈퇴·박탈되면 광고 가족 권한과 게시물도 함께 중단·회수됩니다. 광고 내용의 사실관계 및 실제 거래·제공 과정에서 발생하는 개별 분쟁은 당사자 해결을 원칙으로 하며, 구멍가게이야기는 분쟁 미개입·면책 기준을 적용합니다. 동의·검수·광고후원금·게재 이력은 통합관제(CRM) 차트 및 부서별 서류함에 기록됩니다.
+                    </span>
+                </div>
+                <div style="font-weight:700; color:#222;">
+                    우리는 가족입니다. 함께 동행하지 않으시렵니까? 구멍가게이야기는 계속됩니다.
+                </div>
             </div>
+            <label class="terms-item" style="display:flex; align-items:center; gap:8px; margin-top:14px; cursor:pointer; font-weight:700; color:#222;">
+                <input type="checkbox" id="chkAdGuideAck" ${adData.guideAck ? "checked" : ""}>
+                <span><strong>[필수]</strong> 안내 내용을 확인했습니다.</span>
+            </label>
+            <!-- [메모장 — 4번 1단계] 1번·2번 승인 잠금 확인, 광고후원금·검수·보류·면책 동의 일시 CRM/부서별 서류함 기록, 부산편 중심 운영 기준 -->
         `;
+        const guideAckEl = document.getElementById("chkAdGuideAck");
+        if(guideAckEl){
+            guideAckEl.addEventListener("change", e => {
+                adData.guideAck = e.target.checked;
+                if(typeof syncAdNextButton === "function") syncAdNextButton(0);
+            });
+        }
+        if(typeof syncAdNextButton === "function") syncAdNextButton(0);
     }
 
     if(stepIndex === 1){
@@ -2179,18 +2498,69 @@ ${formatCommonOptionalSummary(adData)}
 function renderVolunteerStep(){
     const stepIndex = currentStep;
 
-    if(stepIndex === 0){
+if(stepIndex === 0){
         stepContent.innerHTML = `
-            <h3>가입 안내</h3>
-            <p>구멍가게이야기 <strong>자원봉사 가족</strong> 참여 안내를 확인해 주세요.</p>
-            <div class="info-box">
-- <strong>재능기부 &amp; 노동력 존중:</strong> 자원봉사는 소중한 재능기부이자 노동력 제공으로 존중하며, 무리한 무보수 일방 희생을 지양합니다.<br>
-- <strong>즉석 보답 원칙:</strong> 기본적인 <strong>식사, 간식, 차비 제공</strong>을 원칙으로 하며, 현장 여건에 따른 세부 보답·지원은 차후 알림으로 안내합니다.<br>
-- <strong>도시락 등 사회공헌 연계:</strong> 향후 다양한 사회공헌 사업 중 특히 <strong>도시락 사업</strong>(일반인 판매와 어려운 이웃 나눔 연계 및 현장·지역 연계 인력 협업) 등 현장에 함께합니다.<br>
-- <strong>소비자 가족 겸함:</strong> 자원봉사 가족 등록 시 기본 <strong>소비자 가족 혜택</strong>이 함께 제공됩니다.
+            <h3>자원봉사·재능기부 가족 가입 안내</h3>
+            <p>구멍가게이야기의 실질적 조력자이며, 따뜻한 마음으로 이웃과 나누는 <strong>자원봉사·재능기부 가족</strong>을 환영합니다!</p>
+            <div class="info-box" style="background:#fff8f2; border:1px solid #e7cbb6; padding:14px 16px; border-radius:12px; line-height:1.65;">
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">선행 관문 · 차트 연동</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        1번 소비자 가족 등록(개인 차트·기본 회원번호)이 선행된 뒤 확장 신청하는 구조로, 기존 차트 대조·병합 기준을 따릅니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">작은 나눔이 만드는 큰 변화</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        지역 사회 봉사와 가진 재능의 나눔을 통해 도움이 필요한 이웃에게 실질적인 희망과 온기를 전하는 가족입니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">부담 없이 참여하는 유연한 활동</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        가능한 시간과 분야에 맞춰 자유롭게 참여할 수 있으며, 현장 모임이나 연계 활동 시 안전한 진행을 최우선으로 안내해 드립니다. (도시락 사업 등 현장·지역 연계 활동 포함)
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">활동 지원 및 자금·명칭 구분</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        활동 시 소정의 교통비와 식사·간식 등 실비 지원을 안내해 드립니다. 다만 봉사·재능기부는 무상 나눔이 기본이며, 지원 내역은 2번 운영후원금·3번 협찬후원금·4번 광고후원금과 혼동되지 않도록 별도 기준에 따라 접수·관리합니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">직접 수행·자격 경계</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        재능기부·봉사 참여가 유료 영업, 자격 심사 면제, 하도급·명의대여·나눠먹기식 알선 수단으로 쓰이지 않으며, 면허·자격이 필요한 전문 영역은 해당 기준을 충족한 범위 내에서만 안내·연계됩니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <strong style="display:block; color:#c85216; font-weight:700; margin-bottom:4px;">안전·분쟁·면책 및 기록 기준</strong>
+                    <span style="display:block; color:#3a3a3a;">
+                        현장 활동 중 발생하는 안전사고 예방과 당사자 간 분쟁은 정해진 안내 기준을 따르며, 개별 거래·사적 분쟁에 대해서는 구멍가게이야기 분쟁 미개입·면책 기준이 적용됩니다. 참여 동의, 활동 확인, 실비 지급·검수 이력은 통합관제(CRM) 차트 및 부서별 서류함에 기록됩니다.
+                    </span>
+                </div>
+                <div style="margin-bottom:14px; color:#3a3a3a;">
+                    구멍가게이야기가 앞으로 많은 활동을 하려 합니다. 구멍가게에도 많은 봉사자가 필요합니다. 자신의 능력으로 할 수 있는 것이 있다면 언제든 도와주실 수 있겠습니까?
+                </div>
+                <div style="font-weight:700; color:#222;">
+                    우리는 가족입니다. 함께 동행하지 않으시렵니까? 구멍가게이야기는 계속됩니다.
+                </div>
             </div>
+            <label class="terms-item" style="display:flex; align-items:center; gap:8px; margin-top:14px; cursor:pointer; font-weight:700; color:#222;">
+                <input type="checkbox" id="chkVolunteerGuideAck" ${volunteerData.guideAck ? "checked" : ""}>
+                <span><strong>[필수]</strong> 안내 내용을 확인했습니다.</span>
+            </label>
+            <!-- [메모장 — 5번 1단계] 1번 선행 차트 연동, 실비·후원금 분리, 직접 수행·자격 경계, 분쟁 미개입·면책 동의 일시 CRM/부서별 서류함 기록 -->
         `;
-    }
+        const guideAckEl = document.getElementById("chkVolunteerGuideAck");
+        if(guideAckEl){
+            guideAckEl.addEventListener("change", e => {
+                volunteerData.guideAck = e.target.checked;
+                if(typeof syncVolunteerNextButton === "function") syncVolunteerNextButton(0);
+            });
+        }
+        if(typeof syncVolunteerNextButton === "function") syncVolunteerNextButton(0);
+    }    
 
     if(stepIndex === 1){
         stepContent.innerHTML = `
@@ -2442,12 +2812,22 @@ document.getElementById("prevStep").addEventListener("click", function(){
 
 document.getElementById("nextStep").addEventListener("click", function(){
     const flow = flows[currentFlow];
-    if(flow.isConsumerForm && currentStep === 3){
-        if(!consumerData.agreeTerms || !consumerData.agreePrivacy){
-            alert("필수 약관에 동의해 주세요.");
+    if(flow.isConsumerForm){
+        if(currentStep === 0 && !consumerData.guideAck){
+            alert("가입 안내를 확인하신 뒤 체크해 주세요.");
             return;
         }
-        ensureConsumerReceipt();
+        if(currentStep === 1 && !isConsumerSurveyComplete()){
+            alert("읽음 확인, 공감 체크(1개 이상), 짧은 메모를 모두 작성해 주세요.");
+            return;
+        }
+        if(currentStep === 4){
+            if(!consumerData.agreeTerms || !consumerData.agreePrivacy){
+                alert("필수 약관에 동의해 주세요.");
+                return;
+            }
+            ensureConsumerReceipt();
+        }
     }
     if(currentStep < flow.steps.length - 1){
         currentStep++;
