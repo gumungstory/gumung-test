@@ -1,0 +1,514 @@
+<!-- [8차 후 재점검 메모] 1) localStorage 저장/초기화 2) HR 별도파일 분리 3) 노무·세무 인센티브 산식 확정 -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>통합관제센터</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --sheet: #ffffff;
+      --ink: #1e1e1e;
+      --muted: #66625b;
+      --line: #ded8cd;
+      --accent: #2c4c3b;
+      --hr: #354f52;
+      --soft: #faf8f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px;
+    }
+    .frame {
+      width: 100%;
+      max-width: 390px;
+      min-height: 92vh;
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px 28px;
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #2c4c3b;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .sticky-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sticky-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .sticky-tag {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .sign-btn {
+      border: 0;
+      background: #f4f1ea;
+      color: #1e1e1e;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub { color: var(--muted); font-size: 13px; margin: 4px 0 12px; }
+    .clickbar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 12px 0 16px;
+    }
+    .clickbar button {
+      padding: 8px 6px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .clickbar button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .clickbar button[data-id="HR"].active {
+      background: var(--hr);
+      border-color: var(--hr);
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin: -2px -2px 8px;
+      border-radius: 8px;
+      background: #f3efe6;
+      border-left: 5px solid var(--accent);
+    }
+    .menu-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
+    .menu-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .menu-card.hr-mode .menu-head {
+      background: #eef3f3;
+      border-left-color: var(--hr);
+    }
+    .menu-card.hr-mode .menu-badge {
+      background: var(--hr);
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .status-btn {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .food-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .food-btn {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .food-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .form-card {
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fcfbf8;
+      margin-top: 10px;
+    }
+    .form-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-group { display: flex; gap: 6px; }
+    .reset-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .copy-btn {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    textarea {
+      width: 100%;
+      min-height: 290px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-family: inherit;
+      background: #fff;
+      resize: vertical;
+    }
+    .notice {
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 6px;
+      min-height: 16px;
+    }
+    .last-copy {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px dashed var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .recheck-note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <div class="sticky-bar" role="region" aria-label="3분리 및 최종 사인 대기함 고정 바">
+      <div class="sticky-top">
+        <span>3분리 기준 · 최종 사인 대기함</span>
+        <button type="button" class="sign-btn" onclick="사인대기함열기()">대기함 바로가기</button>
+      </div>
+      <div class="sticky-tags">
+        <span class="sticky-tag">01 명부</span>
+        <span class="sticky-tag">05 정산</span>
+        <span class="sticky-tag">07 사인·마감</span>
+        <span class="sticky-tag">HR 임시회사용</span>
+      </div>
+    </div>
+
+    <h2 style="margin:0;">통합관제센터</h2>
+    <p class="sub">01~09 본판 + HR(임시 회사용) 메뉴 분리</p>
+    <div class="clickbar" id="clickbar"></div>
+    <section id="sheetView"></section>
+    <div class="last-copy" id="lastCopyBar">최근 복사: 아직 없음</div>
+    <div class="recheck-note">8차 후 재점검: localStorage 저장·초기화 / HR 별도파일 분리 / 노무·세무 산식</div>
+  </main>
+
+  <script>
+    const 공통재료꼬리 = `- [출구·교대] 담당자 / 주·야간교대여부 / 만능지원자 / 3분리권한확인
+- [출구·현장] 촬영·영상·사진유무 / 방문영업·봉사·환원연계 / 책임경계완료 [ ]`;
+
+    const 서류양식 = {
+      /* 01 회원·명부 */
+      "가입안내장.md": `[가입안내장]\n- 가입일: / 성함·연락처: / 지역·소속:\n- 3분리 고지: [ ] 01명부 [ ] 05정산 [ ] 07사인\n- [재료] 규약동의 / 개인정보동의 / 이의경로 / 가입경로 / 추천인 / 비고:\n${공통재료꼬리}`,
+      "필수안내장.md": `[필수안내장]\n- 대상자 / 안내일시:\n- 1) 규약동의 [ ] 2) 개인정보 [ ] 3) 이의경로 [ ]\n- [재료] 확인자 / 재안내일정 / 서명·동의증빙 / 특이사항:\n${공통재료꼬리}`,
+      "통합명부양식.md": `[통합명부양식]\n- 등록번호 / 성함 / 연락처 / 지역(시·군·구):\n- 구분: [ ] 정회원 [ ] 예비대기 [ ] 응급가능가족\n- [재료] 05정산분리여부 / 5개가족연결 / 활동이력 / 갱신일:\n${공통재료꼬리}`,
+      "탈퇴휴면기록서.md": `[탈퇴휴면기록서]\n- 대상자 / 구분: [ ] 탈퇴 [ ] 휴면 [ ] 재가입검토\n- 사유:\n- [재료] 05정산잔액 / 08분쟁이력 / 물품·권한회수 / 07사인연계:\n${공통재료꼬리}`,
+      "예비대기분류표.md": `[예비대기분류표]\n- 지역 / 대기순번 / 희망역할:\n- [재료] 응급투입가능여부 / 연락재확인일 / 승격기준메모:\n${공통재료꼬리}`,
+      "명부백업대장.md": `[명부백업대장]\n- 백업일시 / 보관위치(로컬·클라우드):\n- [재료] 누락건수 / 암호화·접근권한 / 07마감대조:\n${공통재료꼬리}`,
+
+      /* 02 응급센터 */
+      "응급호출메모지.md": `[응급호출메모지]\n- 호출시각 / 신고자 / 연락처 / 위치:\n- 긴급도: [ ] 즉시연결 [ ] 우선확인\n- [재료] 증상·상황요약 / 1차조치 / 동행·보호자 / 교대자:\n${공통재료꼬리}`,
+      "즉시연결확인서.md": `[즉시연결확인서]\n- 안건명 / 연결시각 / 연계대상(가족·전문가·기관):\n- 결과: [ ] 완료 [ ] 재시도중\n- [재료] 통화·출동로그 / 미응답재연락 / 07·09인계:\n${공통재료꼬리}`,
+      "교대인계메모.md": `[교대인계메모]\n- 인계시간(주간↔야간) / 진행중건수:\n- [재료] 미응답목록 / 주의대상 / 05비용발생여부 / 07보고:\n${공통재료꼬리}`,
+      "재연락추적표.md": `[재연락추적표]\n- 1차·2차·3차 시도일시 / 응답여부:\n- [재료] 대체연락수단 / 09돌봄전환 / 08민원연계:\n${공통재료꼬리}`,
+      "응급출동사후메모.md": `[응급출동사후메모]\n- 현장복귀시각 / 비용·영수증유무:\n- [재료] 05정산이관 / 07증빙3종연결 / 후속안부일:\n${공통재료꼬리}`,
+
+      /* 03 광고·홍보 */
+      "기본프레임규격표.md": `[기본프레임규격표]\n- 안건명 / 부서 / 비율·해상도:\n- [재료] 프레임고정 [ ] 원본보존·최소각색 [ ] 검수자 / 수정기한:\n${공통재료꼬리}`,
+      "고지문구상용구.md": `[고지문구상용구]\n- 채널 / 필수고지문구 / 교체여부:\n- [재료] 금칙어점검 / 3분리표기 / 최종확인일:\n${공통재료꼬리}`,
+      "게시검수체크표.md": `[게시검수체크표]\n- 채널별완료: [ ] 카페 [ ] 블로그 [ ] 밴드 [ ] 기타\n- [재료] 링크·오타검수 / 04알림연동 / 07증빙연계:\n${공통재료꼬리}`,
+      "영상사진원본대장.md": `[영상사진원본대장]\n- 파일명 / 촬영일 / 초상·동의확인:\n- [재료] 백업경로 / 2차가공이력 / 폐기·보관기준:\n${공통재료꼬리}`,
+      "홍보교체요청서.md": `[홍보교체요청서]\n- 교체사유 / 긴급도 / 마감일:\n- [재료] 기존게시중단시각 / 대체안건 / 05제작비연계:\n${공통재료꼬리}`,
+
+      /* 04 소식·알림 */
+      "채널별발행일정표.md": `[채널별발행일정표]\n- 기준일자 / 스마트·컵 반복주기 / 만료알림:\n- [재료] 담당자 / 중복차단 [ ] 재발행여부:\n${공통재료꼬리}`,
+      "전SNS공지초안.md": `[전SNS공지초안]\n- 제목 / 핵심요약 / 첨부이미지:\n- [재료] 03문구검수 [ ] 예약발송시각 / 해시태그·링크:\n${공통재료꼬리}`,
+      "발송보류재발송표.md": `[발송보류재발송표]\n- 대상공지 / 상태: [ ] 보류 [ ] 재발송 [ ] 완료\n- [재료] 실패사유 / 07공유 / 최종발송시각:\n${공통재료꼬리}`,
+      "만료알림체크리스트.md": `[만료알림체크리스트]\n- D-7 / D-3 / D-1 / 당일 발송여부:\n- [재료] 연장·종료대상 / 01·05확인연계:\n${공통재료꼬리}`,
+
+      /* 05 후원·정산 */
+      "수고비선확정대조표.md": `[수고비선확정대조표]\n- 안건명 / 협업번호 / 선확정: [ ] 예 [ ] 아니오\n- 지급방식: [ ] 계좌 [ ] 카드 [ ] 현금영수증\n- [재료] 01명부대조 / 07협업대조 / 지급일 / 세무증빙:\n${공통재료꼬리}`,
+      "정산증빙장부.md": `[정산증빙장부]\n- 기준일 / 입·출금요약 / 증빙3종연결:\n- [재료] 01·05분리보관 / 잔액대조 / 07마감사인전달:\n${공통재료꼬리}`,
+      "미입금환불보류표.md": `[미입금환불보류표]\n- 구분: [ ] 미입금 [ ] 환불 [ ] 보류\n- 금액 / 사유 / 처리기한\n- [재료] 계좌대조 / 07·08공유 / 최종안내발송:\n${공통재료꼬리}`,
+      "현금영수증발행대장.md": `[현금영수증발행대장]\n- 승인번호 / 발행일 / 금액 / 용도:\n- [재료] 자진발급·지출증빙구분 / 국세청대조 / 07연계:\n${공통재료꼬리}`,
+      "정산마감확인서.md": `[정산마감확인서]\n- 월·회차 / 이월잔액 / 특이사항:\n- [재료] 대표확인 / 원본파일보관 / 07사인대기함:\n${공통재료꼬리}`,
+
+      /* 06 현장 모임·행사 */
+      "모임공지문.md": `[모임공지문]\n- 모임명 / 지역편(예: 부산편) / 일시 / 장소:\n- [재료] 정원 / 회비·05정산안내 / 준비물 / 현장연락처:\n${공통재료꼬리}`,
+      "현장진행체크.md": `[현장진행체크]\n- 행사일 / 참석인원 / 안전·동선점검:\n- [재료] 03사진검수 / 05정산연계 / 07결과보고:\n${공통재료꼬리}`,
+      "현장이슈보고서.md": `[현장이슈보고서]\n- 발생시각·장소 / 유형: [ ] 안전 [ ] 민원 [ ] 장비\n- [재료] 1차조치 / 02응급연계 / 08규정검토 / 07보고:\n${공통재료꼬리}`,
+      "참석명단확인표.md": `[참석명단확인표]\n- 사전신청 / 실제참석 / 노쇼·대리참석:\n- [재료] 01명부대조 / 비상연락망 / 후속안내:\n${공통재료꼬리}`,
+
+      /* 07 협업 총괄·마무리 */
+      "협업접수표.md": `[협업접수표]\n- 접수일시 / 요청자·연락처 / 요약:\n- 수고비선확정: [ ] 예 [ ] 아니오 [ ] 해당없음\n- [재료] 분배부서 / 민원·예외·강퇴여부 / 증빙3종예정:\n${공통재료꼬리}`,
+      "부서넘기기메모.md": `[부서넘기기메모]\n- 인계(07) → 수령부서 / 항목 / 기한 / 우선순위:\n- [재료] 수령확인 / 첨부누락점검 / 진행알림:\n${공통재료꼬리}`,
+      "증빙3종묶음표.md": `[증빙3종묶음표]\n- 안건명 / 1종(접수·동의) / 2종(결제·정산) / 3종(결과물):\n- [재료] 검수자 / 사인대기함투입일 / 누락보완:\n${공통재료꼬리}`,
+      "반려보완요청서.md": `[반려보완요청서]\n- 안건명 / 원본부서 / 사유 / 재제출기한:\n- [재료] 보완항목 / 재검수자 / 아카이브구분:\n${공통재료꼬리}`,
+      "마감사인요청서.md": `[마감사인요청서]\n- 안건명 / 증빙3종완료 [ ] / 08이관여부:\n- [재료] 01·05분리확인 / 사인완료아카이브 / 대표(봉달이)사인:\n${공통재료꼬리}`,
+      "마감아카이브대장.md": `[마감아카이브대장]\n- 완료번호 / 마감일 / 최종사인일 / 폴더경로:\n- [재료] 분쟁재오픈여부 / 연말·분기정산연계:\n${공통재료꼬리}`,
+
+      /* 08 민원·불편 / 규정 */
+      "예외4종심사표.md": `[예외4종심사표]\n- 접수일 / 대상 / 4종대조 [ ]1 [ ]2 [ ]3 [ ]4\n- 결과: [ ] 인정 [ ] 불인정 [ ] 보류\n- [재료] 소명기한 / 재심여부 / 07사인대기함:\n${공통재료꼬리}`,
+      "강퇴소송이관기록서.md": `[강퇴소송이관기록서]\n- 안건번호 / 대상자 / 이관사유 / 증빙3종첨부:\n- [재료] 07마감요청일 / 법률·증빙백업 / 비고:\n${공통재료꼬리}`,
+      "소명재심기록표.md": `[소명재심기록표]\n- 접수일 / 소명자료제출 [ ] / 재심판정:\n- [재료] 08기록보관 / 07최종통보연계 / 기한:\n${공통재료꼬리}`,
+      "규정개정메모.md": `[규정개정메모]\n- 조항명 / 개정사유 / 시행일 / 고지여부:\n- [재료] 01안내장반영 / 04공지연계 / 07승인:\n${공통재료꼬리}`,
+
+      /* 09 돌봄·사후관리 */
+      "안부해결확인서.md": `[안부해결확인서]\n- 대상자 / 안건명 / 확인일시 / 상태:\n- [재료] 조기감지신호 / 07마감연계 / 02응급복귀여부:\n${공통재료꼬리}`,
+      "케어기록표.md": `[케어기록표]\n- 구분: [ ] 신규 [ ] 장기 / 기관·담당자:\n- [재료] 상담·지원요약 / 다음확인일 / 종결검토:\n${공통재료꼬리}`,
+      "종결재연계판정서.md": `[종결재연계판정서]\n- 판정: [ ] 정상종결 [ ] 02응급복귀 [ ] 기관이관\n- [재료] 판정사유 / 01명부반영 / 07최종사인확인:\n${공통재료꼬리}`,
+      "기관연계연락망메모.md": `[기관연계연락망메모]\n- 기관명 / 담당부서·연락처 / 동의서유무:\n- [재료] 의뢰일 / 회신기한 / 사후피드백:\n${공통재료꼬리}`,
+
+      /* HR 임시 회사용 메뉴 */
+      "인사카드_초안.md": `[인사카드_초안 - 임시]\n- 성함 / 연락처 / 비상연락망 / 입사일 / 수습기간:\n- 보유자격·교육이력 / 만능교대가능영역:\n- [재료] 주민·계좌사본 / 01명부분리 / 노무검토여부:`,
+      "근로계약서_체크초안.md": `[근로계약서_체크초안 - 노무검수필수]\n- 근로형태 / 소정근로시간 / 휴게 / 임금·지급일:\n- [재료] 방문영업·촬영이동기준 / 연장·야간수당 / 수습조건 / 서명일:`,
+      "비밀유지_개인정보동의.md": `[비밀유지·개인정보동의서 - 임시]\n- 대상자 / 동의일 / 열람제한(01·05·08):\n- [재료] 외부유출금지 / 퇴사후유효기간 / 위반조치:`,
+      "신원_비상연락망.md": `[신원·비상연락망 - 임시]\n- 본인·가족연락처 / 혈액형·복약특이:\n- [재료] 02응급연계동의 / 갱신일 / 열람권한:`,
+      "수습평가_면담표.md": `[수습평가_면담표 - 임시]\n- 평가기간 / 면담일 / 담당자:\n- [재료] 3분리준수 / 협업태도 / 연장·정규전환의견:`,
+      "취업규칙_초안.md": `[취업규칙_초안 - 검수전]\n- 적용대상 / 시행예정일 / 복무·징계·포상·안전·고충:\n- [재료] 상시근로자수확인 / 의견청취·신고여건 / 개정버전:`,
+      "직원공지사항.md": `[직원공지사항 - 임시]\n- 공지번호 / 제목 / 시행일 / 대상 / 핵심내용:\n- [재료] 내부발송확인 / 확인서명·체크 / 기한:`,
+      "인사발령장.md": `[인사발령장 - 임시]\n- 대상자 / 발령일 / 구분(배치·교대·지원·직책):\n- [재료] 사유 / 07사인대기함연계 / 인수인계서첨부:`,
+      "만능교대_배치표.md": `[만능교대_배치표 - 임시]\n- 기준주간 / 주간·야간·외근·촬영·방문영업 배정:\n- [재료] 과로방지 / 대체인력 / 02응급교대연계:`,
+      "교육_자격보완메모.md": `[교육·자격보완메모 - 임시]\n- 대상자 / 과정명(법정의무·안전·보완강의):\n- [재료] 수강기한 / 비용지원 / 이수증보관 / 다음점검일:`,
+      "출퇴근_교대기록.md": `[출퇴근_교대기록 - 임시]\n- 근무일 / 출퇴근·휴게시각 / 근무형태:\n- [재료] 외근·촬영이동로그 / 지각·조퇴사유 / 월정산대조:`,
+      "휴가_연차신청.md": `[휴가_연차신청 - 임시]\n- 신청자 / 구분(연차·반차·병가·경조사) / 기간 / 대직자:\n- [재료] 잔여일수 / 증빙첨부 / 대표승인:`,
+      "장비_계정대여대장.md": `[장비_계정대여대장 - 임시]\n- 품목(카메라·조명·차량·태블릿·계정) / 대여자 / 지급일:\n- [재료] 상태점검 / 분실·파손기준 / 반납일 / 05자산연계:`,
+      "외근_촬영_방문로그.md": `[외근_촬영_방문로그 - 임시]\n- 일자 / 지역 / 방문처 / 촬영·영업·봉사구분:\n- [재료] 초상·촬영동의 / 이동거리·유류비 / 03·06·09연계:`,
+      "직장내괴롭힘_고충처리.md": `[직장내괴롭힘·고충처리접수표 - 임시]\n- 접수일 / 상담자 / 사건요약 / 분리조치:\n- [재료] 비밀보장 / 조사일정 / 08규정·대표보고:`,
+      "안전보건_현장점검.md": `[안전보건_현장점검표 - 임시]\n- 점검일 / 현장(사무·촬영·방문영업·봉사):\n- [재료] 위험요인 / 보호구·구급함 / 사고보고체계:`,
+      "급여_4대보험_대장.md": `[급여·4대보험_대장 - 세무검토용]\n- 귀속월 / 기본급 / 수당 / 공제합계 / 실지급일:\n- [재료] 05계좌분리 / 원천세·신고확인 / 이체증빙:`,
+      "분기공동인센티브_안내초안.md": `[분기공동인센티브_안내초안 - 세무·노무검토필수]\n- 대상분기 / 재원기준(확정순수익·풀비율):\n- 배분원칙: 개인경쟁배제 · 팀공통풀 · 기본요건충족자\n- [재료] 07증빙3종통과기준 / 반려·보완제외규정 / 지급일:`,
+      "봉사_환원_참여기록.md": `[봉사·환원_참여기록 - 임시]\n- 활동명 / 일자 / 참여인원 / 지역(예: 부산):\n- [재료] 재능기부내용 / 사진·증빙 / 복지·포상참고메모:`,
+      "징계_시말서_기록.md": `[징계·시말서_기록 - 임시]\n- 대상자 / 발생일 / 사실관계 / 소명기회:\n- [재료] 증빙자료 / 재발방지대책 / 07사인대기함:`,
+      "퇴사_정산_반납확인서.md": `[퇴사·정산_반납확인서 - 임시]\n- 퇴사일 / 사유 / 최종급여·인센티브정산일:\n- [재료] 장비·열쇠·계정반납 / 비밀유지재확인 / 01명부갱신:`
+    };
+
+    const 상태순서 = ["미확인", "검토중", "완료"];
+
+    const 통제센터데이터 = {
+      부서: [
+        { id: "01", 이름: "회원·명부 관리부", 상태: "미확인", 메뉴판: ["5개 가족 가입 안내", "필수 안내장", "통합 명부", "전국 예비대기 분리", "응급 가능 가족 분류", "탈퇴·휴면·재가입 기록", "3분리 고지 완료 여부", "명부 백업 관리"], 음식: ["가입안내장.md", "필수안내장.md", "통합명부양식.md", "탈퇴휴면기록서.md", "예비대기분류표.md", "명부백업대장.md"] },
+        { id: "02", 이름: "응급센터", 상태: "미확인", 메뉴판: ["응급 우선 연계", "시간대별 메모 접수", "즉시 연결 확인", "야간·주간 교대 인계", "재연락 대기(미응답 추적)", "출동 사후 정산 연계"], 음식: ["응급호출메모지.md", "즉시연결확인서.md", "교대인계메모.md", "재연락추적표.md", "응급출동사후메모.md"] },
+        { id: "03", 이름: "광고·홍보센터", 상태: "미확인", 메뉴판: ["기본 프레임 고정", "영상·사진 검수", "고지 문구 검수", "교체 제작", "원본 보존·최소 각색 확인", "채널별 게시 완료 체크"], 음식: ["기본프레임규격표.md", "고지문구상용구.md", "게시검수체크표.md", "영상사진원본대장.md", "홍보교체요청서.md"] },
+        { id: "04", 이름: "소식·알림 발송부", 상태: "완료", 메뉴판: ["스마트·컵 반복 발행", "만료 전·당일 알림", "전 SNS 공지", "발송 보류·재발송 대상", "중복 공지 차단 확인", "만료 단계별 체크"], 음식: ["채널별발행일정표.md", "전SNS공지초안.md", "발송보류재발송표.md", "만료알림체크리스트.md"] },
+        { id: "05", 이름: "후원·정산 관리부", 상태: "미확인", 메뉴판: ["후원 안내", "계좌·카드", "현금영수증", "수고비 선확정 확인", "정산·증빙", "미입금·환불 보류", "01번·07번 대조 완료", "월 마감 확인"], 음식: ["수고비선확정대조표.md", "정산증빙장부.md", "미입금환불보류표.md", "현금영수증발행대장.md", "정산마감확인서.md"] },
+        { id: "06", 이름: "현장 모임·행사 관리", 상태: "미확인", 메뉴판: ["모임 공지", "참석 인원 파악", "현장 안내", "지역 편 구분(예: 부산편)", "현장 특이·안전 이슈", "명단 대조"], 음식: ["모임공지문.md", "현장진행체크.md", "현장이슈보고서.md", "참석명단확인표.md"] },
+        { id: "07", 이름: "협업 총괄·마무리 창구", 상태: "검토중", 메뉴판: ["협업 접수", "수고비 선확정 체크", "타 부서 분배", "증빙 3종 묶기", "종료·강퇴 최종 사인 연결", "반려·보완 요청함", "사인 완료 아카이브 구분", "마감 대장"], 음식: ["협업접수표.md", "부서넘기기메모.md", "증빙3종묶음표.md", "반려보완요청서.md", "마감사인요청서.md", "마감아카이브대장.md"] },
+        { id: "08", 이름: "민원·불편 접수 / 규정 관리", 상태: "미확인", 메뉴판: ["이의 접수", "4가지 예외 심사", "강퇴·소송 이관 기록", "소명 기한·접수 로그", "재심 여부", "규정 개정 메모"], 음식: ["예외4종심사표.md", "강퇴소송이관기록서.md", "소명재심기록표.md", "규정개정메모.md"] },
+        { id: "09", 이름: "돌봄·사후관리부", 상태: "미확인", 메뉴판: ["안부·해결 확인", "조기 감지", "신규·장기 케어", "기관 연계", "종결 판정", "재연계 트리거(02번 응급 복귀)", "기관 연락망"], 음식: ["안부해결확인서.md", "케어기록표.md", "종결재연계판정서.md", "기관연계연락망메모.md"] },
+        {
+          id: "HR",
+          이름: "임시 회사용 · 직원·인사·공동풀",
+          상태: "미확인",
+          메뉴판: [
+            "채용·계약·신분(인사카드·근로계약서·비밀유지·수습)",
+            "규정집·공지·발령(취업규칙·공지·인사발령·만능교대·보완)",
+            "복무·현장·자산(출퇴근·휴가·장비대여·외근촬영·안전)",
+            "급여·공동풀·퇴사(급여·분기공동인센티브·봉사·징계·퇴사)",
+            "채용 시 노무사/세무사 검수 후 확정 전환"
+          ],
+          음식: [
+            "인사카드_초안.md", "근로계약서_체크초안.md", "비밀유지_개인정보동의.md", "신원_비상연락망.md", "수습평가_면담표.md",
+            "취업규칙_초안.md", "직원공지사항.md", "인사발령장.md", "만능교대_배치표.md", "교육_자격보완메모.md",
+            "출퇴근_교대기록.md", "휴가_연차신청.md", "장비_계정대여대장.md", "외근_촬영_방문로그.md", "직장내괴롭힘_고충처리.md", "안전보건_현장점검.md",
+            "급여_4대보험_대장.md", "분기공동인센티브_안내초안.md", "봉사_환원_참여기록.md", "징계_시말서_기록.md", "퇴사_정산_반납확인서.md"
+          ]
+        }
+      ]
+    };
+
+    let 현재부서 = "07";
+    let 현재서류 = "";
+
+    const bar = document.getElementById("clickbar");
+    통제센터데이터.부서.forEach(d => {
+      const btn = document.createElement("button");
+      btn.textContent = d.id === "HR" ? "HR 회사용(임시)" : `${d.id} ${d.이름.split(" ")[0]}`;
+      btn.dataset.id = d.id;
+      btn.onclick = () => 시트열기(d.id);
+      bar.appendChild(btn);
+    });
+
+    function 양식가져오기(파일명) {
+      return 서류양식[파일명] || `[${파일명}]\n- 부서: ${현재부서}번\n- 작성일:\n- 내용:\n${공통재료꼬리}`;
+    }
+
+    function 상태전환(deptId) {
+      const dept = 통제센터데이터.부서.find(d => d.id === deptId);
+      if (!dept) return;
+      const idx = 상태순서.indexOf(dept.상태);
+      dept.상태 = 상태순서[(idx + 1) % 상태순서.length];
+      시트열기(deptId, 현재서류);
+    }
+
+    function 사인대기함열기() {
+      시트열기("07", "마감사인요청서.md");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function 시트열기(deptId, 선택서류 = "") {
+      현재부서 = deptId;
+      const dept = 통제센터데이터.부서.find(d => d.id === deptId);
+      if (!dept) return;
+
+      document.querySelectorAll(".clickbar button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.id === deptId);
+      });
+
+      현재서류 = 선택서류 || dept.음식[0] || "";
+
+      const view = document.getElementById("sheetView");
+      view.innerHTML = `
+        <div class="card">
+          <strong>${dept.id} · ${dept.이름}</strong>
+          <div class="status-row">
+            <span>상태: <strong>${dept.상태}</strong></span>
+            <button type="button" class="status-btn" onclick="상태전환('${dept.id}')">상태 변경</button>
+          </div>
+        </div>
+        <div class="card menu-card ${dept.id === "HR" ? "hr-mode" : ""}">
+          <div class="menu-head">
+            <span class="menu-title">📋 ${dept.id} 메뉴판 · 관리 명칭</span>
+            <span class="menu-badge">${dept.id === "HR" ? "임시 회사용" : "8차 전 뼈대"}</span>
+          </div>
+          <ul style="margin:8px 0 0; padding-left:18px;">
+            ${dept.메뉴판.map(m => `<li style="margin-bottom:4px; font-size:14px;">${m}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="card">
+          <strong>음식 (서류 클릭해서 양식·재료 열기)</strong>
+          <div class="food-list">
+            ${dept.음식.map(f => `
+              <button type="button" class="food-btn ${f === 현재서류 ? "active" : ""}" onclick="서류열기('${f}')">${f}</button>
+            `).join("")}
+          </div>
+          <div class="form-card" id="formCard"></div>
+        </div>
+      `;
+
+      if (현재서류) 서류열기(현재서류);
+    }
+
+    function 서류열기(파일명) {
+      현재서류 = 파일명;
+      document.querySelectorAll(".food-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.textContent.trim() === 파일명);
+      });
+
+      const formCard = document.getElementById("formCard");
+      formCard.innerHTML = `
+        <div class="form-head">
+          <strong>${파일명}</strong>
+          <div class="btn-group">
+            <button type="button" class="reset-btn" onclick="양식원래대로()">원래대로</button>
+            <button type="button" class="copy-btn" onclick="양식복사()">복사</button>
+          </div>
+        </div>
+        <textarea id="formEditor">${양식가져오기(파일명)}</textarea>
+        <div class="notice" id="copyNotice"></div>
+      `;
+    }
+
+    function 양식원래대로() {
+      const ta = document.getElementById("formEditor");
+      const notice = document.getElementById("copyNotice");
+      if (!ta || !현재서류) return;
+      ta.value = 양식가져오기(현재서류);
+      if (notice) notice.textContent = "기본 양식과 재료 체크로 되돌렸습니다.";
+    }
+
+    async function 양식복사() {
+      const ta = document.getElementById("formEditor");
+      const notice = document.getElementById("copyNotice");
+      const lastBar = document.getElementById("lastCopyBar");
+      if (!ta) return;
+
+      try {
+        await navigator.clipboard.writeText(ta.value);
+      } catch (e) {
+        ta.select();
+        document.execCommand("copy");
+      }
+      const now = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+      notice.textContent = "양식을 복사했습니다. 메모장·카톡에 바로 붙여넣으세요.";
+      if (lastBar) lastBar.textContent = `최근 복사: ${현재부서} · ${현재서류} (${now})`;
+    }
+
+    시트열기("07", "협업접수표.md");
+  </script>
+</body>
+</html>
